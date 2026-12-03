@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Congruence of Triangles – SSS, SAS, ASA, RHS</title>
+<style>
+:root{--bg:#eef2ff;--card:#fff;--ink:#1d2340;--mut:#5a6385;--p:#5b3df5;--g:#0ca678;--r:#e03131;--o:#f08c00;--line:#d8def6;--tip:#fff4d6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111530;--card:#1c2245;--ink:#eef1ff;--mut:#a9b1d8;--line:#333b6b;--tip:#3a3217;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111530;--card:#1c2245;--ink:#eef1ff;--mut:#a9b1d8;--line:#333b6b;--tip:#3a3217;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Trebuchet MS","Segoe UI","Nirmala UI","Latha","Noto Sans Tamil",Verdana,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header{background:linear-gradient(135deg,#5b3df5,#d6409f 60%,#f59f00);color:#fff;text-align:center;padding:22px 14px}
+header h1{margin:0;font-size:clamp(24px,5vw,38px)}
+header p{margin:4px 0 10px}
+.id{display:inline-block;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);border-radius:30px;padding:6px 18px;font-weight:700}
+.mq{overflow:hidden;background:#222a55;color:#ffd43b;padding:8px 0;white-space:nowrap;font-weight:700;letter-spacing:3px}
+.mq span{display:inline-block;padding-left:100%;animation:mq 120s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:var(--bg);border-bottom:2px solid var(--line)}
+nav button{flex:none;border:2px solid var(--p);background:var(--card);color:var(--p);border-radius:22px;padding:7px 16px;font:700 15px inherit;font-family:inherit;cursor:pointer}
+nav button.on{background:var(--p);color:#fff}
+main{max-width:820px;margin:0 auto;padding:14px}
+.sec{display:none}.sec.on{display:block}
+h2{color:var(--p);margin:6px 0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.rule{font-size:18px;background:linear-gradient(90deg,#5b3df522,#0ca67822);border-left:6px solid var(--p);padding:10px 14px;border-radius:8px}
+.tip{background:var(--tip);border-left:6px solid var(--o);border-radius:8px;padding:10px 14px;margin:12px 0}
+.ta{display:block;color:#a61e4d;font-weight:600}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .ta{color:#ffa8c5}}:root[data-theme="dark"] .ta{color:#ffa8c5}
+.tri{width:100%;max-width:460px;display:block;margin:auto}
+.lb{font:700 14px sans-serif;fill:var(--ink)}
+.mv{transition:transform 3s ease-in-out;transform-box:fill-box;transform-origin:center}
+button.act,.nv button{background:var(--p);color:#fff;border:0;border-radius:10px;padding:9px 16px;font:700 15px inherit;font-family:inherit;cursor:pointer;margin:4px}
+button.alt{background:var(--card);color:var(--p);border:2px solid var(--p);border-radius:10px;padding:7px 16px;font-family:inherit;font-weight:700;cursor:pointer;margin:4px}
+button:disabled{opacity:.4;cursor:default}
+.verd{font-weight:700;color:var(--g);min-height:26px;text-align:center}
+.ctr{text-align:center}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px;text-align:left}th{background:var(--p);color:#fff}
+.mut{color:var(--mut)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#5b3df5,#0ca678);transition:width .4s}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:11px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--p)}
+.opt.ok{background:#12b88633;border-color:var(--g)}.opt.bad{background:#e0313133;border-color:var(--r)}
+.exp{background:var(--tip);border-radius:10px;padding:10px 14px;margin:8px 0}
+.nv{display:flex;justify-content:space-between}
+.score{font-size:46px;font-weight:800;color:var(--p);text-align:center}
+.rv{padding-left:20px}.rv li{margin:8px 0}
+footer{text-align:center;padding:18px;color:var(--mut);font-weight:700}
+.cf{position:fixed;top:-30px;font-size:24px;z-index:99;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.mv{transition:none}.mq span{animation-duration:300s}}
+</style></head><body>
+<header><h1>📐 Congruence of Triangles<br>முக்கோணங்களின் ஒருங்கிசைவு</h1><p>Grade 8 Mathematics · 8ஆம் வகுப்பு கணிதம்<br>SSS, SAS, ASA, RHS</p>
+<div class="id">K.SANKAR &nbsp;|&nbsp; BT ASSISTANT &nbsp;|&nbsp; GHSS KANIYAMBADI</div></header>
+<div class="mq"><span>GHSS KANIYAMBADI ★ GHSS KANIYAMBADI ★ GHSS KANIYAMBADI ★ GHSS KANIYAMBADI ★ GHSS KANIYAMBADI</span></div>
+<nav id="nav"></nav><main id="main"></main>
+<footer>Created by / உருவாக்கியவர்: K.SANKAR, BT ASSISTANT, GHSS KANIYAMBADI</footer>
+<script>
+var X='translate(230px,0)';
+var D={
+INT:{P:[[25,140],[160,140],[75,35]],s:[0,0,0],a:[0,0,0],rt:-1,i:X+' rotate(180deg)'},
+SSS:{P:[[25,140],[160,140],[75,35]],s:[1,2,3],a:[0,0,0],rt:-1,i:X},
+SAS:{P:[[25,140],[160,140],[75,35]],s:[1,2,0],a:[0,1,0],rt:-1,i:X},
+ASA:{P:[[25,140],[160,140],[75,35]],s:[0,1,0],a:[0,1,2],rt:-1,i:X},
+RHS:{P:[[40,35],[40,140],[165,140]],s:[2,0,1],a:[0,0,0],rt:1,i:X}};
+function T(d,L,col){
+ var P=d.P,h='<polygon points="'+P.map(function(p){return p.join(',')}).join(' ')+'" fill="'+col+'33" stroke="'+col+'" stroke-width="3" stroke-linejoin="round"/>';
+ var cx=(P[0][0]+P[1][0]+P[2][0])/3,cy=(P[0][1]+P[1][1]+P[2][1])/3;
+ for(var i=0;i<3;i++){
+  var A=P[i],B=P[(i+1)%3],dx=B[0]-A[0],dy=B[1]-A[1],n=Math.hypot(dx,dy),ux=dx/n,uy=dy/n,mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2;
+  for(var k=0;k<d.s[i];k++){var o=(k-(d.s[i]-1)/2)*7,x=mx+ux*o,y=my+uy*o;
+   h+='<line x1="'+(x-uy*7)+'" y1="'+(y+ux*7)+'" x2="'+(x+uy*7)+'" y2="'+(y-ux*7)+'" stroke="#f08c00" stroke-width="3"/>';}
+  var V=P[i],N=P[(i+1)%3],Q=P[(i+2)%3],a1=[N[0]-V[0],N[1]-V[1]],a2=[Q[0]-V[0],Q[1]-V[1]],l1=Math.hypot(a1[0],a1[1]),l2=Math.hypot(a2[0],a2[1]);
+  a1=[a1[0]/l1,a1[1]/l1];a2=[a2[0]/l2,a2[1]/l2];
+  if(d.rt===i){var r=16;h+='<path d="M'+(V[0]+a1[0]*r)+','+(V[1]+a1[1]*r)+' L'+(V[0]+(a1[0]+a2[0])*r)+','+(V[1]+(a1[1]+a2[1])*r)+' L'+(V[0]+a2[0]*r)+','+(V[1]+a2[1]*r)+'" fill="none" stroke="#f08c00" stroke-width="3"/>';}
+  else for(var k=0;k<d.a[i];k++){var r=20+k*7,sw=(a1[0]*a2[1]-a1[1]*a2[0])>0?1:0;
+   h+='<path d="M'+(V[0]+a1[0]*r)+','+(V[1]+a1[1]*r)+' A'+r+','+r+' 0 0 '+sw+' '+(V[0]+a2[0]*r)+','+(V[1]+a2[1]*r)+'" fill="none" stroke="#f08c00" stroke-width="3"/>';}
+  var vx=V[0]-cx,vy=V[1]-cy,vl=Math.hypot(vx,vy);
+  h+='<text class="lb" text-anchor="middle" x="'+(V[0]+vx/vl*16)+'" y="'+(V[1]+vy/vl*16+5)+'">'+L[i]+'</text>';
+ }
+ return h;}
+function pair(k,id){var d=D[k];
+ return '<svg class="tri" viewBox="0 0 420 175"><g>'+T(d,'ABC','#5b3df5')+'</g><g class="mv" '+(id?'id="mv-'+id+'"':'')+' style="transform:'+d.i+'">'+T(d,'PQR','#0ca678')+'</g></svg>';}
+function mv(k){document.getElementById('mv-'+k).style.transform='translate(0,0) rotate(0deg)';
+ document.getElementById('v-'+k).textContent=k=='INT'?'Perfect fit! The triangles are congruent. / சரியாகப் பொருந்துகிறது! முக்கோணங்கள் ஒருங்கிசைந்தவை.':'\u25B3ABC \u2245 \u25B3PQR  (by '+k+' / '+k+' விதிப்படி)';}
+function rs(k){document.getElementById('mv-'+k).style.transform=D[k].i;document.getElementById('v-'+k).textContent='';}
+function demo(k){return '<div class="card">'+pair(k,k)+'<div class="ctr"><button class="act" onclick="mv(\''+k+'\')">\u25B6 Show congruence · ஒருங்கிசைவைக் காட்டு</button><button class="alt" onclick="rs(\''+k+'\')">\u21BA Reset · மீட்டமை</button></div><p class="verd" id="v-'+k+'"></p></div>';}
+var S=[
+['SSS','Side–Side–Side','If the <b>three sides</b> of one triangle are equal to the <b>three sides</b> of another triangle, the two triangles are congruent.',
+ '<b>Given:</b> AB = PQ = 5 cm, BC = QR = 6 cm, CA = RP = 7 cm.<br><b>To prove:</b> △ABC ≅ △PQR<br><b>Proof:</b> AB = PQ (given) · BC = QR (given) · CA = RP (given)<br>∴ △ABC ≅ △PQR by the <b>SSS</b> rule.',
+ 'The tick marks show equal sides: one tick, two ticks and three ticks mark three different pairs.'],
+['SAS','Side–Angle–Side','If <b>two sides</b> and the <b>angle between them</b> (the included angle) in one triangle are equal to two sides and the included angle of another triangle, the triangles are congruent.',
+ '<b>Given:</b> AB = PQ = 4 cm, ∠B = ∠Q = 60°, BC = QR = 7 cm.<br><b>To prove:</b> △ABC ≅ △PQR<br><b>Proof:</b> AB = PQ (given) · ∠B = ∠Q (given) · BC = QR (given)<br>∠B lies between sides AB and BC, so it is the included angle.<br>∴ △ABC ≅ △PQR by the <b>SAS</b> rule.',
+ 'The angle must be <b>between</b> the two equal sides. An angle that is not between them does not work.'],
+['ASA','Angle–Side–Angle','If <b>two angles</b> and the <b>side between them</b> in one triangle are equal to two angles and the included side of another triangle, the triangles are congruent.',
+ '<b>Given:</b> ∠B = ∠Q = 50°, BC = QR = 6 cm, ∠C = ∠R = 70°.<br><b>To prove:</b> △ABC ≅ △PQR<br><b>Proof:</b> ∠B = ∠Q (given) · BC = QR (given) · ∠C = ∠R (given)<br>Side BC lies between ∠B and ∠C.<br>∴ △ABC ≅ △PQR by the <b>ASA</b> rule.',
+ 'The side must be <b>between</b> the two equal angles. The arcs show the equal angles, one arc and two arcs.'],
+['RHS','Right angle–Hypotenuse–Side','In two <b>right-angled</b> triangles, if the <b>hypotenuse</b> and <b>one side</b> of one triangle are equal to the hypotenuse and one side of the other, the triangles are congruent.',
+ '<b>Given:</b> ∠B = ∠Q = 90°, hypotenuse AC = PR = 13 cm, side AB = PQ = 5 cm.<br><b>To prove:</b> △ABC ≅ △PQR<br><b>Proof:</b> ∠B = ∠Q = 90° (given) · AC = PR (given) · AB = PQ (given)<br>∴ △ABC ≅ △PQR by the <b>RHS</b> rule.',
+ 'RHS works <b>only for right-angled triangles</b>. The hypotenuse is the longest side, opposite the right angle.']];
+var CK={SSS:[1,'Three pairs of equal sides: congruent by SSS ✔'],SAS:[1,'Two sides and the included angle: congruent by SAS ✔'],ASA:[1,'Two angles and the included side: congruent by ASA ✔'],RHS:[1,'Right angle, hypotenuse and one side: congruent by RHS ✔'],
+SSA:[0,'SSA (two sides and an angle NOT between them) is not enough. Two different triangles can be drawn ✘'],AAA:[0,'AAA gives the same shape but not always the same size. A big and a small triangle can have equal angles ✘']};
+var html='<section class="sec on" id="s-Intro"><h2>What is congruence?<span class="ta">ஒருங்கிசைவு என்றால் என்ன?</span></h2><p class="rule">Two figures are <b>congruent</b> if they have exactly the <b>same shape and the same size</b>. The symbol is <b>≅</b>.<span class="ta">இரு வடிவங்கள் சரியாக <b>ஒரே வடிவமும் ஒரே அளவும்</b> கொண்டிருந்தால் அவை <b>ஒருங்கிசைந்தவை</b>. குறியீடு <b>≅</b>.</span></p>'+
+'<p>Press the button. Triangle PQR slides and turns to cover triangle ABC exactly.<span class="ta">பொத்தானை அழுத்துங்கள். முக்கோணம் PQR நகர்ந்து திரும்பி, முக்கோணம் ABC மீது சரியாகப் பொருந்தும்.</span></p>'+demo('INT')+
+'<div class="card"><b>Corresponding parts.</b> △ABC ≅ △PQR means A↔P, B↔Q, C↔R. So AB = PQ, BC = QR, CA = RP and ∠A = ∠P, ∠B = ∠Q, ∠C = ∠R.<br>Corresponding parts of congruent triangles are equal.<span class="ta"><b>ஒத்த உறுப்புகள்.</b> △ABC ≅ △PQR என்றால் A↔P, B↔Q, C↔R. எனவே AB = PQ, BC = QR, CA = RP மற்றும் ∠A = ∠P, ∠B = ∠Q, ∠C = ∠R. ஒருங்கிசை முக்கோணங்களின் ஒத்த உறுப்புகள் சமம்.</span></div>'+
+'<div class="tip">💡 A triangle has 6 parts (3 sides, 3 angles). You do not need to check all six. Four special rules need only three parts: <b>SSS, SAS, ASA, RHS</b>.<span class="ta">ஒரு முக்கோணத்திற்கு 6 உறுப்புகள் (3 பக்கங்கள், 3 கோணங்கள்). ஆறையும் சரிபார்க்கத் தேவையில்லை; நான்கு சிறப்பு விதிகளில் மூன்று உறுப்புகள் போதும்: <b>SSS, SAS, ASA, RHS</b>.</span></div></section>';
+var TM={
+SSS:['பக்கம்–பக்கம்–பக்கம்','ஒரு முக்கோணத்தின் <b>மூன்று பக்கங்கள்</b> மற்றொரு முக்கோணத்தின் <b>மூன்று பக்கங்களுக்குச்</b> சமமாக இருந்தால், அவ்விரு முக்கோணங்களும் ஒருங்கிசைந்தவை.','<b>கொடுக்கப்பட்டவை:</b> AB = PQ = 5 செ.மீ, BC = QR = 6 செ.மீ, CA = RP = 7 செ.மீ.<br><b>நிரூபிக்க:</b> △ABC ≅ △PQR<br><b>நிரூபணம்:</b> AB = PQ, BC = QR, CA = RP (கொடுக்கப்பட்டது). ∴ <b>SSS</b> விதிப்படி △ABC ≅ △PQR.','சம பக்கங்களைக் குறிக்க ஒன்று, இரண்டு, மூன்று கோடுகள் இடப்பட்டுள்ளன.'],
+SAS:['பக்கம்–கோணம்–பக்கம்','ஒரு முக்கோணத்தின் <b>இரண்டு பக்கங்களும்</b> அவற்றுக்கு <b>இடைப்பட்ட கோணமும்</b> மற்றொரு முக்கோணத்தின் இரண்டு பக்கங்களுக்கும் இடைப்பட்ட கோணத்திற்கும் சமமாக இருந்தால், அவை ஒருங்கிசைந்தவை.','<b>கொடுக்கப்பட்டவை:</b> AB = PQ = 4 செ.மீ, ∠B = ∠Q = 60°, BC = QR = 7 செ.மீ.<br><b>நிரூபிக்க:</b> △ABC ≅ △PQR<br><b>நிரூபணம்:</b> AB = PQ, ∠B = ∠Q, BC = QR (கொடுக்கப்பட்டது). ∠B ஆனது AB, BC பக்கங்களுக்கு இடையே உள்ளது.<br>∴ <b>SAS</b> விதிப்படி △ABC ≅ △PQR.','கோணம் இரு சம பக்கங்களுக்கு <b>இடையில்</b> இருக்க வேண்டும்; இடையில் இல்லாத கோணம் பொருந்தாது.'],
+ASA:['கோணம்–பக்கம்–கோணம்','ஒரு முக்கோணத்தின் <b>இரண்டு கோணங்களும்</b> அவற்றுக்கு <b>இடைப்பட்ட பக்கமும்</b> மற்றொரு முக்கோணத்தின் இரண்டு கோணங்களுக்கும் இடைப்பட்ட பக்கத்திற்கும் சமமாக இருந்தால், அவை ஒருங்கிசைந்தவை.','<b>கொடுக்கப்பட்டவை:</b> ∠B = ∠Q = 50°, BC = QR = 6 செ.மீ, ∠C = ∠R = 70°.<br><b>நிரூபிக்க:</b> △ABC ≅ △PQR<br><b>நிரூபணம்:</b> ∠B = ∠Q, BC = QR, ∠C = ∠R (கொடுக்கப்பட்டது). BC பக்கம் ∠B, ∠C ஆகியவற்றுக்கு இடையே உள்ளது.<br>∴ <b>ASA</b> விதிப்படி △ABC ≅ △PQR.','பக்கம் இரு சம கோணங்களுக்கு <b>இடையில்</b> இருக்க வேண்டும். வில் குறிகள் சம கோணங்களைக் காட்டுகின்றன.'],
+RHS:['செங்கோணம்–கர்ணம்–பக்கம்','இரு <b>செங்கோண</b> முக்கோணங்களில், ஒன்றின் <b>கர்ணமும்</b> <b>ஒரு பக்கமும்</b> மற்றொன்றின் கர்ணத்திற்கும் ஒரு பக்கத்திற்கும் சமமாக இருந்தால், அவை ஒருங்கிசைந்தவை.','<b>கொடுக்கப்பட்டவை:</b> ∠B = ∠Q = 90°, கர்ணம் AC = PR = 13 செ.மீ, பக்கம் AB = PQ = 5 செ.மீ.<br><b>நிரூபிக்க:</b> △ABC ≅ △PQR<br><b>நிரூபணம்:</b> ∠B = ∠Q = 90°, AC = PR, AB = PQ (கொடுக்கப்பட்டது).<br>∴ <b>RHS</b> விதிப்படி △ABC ≅ △PQR.','RHS <b>செங்கோண முக்கோணங்களுக்கு மட்டுமே</b> பொருந்தும். கர்ணம் செங்கோணத்திற்கு எதிரே உள்ள மிக நீளமான பக்கம்.']};
+S.forEach(function(s){var t=TM[s[0]];html+='<section class="sec" id="s-'+s[0]+'"><h2>'+s[0]+': '+s[1]+'<span class="ta">'+t[0]+'</span></h2><p class="rule">'+s[2]+'<span class="ta">'+t[1]+'</span></p>'+demo(s[0])+'<div class="card"><h3>Solved example / தீர்த்த எடுத்துக்காட்டு</h3>'+s[3]+'<span class="ta">'+t[2]+'</span></div><div class="tip">💡 '+s[4]+'<span class="ta">'+t[3]+'</span></div></section>';});
+html+='<section class="sec" id="s-Compare"><h2>Compare the four rules<span class="ta">நான்கு விதிகளின் ஒப்பீடு</span></h2><div class="card" style="overflow-x:auto"><table><tr><th>Rule<span class="ta" style="color:#fff">விதி</span></th><th>What must be equal<span class="ta" style="color:#fff">சமமாக இருக்க வேண்டியவை</span></th><th>Use it for<span class="ta" style="color:#fff">பயன்படும் இடம்</span></th></tr>'+
+'<tr><td><b>SSS</b></td><td>3 sides<span class="ta">3 பக்கங்கள்</span></td><td>Any triangles<span class="ta">எந்த முக்கோணமும்</span></td></tr><tr><td><b>SAS</b></td><td>2 sides and the angle between them<span class="ta">2 பக்கங்களும் இடைக்கோணமும்</span></td><td>Any triangles<span class="ta">எந்த முக்கோணமும்</span></td></tr>'+
+'<tr><td><b>ASA</b></td><td>2 angles and the side between them<span class="ta">2 கோணங்களும் இடைப்பக்கமும்</span></td><td>Any triangles<span class="ta">எந்த முக்கோணமும்</span></td></tr><tr><td><b>RHS</b></td><td>Hypotenuse and 1 side<span class="ta">கர்ணமும் 1 பக்கமும்</span></td><td>Right-angled triangles only<span class="ta">செங்கோண முக்கோணங்களுக்கு மட்டும்</span></td></tr></table></div>'+
+'<div class="card"><h3>Check yourself / நீங்களே சரிபாருங்கள்</h3><p>Tap a condition. Is it enough to prove two triangles congruent?<span class="ta">ஒரு நிபந்தனையைத் தொடுங்கள். இரு முக்கோணங்கள் ஒருங்கிசைந்தவை என நிரூபிக்க அது போதுமா?</span></p><div class="ctr">'+Object.keys(CK).map(function(k){return '<button class="alt" onclick="ck(\''+k+'\')">'+k+'</button>'}).join('')+'</div><p class="verd" id="ckv" style="color:var(--ink)">Choose one above. / மேலே ஒன்றைத் தேர்ந்தெடுங்கள்.</p></div>'+
+'<div class="card"><b>Why AAA fails:</b> these two triangles have the same three angles but different sizes.<span class="ta"><b>AAA ஏன் போதாது?</b> இந்த இரு முக்கோணங்களின் மூன்று கோணங்களும் சமம்; ஆனால் அளவுகள் வேறு.</span><svg class="tri" viewBox="0 0 300 130"><polygon points="20,115 120,115 70,30" fill="#5b3df533" stroke="#5b3df5" stroke-width="3"/><polygon points="150,115 280,115 215,3" fill="#0ca67833" stroke="#0ca678" stroke-width="3"/></svg></div></section>'+
+'<section class="sec" id="s-Quiz"><h2>Quiz: 12 questions<span class="ta">வினாடி வினா: 12 கேள்விகள்</span></h2><div class="card" id="quiz"></div></section>';
+document.getElementById('main').innerHTML=html;
+var ids=['Intro','SSS','SAS','ASA','RHS','Compare','Quiz'];
+document.getElementById('nav').innerHTML=ids.map(function(i){return '<button id="n-'+i+'" onclick="show(\''+i+'\')">'+i+({Intro:'<br>அறிமுகம்',Compare:'<br>ஒப்பீடு',Quiz:'<br>வினாடி வினா'}[i]||'')+'</button>'}).join('');
+function show(i){ids.forEach(function(j){document.getElementById('s-'+j).classList.toggle('on',i==j);document.getElementById('n-'+j).classList.toggle('on',i==j)});window.scrollTo(0,0);}
+var CT={SSS:'மூன்று பக்கங்கள் சமம்: SSS விதிப்படி ஒருங்கிசைவு ✔',SAS:'இரு பக்கங்களும் இடைக்கோணமும் சமம்: SAS விதிப்படி ஒருங்கிசைவு ✔',ASA:'இரு கோணங்களும் இடைப்பக்கமும் சமம்: ASA விதிப்படி ஒருங்கிசைவு ✔',RHS:'செங்கோணம், கர்ணம், ஒரு பக்கம் சமம்: RHS விதிப்படி ஒருங்கிசைவு ✔',SSA:'SSA (இரு பக்கங்களும் இடையில் இல்லாத ஒரு கோணமும்) போதாது. இரு வேறு முக்கோணங்கள் வரையலாம் ✘',AAA:'AAA ஒரே வடிவத்தை மட்டுமே தரும்; அளவு ஒன்றாக இருக்காது. பெரிய, சிறிய முக்கோணங்களில் கோணங்கள் சமமாக இருக்கலாம் ✘'};
+function ck(k){var e=document.getElementById('ckv');e.textContent=CK[k][1]+' / '+CT[k];e.style.color=CK[k][0]?'var(--g)':'var(--r)';}
+show('Intro');
+var Q=[
+{q:'Congruent triangles have:',o:['The same shape and the same size','The same shape only','The same area only','The same perimeter only'],a:0,e:'Congruent figures match exactly in shape and size.'},
+{q:'Which rule do these triangles show? (Three pairs of equal sides are marked.)',d:'SSS',o:['SSS','SAS','ASA','RHS'],a:0,e:'All three sides are marked equal, so it is SSS.'},
+{q:'In △ABC and △DEF: AB = DE, ∠B = ∠E, BC = EF. Which rule applies?',o:['SSS','SAS','ASA','RHS'],a:1,e:'Two sides and the angle between them (∠B between AB and BC): SAS.'},
+{q:'Which rule do these triangles show? (Two angles and the side between them are marked.)',d:'ASA',o:['SSS','SAS','ASA','RHS'],a:2,e:'Two angles and the side between them are equal: ASA.'},
+{q:'Which rule do these triangles show? (A right angle, hypotenuse and a side are marked.)',d:'RHS',o:['SAS','ASA','SSS','RHS'],a:3,e:'A right angle, the hypotenuse and one side: RHS.'},
+{q:'If △ABC ≅ △PQR, which side corresponds to BC?',o:['QR','PQ','PR','AB'],a:0,e:'B↔Q and C↔R, so BC corresponds to QR.'},
+{q:'RHS stands for:',o:['Right angle – Hypotenuse – Side','Right angle – Height – Side','Ratio – Hypotenuse – Side','Right angle – Hypotenuse – Square'],a:0,e:'RHS means Right angle, Hypotenuse, Side.'},
+{q:'Which of these is NOT a rule for congruence of triangles?',o:['AAA','SSS','SAS','ASA'],a:0,e:'AAA only guarantees the same shape, not the same size.'},
+{q:'In the SAS rule, the equal angle must be:',o:['Between the two equal sides','Opposite to one equal side','Any angle of the triangle','Always 90°'],a:0,e:'SAS needs the included angle, the one between the two sides.'},
+{q:'Two triangles each have sides 3 cm, 4 cm and 5 cm. They are congruent by:',o:['SSS','SAS','ASA','RHS'],a:0,e:'All three pairs of sides are equal: SSS.'},
+{q:'Two right-angled triangles have hypotenuse 10 cm and one side 6 cm each. They are congruent by:',o:['SSS','SAS','RHS','ASA'],a:2,e:'Right angle, equal hypotenuse and one equal side: RHS.'},
+{q:'If △ABC ≅ △PQR, ∠A = 50° and ∠B = 60°, then ∠R = ?',o:['50°','60°','70°','80°'],a:2,e:'∠C = 180° − 50° − 60° = 70°, and C↔R, so ∠R = 70°.'}];
+var QT=[
+['ஒருங்கிசை முக்கோணங்கள் கொண்டிருப்பது:','ஒருங்கிசை வடிவங்கள் வடிவத்திலும் அளவிலும் சரியாகப் பொருந்தும்.',['ஒரே வடிவம், ஒரே அளவு','ஒரே வடிவம் மட்டும்','ஒரே பரப்பு மட்டும்','ஒரே சுற்றளவு மட்டும்']],
+['இந்த முக்கோணங்கள் எந்த விதியைக் காட்டுகின்றன? (மூன்று சம பக்கங்கள் குறிக்கப்பட்டுள்ளன.)','மூன்று பக்கங்களும் சமம் எனக் குறிக்கப்பட்டுள்ளன; எனவே SSS.',0],
+['△ABC, △DEF இல்: AB = DE, ∠B = ∠E, BC = EF. எந்த விதி பொருந்தும்?','இரு பக்கங்களும் அவற்றுக்கு இடைப்பட்ட கோணமும் (AB, BC க்கு இடையே ∠B) சமம்: SAS.',0],
+['இந்த முக்கோணங்கள் எந்த விதியைக் காட்டுகின்றன? (இரு கோணங்களும் இடைப்பக்கமும் குறிக்கப்பட்டுள்ளன.)','இரு கோணங்களும் அவற்றுக்கு இடைப்பட்ட பக்கமும் சமம்: ASA.',0],
+['இந்த முக்கோணங்கள் எந்த விதியைக் காட்டுகின்றன? (செங்கோணம், கர்ணம், ஒரு பக்கம் குறிக்கப்பட்டுள்ளன.)','செங்கோணம், கர்ணம், ஒரு பக்கம் சமம்: RHS.',0],
+['△ABC ≅ △PQR எனில், BC க்கு ஒத்த பக்கம் எது?','B↔Q, C↔R; எனவே BC க்கு ஒத்த பக்கம் QR.',0],
+['RHS என்பதன் விரிவாக்கம்:','RHS = செங்கோணம் (Right angle), கர்ணம் (Hypotenuse), பக்கம் (Side).',['செங்கோணம் – கர்ணம் – பக்கம்','செங்கோணம் – உயரம் – பக்கம்','விகிதம் – கர்ணம் – பக்கம்','செங்கோணம் – கர்ணம் – சதுரம்']],
+['முக்கோணங்களின் ஒருங்கிசைவுக்கான விதி அல்லாதது எது?','AAA ஒரே வடிவத்தை மட்டுமே உறுதிசெய்யும்; ஒரே அளவை அல்ல.',0],
+['SAS விதியில் சம கோணம் எங்கு இருக்க வேண்டும்?','SAS க்கு இடைப்பட்ட கோணம் தேவை; அதாவது இரு சம பக்கங்களுக்கு இடையே உள்ள கோணம்.',['இரு சம பக்கங்களுக்கு இடையே','ஒரு சம பக்கத்திற்கு எதிரே','முக்கோணத்தின் ஏதேனும் ஒரு கோணம்','எப்போதும் 90°']],
+['இரு முக்கோணங்களின் பக்கங்கள் 3 செ.மீ, 4 செ.மீ, 5 செ.மீ. அவை எந்த விதியால் ஒருங்கிசைந்தவை?','மூன்று பக்கங்களும் சமம்: SSS.',0],
+['இரு செங்கோண முக்கோணங்களின் கர்ணம் 10 செ.மீ, ஒரு பக்கம் 6 செ.மீ. அவை எந்த விதியால் ஒருங்கிசைந்தவை?','செங்கோணம், சம கர்ணம், ஒரு சம பக்கம்: RHS.',0],
+['△ABC ≅ △PQR, ∠A = 50°, ∠B = 60° எனில் ∠R = ?','∠C = 180° − 50° − 60° = 70°; C↔R, எனவே ∠R = 70°.',0]];
+var qi,ans,perm;
+function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function start(){qi=0;ans=Q.map(function(){return null});perm=Q.map(function(){return shuf([0,1,2,3])});R();}
+function R(){var q=Q[qi],pm=perm[qi],a=ans[qi],last=qi==Q.length-1;
+ var h='<div class="bar"><i style="width:'+((qi+1)/Q.length*100)+'%"></i></div><p class="mut">Question '+(qi+1)+' of '+Q.length+' / கேள்வி '+(qi+1)+' / '+Q.length+'</p><h3>'+q.q+'<span class="ta">'+QT[qi][0]+'</span></h3>'+(q.d?pair(q.d,''):'');
+ pm.forEach(function(oi,j){var c='opt';if(a!==null){if(oi===q.a)c+=' ok';else if(j===a)c+=' bad';}h+='<button class="'+c+'" onclick="pick('+j+')">'+'ABCD'[j]+'. '+q.o[oi]+(QT[qi][2]?'<span class="ta">'+QT[qi][2][oi]+'</span>':'')+'</button>';});
+ if(a!==null)h+='<div class="exp">'+(pm[a]===q.a?'✅ Correct! / சரி! ':'❌ Not quite. / சரியல்ல. ')+q.e+'<span class="ta">'+QT[qi][1]+'</span></div>';
+ h+='<div class="nv"><button onclick="go(-1)" '+(qi?'':'disabled')+'>← Previous · முந்தையது</button><button onclick="'+(last?'fin()':'go(1)')+'">'+(last?'Finish ✔ · முடி':'Next → · அடுத்தது')+'</button></div>';
+ document.getElementById('quiz').innerHTML=h;}
+function pick(j){if(ans[qi]===null){ans[qi]=j;R();}}
+function go(n){qi+=n;R();}
+function fin(){var sc=0;Q.forEach(function(q,i){if(ans[i]!==null&&perm[i][ans[i]]===q.a)sc++});var pc=Math.round(sc/Q.length*100);
+ var m=pc>=80?'Excellent work! / அருமை! 🌟':pc>=50?'Good effort! Revise the rules and try again. / நல்ல முயற்சி! விதிகளை மீண்டும் படித்து முயலுங்கள். 👍':'Keep practising. Read each rule again. / தொடர்ந்து பயிற்சி செய்யுங்கள். ஒவ்வொரு விதியையும் மீண்டும் படியுங்கள். 💪';
+ var h='<div class="score">'+sc+' / '+Q.length+'</div><p class="ctr"><b>'+pc+'%</b> · '+m+'</p><ol class="rv">';
+ Q.forEach(function(q,i){var ok=ans[i]!==null&&perm[i][ans[i]]===q.a;h+='<li>'+(ok?'✅':'❌')+' '+q.q+'<span class="ta">'+QT[i][0]+'</span><b>Answer / விடை:</b> '+q.o[q.a]+(QT[i][2]?' · '+QT[i][2][q.a]:'')+'<br><span class="mut">'+q.e+'</span><span class="ta">'+QT[i][1]+'</span></li>';});
+ h+='</ol><div class="ctr"><button class="act" onclick="start()">↺ Restart quiz · மீண்டும் தொடங்கு</button></div>';
+ document.getElementById('quiz').innerHTML=h;if(pc>=80)conf();}
+function conf(){for(var i=0;i<40;i++){var s=document.createElement('span');s.textContent=['🎉','⭐','🎊','✨'][i%4];s.className='cf';s.style.left=Math.random()*100+'vw';s.style.animationDuration=(2+Math.random()*2)+'s';document.body.appendChild(s);(function(e){setTimeout(function(){e.remove()},4500)})(s);}}
+start();
+</script></body></html>

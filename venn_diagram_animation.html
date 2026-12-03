@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venn Diagrams: A − (B ∪ C) = (A − B) ∩ (A − C)</title>
+<style>
+:root{--ink:#1e1b4b;--card:#fffdf7;--pink:#e11d68;--blue:#38bdf8;--amber:#fbbf24;--green:#16a34a;--violet:#7c3aed;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS",Verdana,sans-serif;color:var(--ink);background:linear-gradient(135deg,#4c1d95,#be185d 55%,#f97316);background-attachment:fixed;min-height:100%}
+.mq{overflow:hidden;background:#fde047;border-bottom:4px solid var(--ink);white-space:nowrap}
+.mq div{display:inline-block;padding:10px 0;font-weight:900;font-size:clamp(20px,4vw,30px);letter-spacing:.12em;color:var(--pink);animation:mv 18s linear infinite}
+@keyframes mv{to{transform:translateX(-50%)}}
+header{text-align:center;color:#fff;padding:22px 14px 6px}
+h1{margin:0;font-size:clamp(22px,4.6vw,38px);line-height:1.2;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+header p{margin:6px 0 0;font-size:clamp(14px,2.4vw,18px);opacity:.95}
+main{max-width:1050px;margin:0 auto;padding:12px 14px 24px}
+.card{background:var(--card);border-radius:20px;padding:14px;box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.grid{display:grid;gap:12px;margin-top:12px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:640px){.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
+.d{border:4px solid transparent;text-align:center;transition:.4s}
+.d.now{border-color:var(--violet);transform:scale(1.03)}
+.d.dim{opacity:.55}
+.d b{display:block;font-size:17px;margin-top:2px}
+svg{width:100%;height:auto;display:block}
+.s{opacity:0;transition:opacity .9s;fill:var(--blue)}.s.on{opacity:1}
+.s.amb{fill:var(--amber)}
+.s.grn{fill:var(--green)}
+.o{fill:none;stroke:var(--pink);stroke-width:2.5}
+.l{font:700 18px "Trebuchet MS",sans-serif;fill:var(--ink)}
+.cap{margin:12px 0;padding:12px 14px;border-radius:14px;background:#ede9fe;font-size:clamp(15px,2.4vw,19px);font-weight:700;min-height:3.2em}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;padding:10px 16px;color:#fff;background:var(--violet);cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25);transition:transform .1s}
+button:active{transform:translateY(3px);box-shadow:none}
+button:focus-visible,input:focus-visible{outline:3px solid #f97316;outline-offset:2px}
+button.p{background:var(--pink)}button.g{background:var(--green)}button.o2{background:#ea580c}
+#cmp{display:none;text-align:center}
+#cmp.show{display:block}
+.eq{font-size:clamp(20px,4vw,32px);font-weight:900;color:var(--green)}
+h2{margin:0 0 8px;font-size:clamp(18px,3vw,24px)}
+.chip{display:inline-block;background:#dcfce7;color:#14532d;border-radius:10px;padding:4px 10px;margin-top:6px;font-weight:700}
+input[type=text]{font:inherit;padding:8px 10px;border-radius:10px;border:2px solid #c4b5fd;width:100%;margin-bottom:6px}
+.opt{margin:4px 6px 4px 0;background:#0ea5e9}
+.opt.ok{background:var(--green)}.opt.no{background:#dc2626}
+.fall{position:fixed;top:-20px;width:10px;height:14px;z-index:9;animation:fl 2.2s ease-in forwards;pointer-events:none}
+@keyframes fl{to{transform:translateY(105vh) rotate(720deg)}}
+footer{display:flex;justify-content:center;padding:6px 14px 30px}
+.id{background:#fff;border-radius:20px;padding:16px 30px;text-align:center;border:4px solid #fde047;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+.id strong{font-size:24px;color:var(--pink)}.id div{font-weight:800}
+@media(prefers-reduced-motion:reduce){.mq div{animation:none}.s,.d{transition:none}}
+</style></head><body>
+<div class="mq" aria-label="GHSS KANIYAMBADI"><div id="mq"></div></div>
+<header>
+<h1>Verify A − (B ∪ C) = (A − B) ∩ (A − C) using Venn diagrams</h1>
+<p>Grade 9 · Set Language · Example 1.23</p>
+</header>
+<main>
+<section class="card">
+<div class="cap" id="cap" aria-live="polite">Press “Start animation” to verify the result step by step.</div>
+<div class="ctl">
+<button class="g" id="play">▶ Start animation</button>
+<button id="prev">◀ Previous</button><button id="next">Next ▶</button>
+<button class="o2" id="rst">↺ Restart</button>
+<label>Speed <input type="range" id="spd" min="1" max="5" value="3"></label>
+</div>
+<div class="grid g2" id="r1"></div>
+<div class="grid g3" id="r2"></div>
+</section>
+
+<section class="card grid" id="cmp" style="margin-top:12px">
+<h2>Both sides give the same region</h2>
+<div class="grid g2">
+  <div><svg id="vl" viewBox="0 0 400 300"></svg><b>A − (B ∪ C) &nbsp; .... (1)</b></div>
+  <div><svg id="vr" viewBox="0 0 400 300"></svg><b>(A − B) ∩ (A − C) &nbsp; .... (2)</b></div>
+</div>
+<div class="eq">From (1) and (2), LHS = RHS ✔ Verified!</div>
+</section>
+
+<section class="card" style="margin-top:12px">
+<h2>Explore the regions</h2>
+<p style="margin:0 0 6px">Move your finger or mouse over the diagram, or tap a region.</p>
+<div class="grid g2"><svg id="ex" viewBox="0 0 400 300" style="touch-action:none"></svg>
+<div><div class="cap" id="exc">Pick a region.</div><p style="font-size:15px">∪ means “or” (union). − means “difference” (in the first set, not the second). ∩ means “and” (intersection).</p></div></div>
+</section>
+
+<section class="card grid g2" style="margin-top:12px">
+<div><h2>Try with elements</h2>
+<label>A <input type="text" id="ea" value="1,2,3,4"></label>
+<label>B <input type="text" id="eb" value="3,4,5,6"></label>
+<label>C <input type="text" id="ec" value="4,6,7,8"></label>
+<p><button class="p" id="chk">Check</button></p><div id="eo" class="cap"></div></div>
+<div><h2>Quick quiz <span id="sc"></span></h2><div id="qz"></div></div>
+</section>
+</main>
+<footer><div class="id"><strong>K.SANKAR</strong><div>BT ASSISTANT</div><div>GHSS KANIYAMBADI</div></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+$('mq').textContent=('GHSS KANIYAMBADI   ★   ').repeat(16);
+const A=[150,120],B=[250,120],C=[200,200];
+
+/**
+ * Renders a 3-circle Venn SVG with reusable masked layers for:
+ * - b, c: circles B and C (for B ∪ C)
+ * - amb: A − B (A outside B)
+ * - amc: A − C (A outside C)
+ * - aonly: A − (B ∪ C) = (A − B) ∩ (A − C)
+ */
+function venn(id){
+ $(id).innerHTML=`<defs>
+   <mask id="${id}mAMB">
+     <rect width="400" height="300" fill="#000"/>
+     <circle cx="150" cy="120" r="80" fill="#fff"/>
+     <circle cx="250" cy="120" r="80" fill="#000"/>
+   </mask>
+   <mask id="${id}mAMC">
+     <rect width="400" height="300" fill="#000"/>
+     <circle cx="150" cy="120" r="80" fill="#fff"/>
+     <circle cx="200" cy="200" r="80" fill="#000"/>
+   </mask>
+   <mask id="${id}mAonly">
+     <rect width="400" height="300" fill="#000"/>
+     <circle cx="150" cy="120" r="80" fill="#fff"/>
+     <circle cx="250" cy="120" r="80" fill="#000"/>
+     <circle cx="200" cy="200" r="80" fill="#000"/>
+   </mask>
+ </defs>
+ <circle class="s b" cx="250" cy="120" r="80"/>
+ <circle class="s c" cx="200" cy="200" r="80"/>
+ <rect class="s amb" width="400" height="300" mask="url(#${id}mAMB)"/>
+ <rect class="s amc amb" width="400" height="300" mask="url(#${id}mAMC)"/>
+ <rect class="s aonly" width="400" height="300" mask="url(#${id}mAonly)"/>
+ <circle class="o" cx="150" cy="120" r="80"/>
+ <circle class="o" cx="250" cy="120" r="80"/>
+ <circle class="o" cx="200" cy="200" r="80"/>
+ <text class="l" x="62" y="48">A</text>
+ <text class="l" x="328" y="48">B</text>
+ <text class="l" x="288" y="268">C</text>`;
+}
+
+const T=['','B ∪ C','A − (B ∪ C)  .... (1)','A − B','A − C','(A − B) ∩ (A − C)  .... (2)'];
+const lit={1:['b','c'],2:['aonly'],3:['amb'],4:['amc'],5:['aonly']};
+const caps=[
+  'Press “Start animation” to verify the result step by step.',
+  'Step 1: Shade B ∪ C. This is everything that is in B or in C.',
+  'Step 2: Shade A − (B ∪ C). Remove B ∪ C from A, leaving only A .... (1).',
+  'Step 3: On a fresh diagram, shade A − B. This is the part of A outside B.',
+  'Step 4: Shade A − C. This is the part of A outside C.',
+  'Step 5: Take the common overlap of (A − B) and (A − C) to get (A − B) ∩ (A − C) .... (2).',
+  'Step 6: Both shaded regions match! From (1) and (2), A − (B ∪ C) = (A − B) ∩ (A − C). Verified!'
+];
+
+[1,2].forEach(i=>$('r1').insertAdjacentHTML('beforeend',`<div class="card d" id="d${i}"><svg id="s${i}" viewBox="0 0 400 300"></svg><b>${T[i]}</b></div>`));
+[3,4,5].forEach(i=>$('r2').insertAdjacentHTML('beforeend',`<div class="card d" id="d${i}"><svg id="s${i}" viewBox="0 0 400 300"></svg><b>${T[i]}</b></div>`));
+[1,2,3,4,5].forEach(i=>venn('s'+i));
+venn('vl');venn('vr');
+['vl','vr'].forEach(id=>lit[2].forEach(k=>$(id).querySelector('.'+k).classList.add('on')));
+
+let step=0,timer=null;
+function render(){
+ for(let i=1;i<=5;i++){
+  const d=$('d'+i);
+  d.classList.toggle('now',step===i);
+  d.classList.toggle('dim',step>0&&step<i);
+  $('s'+i).querySelectorAll('.s').forEach(e=>e.classList.remove('on'));
+  if(step>=i)lit[i].forEach(k=>$('s'+i).querySelector('.'+k).classList.add('on'));
+ }
+ $('cap').textContent=caps[step];
+ $('cmp').classList.toggle('show',step===6);
+ if(step===6)confetti();
+ $('play').textContent=timer?'⏸ Pause':(step===0?'▶ Start animation':'▶ Play');
+}
+function go(n){step=Math.max(0,Math.min(6,n));render();if(step===6)stop()}
+function stop(){clearInterval(timer);timer=null;$('play').textContent=step===0?'▶ Start animation':'▶ Play'}
+function start(){if(step>=6)step=0;go(step+1);timer=setInterval(()=>go(step+1),4600-$('spd').value*700);$('play').textContent='⏸ Pause'}
+$('play').onclick=()=>timer?stop():start();
+$('next').onclick=()=>{stop();go(step+1)};
+$('prev').onclick=()=>{stop();go(step-1)};
+$('rst').onclick=()=>{stop();go(0)};
+$('spd').oninput=()=>{if(timer){clearInterval(timer);timer=setInterval(()=>go(step+1),4600-$('spd').value*700)}};
+
+function confetti(){
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const cs=['#e11d68','#fbbf24','#38bdf8','#16a34a','#7c3aed','#f97316'];
+ for(let i=0;i<40;i++){
+  const e=document.createElement('div');
+  e.className='fall';
+  e.style.left=Math.random()*100+'vw';
+  e.style.background=cs[i%6];
+  e.style.animationDelay=Math.random()*.6+'s';
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),3200);
+ }
+}
+render();
+
+/* Region Explorer */
+const ex=$('ex'),cs={A:A,B:B,C:C};
+ex.innerHTML=`<defs>${['A','B','C'].map(k=>`<clipPath id="e${k}"><circle cx="${cs[k][0]}" cy="${cs[k][1]}" r="80"/></clipPath>`).join('')}<mask id="hm"></mask></defs>
+<rect id="hr" width="400" height="300" fill="#facc15" opacity="0"/>
+${['A','B','C'].map(k=>`<circle class="o" cx="${cs[k][0]}" cy="${cs[k][1]}" r="80"/>`).join('')}
+<text class="l" x="62" y="48">A</text><text class="l" x="328" y="48">B</text><text class="l" x="288" y="268">C</text>`;
+
+function pick(ev){
+ const r=ex.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*400,y=(ev.clientY-r.top)/r.height*300;
+ const ins=['A','B','C'].filter(k=>Math.hypot(x-cs[k][0],y-cs[k][1])<80),out=['A','B','C'].filter(k=>!ins.includes(k));
+ const hr=$('hr');
+ if(!ins.length){hr.setAttribute('opacity',0);$('exc').textContent='Outside A, B and C (only in the universal set).';return}
+ let inner='<rect width="400" height="300" fill="#fff"/>';
+ ins.forEach(k=>inner=`<g clip-path="url(#e${k})">${inner}</g>`);
+ out.forEach(k=>inner+=`<circle cx="${cs[k][0]}" cy="${cs[k][1]}" r="80" fill="#000"/>`);
+ document.getElementById('hm').innerHTML=inner;
+ hr.setAttribute('mask','url(#hm)');
+ hr.setAttribute('opacity',.85);
+ const name=ins.join(' ∩ ')+(ins.length<3?' only':'');
+ const part=ins.includes('A')&&!ins.includes('B')&&!ins.includes('C');
+ $('exc').innerHTML=`This region is <b>${name}</b>.`+(part
+   ?'<br><span class="chip">✔ Part of A − (B ∪ C) and of (A − B) ∩ (A − C)</span>'
+   :'<br>It is not part of A − (B ∪ C).');
+}
+ex.addEventListener('pointermove',pick);
+ex.addEventListener('pointerdown',pick);
+
+/* Try with elements */
+const P=s=>new Set(s.split(',').map(v=>v.trim()).filter(Boolean));
+const fmt=s=>'{'+[...s].join(', ')+'}';
+$('chk').onclick=()=>{
+ const a=P($('ea').value),b=P($('eb').value),c=P($('ec').value);
+ const bc=new Set([...b,...c]);
+ const lhs=new Set([...a].filter(v=>!bc.has(v)));
+ const amb=new Set([...a].filter(v=>!b.has(v)));
+ const amc=new Set([...a].filter(v=>!c.has(v)));
+ const rhs=new Set([...amb].filter(v=>amc.has(v)));
+ const eq=lhs.size===rhs.size&&[...lhs].every(v=>rhs.has(v));
+ $('eo').innerHTML=`B ∪ C = ${fmt(bc)}<br>A − (B ∪ C) = ${fmt(lhs)}<br>A − B = ${fmt(amb)}, A − C = ${fmt(amc)}<br>(A − B) ∩ (A − C) = ${fmt(rhs)}<br><b>${eq?'Both sides are equal ✔':'Not equal'}</b>`;
+};
+$('chk').click();
+
+/* Quick quiz */
+const Q=[
+ ['A − (B ∪ C) contains the elements of A that are…',['not in B and not in C','in both B and C','only in B'],0],
+ ['If A={1,2,3,4} and B={3,4,5,6}, then A − B =',['{1, 2}','{3, 4}','{5, 6}'],0],
+ ['By De Morgan’s Law of Set Difference, A − (B ∪ C) =',['(A − B) ∪ (A − C)','(A − B) ∩ (A − C)','(B ∪ C) − A'],1]
+];
+let score=0,done=0;
+Q.forEach((q,i)=>{
+ const d=document.createElement('div');
+ d.innerHTML=`<p style="margin:8px 0 2px"><b>${i+1}. ${q[0]}</b></p>`;
+ q[1].forEach((o,j)=>{
+  const b=document.createElement('button');
+  b.className='opt';
+  b.textContent=o;
+  b.onclick=()=>{
+   if(d.dataset.x)return;
+   d.dataset.x=1;
+   done++;
+   if(j===q[2]){b.classList.add('ok');score++}
+   else{b.classList.add('no');d.querySelectorAll('.opt')[q[2]].classList.add('ok')}
+   $('sc').textContent=`(Score: ${score}/${Q.length})`;
+   if(done===Q.length&&score===Q.length)confetti();
+  };
+  d.appendChild(b);
+ });
+ $('qz').appendChild(d);
+});
+</script></body></html>

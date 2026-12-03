@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercise 5.5 - Coordinate Geometry | GHSS KANIYAMBADI</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for crisp mathematical formulas, fractions, exponents, and pi symbols -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Tone.js for interactive audio feedback (no external sound URLs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <!-- Canvas Confetti for celebrations -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Poppins', 'sans-serif'],
+          },
+          animation: {
+            'marquee': 'marquee 24s linear infinite',
+            'pop': 'pop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+            pop: {
+              '0%': { transform: 'scale(0.92)', opacity: '0' },
+              '100%': { transform: 'scale(1)', opacity: '1' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #f3f6ff;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.14) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.13) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.13) 0px, transparent 50%),
+        radial-gradient(at 0% 100%, rgba(245, 158, 11, 0.13) 0px, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    .marquee-wrapper:hover .animate-marquee {
+      animation-play-state: paused;
+    }
+
+    .katex {
+      font-size: 1.08em !important;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #certificate-card {
+        box-shadow: none !important;
+        border: 4px double #312e81 !important;
+        margin: 0 auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col text-slate-800 antialiased selection:bg-indigo-600 selection:text-white">
+
+  <!-- =========================================================
+       TOP SCROLLING MARQUEE BANNER (GHSS KANIYAMBADI)
+       ========================================================= -->
+  <header class="no-print sticky top-0 z-40 shadow-md">
+    <div class="bg-gradient-to-r from-indigo-700 via-purple-700 to-pink-600 text-white py-2 overflow-hidden marquee-wrapper border-b border-white/20">
+      <div class="flex whitespace-nowrap animate-marquee w-max">
+        <div class="flex items-center space-x-8 px-4 font-display font-bold tracking-wide text-sm sm:text-base">
+          <span class="inline-flex items-center gap-2 bg-white/15 px-3 py-0.5 rounded-full">
+            ⭐🏫 <span class="text-amber-300 font-extrabold">GHSS KANIYAMBADI</span> ⭐
+          </span>
+          <span>📐 Class 10 Mathematics - Exercise 5.5 (Coordinate Geometry)</span>
+          <span class="inline-flex items-center gap-2 bg-white/15 px-3 py-0.5 rounded-full">
+            👨‍🏫 Created by: <span class="text-cyan-200">K.Sankar, BT Maths, GHSS KANIYAMBADI</span>
+          </span>
+          <span>📊 Area of Triangle, Slopes &amp; Straight Lines • Instant Step-by-Step Solutions</span>
+        </div>
+        <div class="flex items-center space-x-8 px-4 font-display font-bold tracking-wide text-sm sm:text-base" aria-hidden="true">
+          <span class="inline-flex items-center gap-2 bg-white/15 px-3 py-0.5 rounded-full">
+            ⭐🏫 <span class="text-amber-300 font-extrabold">GHSS KANIYAMBADI</span> ⭐
+          </span>
+          <span>📐 Class 10 Mathematics - Exercise 5.5 (Coordinate Geometry)</span>
+          <span class="inline-flex items-center gap-2 bg-white/15 px-3 py-0.5 rounded-full">
+            👨‍🏫 Created by: <span class="text-cyan-200">K.Sankar, BT Maths, GHSS KANIYAMBADI</span>
+          </span>
+          <span>📊 Area of Triangle, Slopes &amp; Straight Lines • Instant Step-by-Step Solutions</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation / Control Header -->
+    <div class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 py-3">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 text-white flex items-center justify-center font-display font-extrabold text-lg shadow-md">
+            (x,y)
+          </div>
+          <div>
+            <h1 class="font-display font-extrabold text-base sm:text-xl bg-gradient-to-r from-indigo-700 via-purple-700 to-pink-600 bg-clip-text text-transparent leading-tight">
+              Exercise 5.5 - Coordinate Geometry
+            </h1>
+            <p class="text-xs sm:text-sm font-semibold text-slate-600">
+              K.Sankar, BT Maths, <span class="text-indigo-700 font-bold">GHSS KANIYAMBADI</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Timer Toggle & Sound Toggle -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button
+            id="timer-toggle-btn"
+            onclick="toggleTimerVisibility()"
+            title="Show or Hide Quiz Timer"
+            class="hidden items-center gap-1.5 bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer"
+          >
+            <span>⏱️</span>
+            <span id="timer-display">00:00</span>
+          </button>
+
+          <button
+            id="sound-toggle-btn"
+            onclick="toggleSound()"
+            title="Toggle Sound Effects"
+            class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 font-semibold text-xs sm:text-sm transition cursor-pointer"
+          >
+            <span id="sound-icon">🔊</span>
+            <span class="hidden sm:inline" id="sound-label">Sound On</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN APPLICATION CONTAINER
+       ========================================================= -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- 1. WELCOME / STUDENT ENTRY SCREEN -->
+    <section id="welcome-screen" class="max-w-2xl mx-auto animate-pop">
+      <div class="bg-white rounded-3xl shadow-xl border border-indigo-100 overflow-hidden">
+        <!-- Colorful Top Card Banner -->
+        <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 p-6 sm:p-8 text-white relative overflow-hidden">
+          <div class="absolute -right-8 -top-8 w-36 h-36 bg-white/10 rounded-full blur-xl"></div>
+          <div class="absolute -left-8 -bottom-8 w-36 h-36 bg-pink-400/20 rounded-full blur-xl"></div>
+
+          <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3">
+            <span>🎓 Class 10 State Board Mathematics</span>
+          </div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl mb-2">
+            Exercise 5.5: Coordinate Geometry
+          </h2>
+          <p class="text-indigo-100 text-sm sm:text-base">
+            Practice all 15 multiple-choice questions on area of triangles, collinearity, slopes, and equations of straight lines with instant step-by-step solutions!
+          </p>
+        </div>
+
+        <!-- Body Form -->
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- Teacher Identity Highlight Card -->
+          <div class="flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 border border-amber-200/80">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center text-2xl shadow-sm shrink-0">
+              👨‍🏫
+            </div>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-700">Created &amp; Guided By</div>
+              <div class="font-display font-extrabold text-base sm:text-lg text-slate-900">
+                K.Sankar, BT Maths, GHSS KANIYAMBADI
+              </div>
+            </div>
+          </div>
+
+          <!-- Quiz Highlights Grid -->
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="p-3 rounded-2xl bg-indigo-50 border border-indigo-100">
+              <div class="text-xl sm:text-2xl font-extrabold text-indigo-700">15</div>
+              <div class="text-xs font-semibold text-slate-600">MCQs</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-100">
+              <div class="text-xl sm:text-2xl font-extrabold text-emerald-700">100%</div>
+              <div class="text-xs font-semibold text-slate-600">Step Solutions</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-pink-50 border border-pink-100">
+              <div class="text-xl sm:text-2xl font-extrabold text-pink-700">🏆</div>
+              <div class="text-xs font-semibold text-slate-600">Certificate</div>
+            </div>
+          </div>
+
+          <!-- Student Input Form -->
+          <form id="start-quiz-form" onsubmit="startQuiz(event)" class="space-y-4">
+            <div>
+              <label for="student-name" class="block text-sm font-bold text-slate-700 mb-1.5">
+                Enter Student Full Name <span class="text-slate-400 font-normal">(or jump right in as Guest)</span>
+              </label>
+              <input
+                type="text"
+                id="student-name"
+                maxlength="45"
+                placeholder="e.g., R. Kavya / S. Karthik"
+                class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none text-base font-semibold text-slate-800 transition"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="student-class" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
+                  Class &amp; Section
+                </label>
+                <input
+                  type="text"
+                  id="student-class"
+                  value="Class 10 - A"
+                  maxlength="20"
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none text-sm font-semibold text-slate-700"
+                />
+              </div>
+              <div>
+                <label for="student-school" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
+                  School Name
+                </label>
+                <input
+                  type="text"
+                  id="student-school"
+                  value="GHSS KANIYAMBADI"
+                  maxlength="40"
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none text-sm font-semibold text-slate-700"
+                />
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center gap-2 text-sm font-semibold text-slate-700">
+                <span>⏱️</span>
+                <span>Enable Live Quiz Timer</span>
+              </div>
+              <input
+                type="checkbox"
+                id="enable-timer-checkbox"
+                checked
+                class="w-5 h-5 accent-indigo-600 rounded cursor-pointer"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button
+                type="submit"
+                class="sm:col-span-2 py-4 px-6 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-700 hover:via-purple-700 hover:to-pink-700 text-white font-display font-bold text-lg shadow-lg shadow-indigo-500/30 hover:shadow-xl transform hover:-translate-y-0.5 transition cursor-pointer flex items-center justify-center gap-2"
+              >
+                <span>🚀 Start Exercise 5.5 Quiz</span>
+              </button>
+              <button
+                type="button"
+                onclick="quickStartGuest()"
+                class="py-4 px-4 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-display font-bold text-sm sm:text-base border border-amber-300 transition cursor-pointer flex items-center justify-center gap-1.5"
+              >
+                <span>⚡ Quick Start</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ACTIVE QUIZ SCREEN -->
+    <section id="quiz-screen" class="hidden space-y-6">
+      <!-- Top Student, Progress, Streak & Score Bar -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-lg">
+            🧑‍🎓
+          </div>
+          <div>
+            <div class="text-xs font-semibold text-slate-500">Student</div>
+            <div id="display-student-name" class="font-bold text-slate-800 text-sm sm:text-base">Student Name</div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="flex-grow max-w-md w-full order-3 sm:order-2">
+          <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+            <span id="progress-text">Question 1 of 15</span>
+            <span id="answered-count-text">0 / 15 Answered</span>
+          </div>
+          <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200/60">
+            <div id="progress-bar-fill" class="h-full rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 transition-all duration-300" style="width: 6.66%"></div>
+          </div>
+        </div>
+
+        <!-- Live Streak & Score Badges -->
+        <div class="flex items-center gap-2 order-2 sm:order-3">
+          <div class="px-3 py-1.5 rounded-xl bg-orange-50 border border-orange-200 text-orange-700 font-bold text-xs sm:text-sm" title="Current Correct Streak">
+            🔥 Streak: <span id="live-streak">0</span>
+          </div>
+          <div class="px-3.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold text-xs sm:text-sm">
+            ⭐ Score: <span id="live-score">0</span> / 15
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Two-Column Grid: Question Card + Question Palette -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left / Main Question Card (8 cols) -->
+        <div class="lg:col-span-8 space-y-4">
+          <div id="question-card" class="bg-white rounded-3xl shadow-lg border border-slate-200/80 p-5 sm:p-8 transition-all">
+            <!-- Question Header -->
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span id="question-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-700">
+                Question 1 of 15
+              </span>
+              <span id="topic-tag" class="text-xs font-bold px-3 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200">
+                Cone
+              </span>
+            </div>
+
+            <!-- Question Text -->
+            <div id="question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed mb-6">
+              <!-- Populated dynamically with KaTeX -->
+            </div>
+
+            <!-- Options List -->
+            <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Instant Feedback & Step-by-Step Explanation Box -->
+            <div id="feedback-box" class="hidden mt-6 p-5 rounded-2xl border-2 animate-pop">
+              <div class="flex items-start gap-3">
+                <div id="feedback-icon" class="text-2xl shrink-0 mt-0.5">✅</div>
+                <div class="space-y-1.5">
+                  <h4 id="feedback-title" class="font-display font-extrabold text-base sm:text-lg">
+                    Correct Answer!
+                  </h4>
+                  <div class="text-xs font-bold uppercase tracking-wider opacity-75">
+                    Step-by-Step Explanation:
+                  </div>
+                  <p id="feedback-explanation" class="text-sm sm:text-base leading-relaxed font-medium">
+                    <!-- Populated dynamically -->
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Navigation Controls -->
+            <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <button
+                id="prev-btn"
+                onclick="navigateQuestion(-1)"
+                class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-bold text-sm transition cursor-pointer flex items-center gap-1.5"
+              >
+                ← Previous
+              </button>
+
+              <div class="flex items-center gap-3">
+                <button
+                  id="next-btn"
+                  onclick="navigateQuestion(1)"
+                  class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-500/20 transition cursor-pointer flex items-center gap-1.5"
+                >
+                  Next Question →
+                </button>
+
+                <button
+                  id="finish-btn"
+                  onclick="finishQuiz()"
+                  class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold text-sm shadow-md shadow-emerald-500/25 transition cursor-pointer flex items-center gap-1.5"
+                >
+                  🏁 Submit &amp; View Scorecard
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar: Question Palette & Formula Tip (4 cols) -->
+        <aside class="lg:col-span-4 space-y-4">
+          <div class="bg-white rounded-3xl shadow-md border border-slate-200/80 p-5">
+            <h3 class="font-display font-bold text-base text-slate-800 mb-3 flex items-center justify-between">
+              <span>🧭 Question Palette</span>
+              <span class="text-xs font-semibold text-slate-500">Tap to jump</span>
+            </h3>
+
+            <!-- 15 Question Buttons Grid -->
+            <div id="question-palette" class="grid grid-cols-5 gap-2.5 mb-5">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Legend -->
+            <div class="grid grid-cols-2 gap-2 text-xs font-semibold text-slate-600 pt-3 border-t border-slate-100">
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-md bg-emerald-500 inline-block"></span> Correct
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-md bg-rose-500 inline-block"></span> Incorrect
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-md ring-2 ring-indigo-600 bg-indigo-50 inline-block"></span> Current
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-md bg-slate-100 border border-slate-300 inline-block"></span> Unanswered
+              </div>
+            </div>
+          </div>
+
+          <!-- Teacher Formula Tip Box -->
+          <div class="bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 rounded-3xl p-5 text-white shadow-md">
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-100 mb-1">📐 Coordinate Geometry Tip</div>
+            <p class="text-sm leading-relaxed text-white/95 mb-3">
+              Remember: Parallel lines have equal slopes ($m_1 = m_2$), while perpendicular lines satisfy $m_1 \times m_2 = -1$. For any line $ax + by + c = 0$, the slope is $m = -\frac{a}{b}$.
+            </p>
+            <div class="text-xs font-bold text-amber-300 border-t border-white/20 pt-2.5">
+              — K.Sankar, BT Maths, GHSS KANIYAMBADI
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. FINAL SCORECARD & CERTIFICATE SCREEN -->
+    <section id="result-screen" class="hidden max-w-4xl mx-auto space-y-6 animate-pop">
+
+      <!-- Action Buttons (Hidden on Print) -->
+      <div class="no-print flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+        <button
+          onclick="restartQuiz()"
+          class="px-5 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-sm transition cursor-pointer flex items-center gap-2"
+        >
+          🔄 Retake Quiz
+        </button>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            onclick="downloadCertificateImage()"
+            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm shadow-md transition cursor-pointer flex items-center gap-2"
+          >
+            📥 Download Scorecard (PNG)
+          </button>
+          <button
+            onclick="window.print()"
+            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-sm shadow-md transition cursor-pointer flex items-center gap-2"
+          >
+            🖨️ Print Certificate
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable / Downloadable Achievement Certificate -->
+      <div id="certificate-card" class="bg-white rounded-3xl shadow-2xl border-4 border-indigo-900/15 p-6 sm:p-10 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-32 h-32 bg-gradient-to-br from-indigo-500/15 to-transparent rounded-br-full pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-32 h-32 bg-gradient-to-tl from-pink-500/15 to-transparent rounded-tl-full pointer-events-none"></div>
+
+        <!-- Inner Ornamental Border -->
+        <div class="border-2 border-dashed border-indigo-300 rounded-2xl p-6 sm:p-8 text-center space-y-6">
+          <!-- School Header -->
+          <div class="space-y-1">
+            <div class="inline-block px-4 py-1 rounded-full bg-indigo-100 text-indigo-800 font-extrabold text-xs tracking-widest uppercase">
+              Government Higher Secondary School
+            </div>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-indigo-900 tracking-tight">
+              GHSS KANIYAMBADI
+            </h2>
+            <p class="text-sm sm:text-base font-bold text-purple-700">
+              Class 10 Mathematics — Achievement Scorecard
+            </p>
+          </div>
+
+          <div class="w-24 h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 mx-auto rounded-full"></div>
+
+          <!-- Student Details -->
+          <div class="space-y-2">
+            <p class="text-sm text-slate-500 font-semibold uppercase tracking-wider">This is to certify that</p>
+            <h3 id="cert-student-name" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 underline decoration-amber-400 decoration-4 underline-offset-8">
+              Student Name
+            </h3>
+            <p id="cert-student-meta" class="text-sm font-semibold text-slate-600 pt-1">
+              Class 10 - A • GHSS KANIYAMBADI
+            </p>
+            <p class="text-sm sm:text-base text-slate-700 max-w-xl mx-auto pt-1">
+              has successfully completed the interactive assessment on <strong class="text-indigo-700">Exercise 5.5 - Coordinate Geometry</strong>.
+            </p>
+          </div>
+
+          <!-- Performance Stats Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl mx-auto pt-2">
+            <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+              <div class="text-xs font-bold uppercase text-indigo-600">Total Score</div>
+              <div id="cert-score" class="font-display font-extrabold text-2xl sm:text-3xl text-indigo-900 mt-1">15 / 15</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <div class="text-xs font-bold uppercase text-emerald-600">Accuracy</div>
+              <div id="cert-accuracy" class="font-display font-extrabold text-2xl sm:text-3xl text-emerald-800 mt-1">100%</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+              <div class="text-xs font-bold uppercase text-amber-600">Grade</div>
+              <div id="cert-grade" class="font-display font-extrabold text-2xl sm:text-3xl text-amber-800 mt-1">A+</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-pink-50 border border-pink-200">
+              <div class="text-xs font-bold uppercase text-pink-600">Best Streak</div>
+              <div id="cert-streak" class="font-display font-extrabold text-2xl sm:text-3xl text-pink-800 mt-1">🔥 15</div>
+            </div>
+          </div>
+
+          <!-- Performance Remark Banner -->
+          <div id="cert-remark" class="inline-block px-5 py-2 rounded-2xl bg-gradient-to-r from-amber-100 to-yellow-100 border border-amber-300 text-amber-900 font-bold text-sm sm:text-base">
+            🌟 Outstanding Mastery in Coordinate Geometry!
+          </div>
+
+          <!-- Footer Signatures -->
+          <div class="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-left">
+            <div>
+              <div class="text-xs font-semibold text-slate-500">Date &amp; Time Taken</div>
+              <div id="cert-date" class="text-sm font-bold text-slate-800">November 21, 2026 • 02:15</div>
+            </div>
+
+            <div class="text-center sm:text-right">
+              <div class="font-display font-extrabold text-base sm:text-lg text-indigo-900">
+                K.Sankar, BT Maths
+              </div>
+              <div class="text-xs sm:text-sm font-bold text-slate-600">
+                GHSS KANIYAMBADI
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Complete Answer Key & Review Section -->
+      <div class="no-print bg-white rounded-3xl shadow-lg border border-slate-200/80 p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <h3 class="font-display font-extrabold text-xl text-slate-900">
+            📋 Detailed Answer Key &amp; Review
+          </h3>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700">
+            All 15 Coordinate Geometry Solutions
+          </span>
+        </div>
+
+        <div id="review-list" class="space-y-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       PROMINENT TEACHER IDENTITY FOOTER
+       ========================================================= -->
+  <footer class="no-print mt-12 bg-slate-900 text-white border-t-4 border-indigo-500">
+    <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-900 font-extrabold flex items-center justify-center text-lg shadow">
+          🎓
+        </div>
+        <div>
+          <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold">
+            Class 10 Mathematics • Exercise 5.5 (Coordinate Geometry)
+          </div>
+          <div class="font-display font-bold text-sm sm:text-base text-amber-300">
+            Created by: K.Sankar, BT Maths, GHSS KANIYAMBADI
+          </div>
+        </div>
+      </div>
+
+      <div class="text-xs text-slate-400 font-medium">
+        Interactive Mathematics Learning Portal • <span class="text-white font-semibold">GHSS KANIYAMBADI</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       APPLICATION LOGIC & EXERCISE 5.5 QUESTION BANK
+       ========================================================= -->
+  <script>
+    const quizData = [
+      {
+        id: 1,
+        topic: "Area of Triangle",
+        question: "The area of triangle formed by the points $(-5,0)$, $(0,-5)$ and $(5,0)$ is",
+        options: [
+          { key: "A", text: "$0\\text{ sq.units}$" },
+          { key: "B", text: "$25\\text{ sq.units}$" },
+          { key: "C", text: "$5\\text{ sq.units}$" },
+          { key: "D", text: "none of these" }
+        ],
+        correct: "B",
+        explanation: "The base along the $X$-axis from $(-5,0)$ to $(5,0)$ has length $5 - (-5) = 10\\text{ units}$, and the height from $(0,-5)$ to the $X$-axis is $5\\text{ units}$. Area $= \\dfrac{1}{2} \\times \\text{base} \\times \\text{height} = \\dfrac{1}{2} \\times 10 \\times 5 = 25\\text{ sq.units}$."
+      },
+      {
+        id: 2,
+        topic: "Straight Lines",
+        question: "A man walks near a wall, such that the distance between him and the wall is $10\\text{ units}$. Consider the wall to be the $Y\\text{ axis}$. The path travelled by the man is",
+        options: [
+          { key: "A", text: "$x = 10$" },
+          { key: "B", text: "$y = 10$" },
+          { key: "C", text: "$x = 0$" },
+          { key: "D", text: "$y = 0$" }
+        ],
+        correct: "A",
+        explanation: "Since the wall is along the $Y$-axis ($x = 0$) and the man remains at a constant distance of $10\\text{ units}$ from it, his path is a line parallel to the $Y$-axis given by $x = 10$."
+      },
+      {
+        id: 3,
+        topic: "Straight Lines",
+        question: "The straight line given by the equation $x = 11$ is",
+        options: [
+          { key: "A", text: "parallel to $X\\text{ axis}$" },
+          { key: "B", text: "parallel to $Y\\text{ axis}$" },
+          { key: "C", text: "passing through the origin" },
+          { key: "D", text: "passing through the point $(0,11)$" }
+        ],
+        correct: "B",
+        explanation: "Any equation of the form $x = c$ (where $c$ is a non-zero constant) represents a straight line parallel to the $Y$-axis at a distance of $|c|$ units."
+      },
+      {
+        id: 4,
+        topic: "Collinearity",
+        question: "If $(5,7)$, $(3,p)$ and $(6,6)$ are collinear, then the value of $p$ is",
+        options: [
+          { key: "A", text: "$3$" },
+          { key: "B", text: "$6$" },
+          { key: "C", text: "$9$" },
+          { key: "D", text: "$12$" }
+        ],
+        correct: "C",
+        explanation: "Since the points are collinear, Slope of $AB =$ Slope of $AC$: $\\dfrac{p - 7}{3 - 5} = \\dfrac{6 - 7}{6 - 5} \\implies \\dfrac{p - 7}{-2} = \\dfrac{-1}{1} \\implies p - 7 = 2 \\implies p = 9$."
+      },
+      {
+        id: 5,
+        topic: "Intersection of Lines",
+        question: "The point of intersection of $3x - y = 4$ and $x + y = 8$ is",
+        options: [
+          { key: "A", text: "$(5,3)$" },
+          { key: "B", text: "$(2,4)$" },
+          { key: "C", text: "$(3,5)$" },
+          { key: "D", text: "$(4,4)$" }
+        ],
+        correct: "C",
+        explanation: "Adding the two equations: $(3x - y) + (x + y) = 4 + 8 \\implies 4x = 12 \\implies x = 3$. Substituting $x = 3$ into $x + y = 8$ gives $3 + y = 8 \\implies y = 5$. Thus, the point is $(3,5)$."
+      },
+      {
+        id: 6,
+        topic: "Slope of a Line",
+        question: "The slope of the line joining $(12,3)$, $(4,a)$ is $\\dfrac{1}{8}$. The value of '$a$' is",
+        options: [
+          { key: "A", text: "$1$" },
+          { key: "B", text: "$4$" },
+          { key: "C", text: "$-5$" },
+          { key: "D", text: "$2$" }
+        ],
+        correct: "D",
+        explanation: "Slope $m = \\dfrac{y_2 - y_1}{x_2 - x_1} = \\dfrac{a - 3}{4 - 12} = \\dfrac{a - 3}{-8}$. Given $m = \\dfrac{1}{8}$, so $\\dfrac{a - 3}{-8} = \\dfrac{1}{8} \\implies a - 3 = -1 \\implies a = 2$."
+      },
+      {
+        id: 7,
+        topic: "Perpendicular Slopes",
+        question: "The slope of the line which is perpendicular to a line joining the points $(0,0)$ and $(-8,8)$ is",
+        options: [
+          { key: "A", text: "$-1$" },
+          { key: "B", text: "$1$" },
+          { key: "C", text: "$\\dfrac{1}{3}$" },
+          { key: "D", text: "$-8$" }
+        ],
+        correct: "B",
+        explanation: "Slope of the given line $m_1 = \\dfrac{8 - 0}{-8 - 0} = \\dfrac{8}{-8} = -1$. Slope of the perpendicular line $m_2 = -\\dfrac{1}{m_1} = -\\dfrac{1}{-1} = 1$."
+      },
+      {
+        id: 8,
+        topic: "Perpendicular Bisector",
+        question: "If slope of the line $PQ$ is $\\dfrac{1}{\\sqrt{3}}$ then slope of the perpendicular bisector of $PQ$ is",
+        options: [
+          { key: "A", text: "$\\sqrt{3}$" },
+          { key: "B", text: "$-\\sqrt{3}$" },
+          { key: "C", text: "$\\dfrac{1}{\\sqrt{3}}$" },
+          { key: "D", text: "$0$" }
+        ],
+        correct: "B",
+        explanation: "The perpendicular bisector of $PQ$ is perpendicular to $PQ$. Therefore, its slope is $-\\dfrac{1}{1/\\sqrt{3}} = -\\sqrt{3}$."
+      },
+      {
+        id: 9,
+        topic: "Intercept Form",
+        question: "If $A$ is a point on the $Y\\text{ axis}$ whose ordinate is $8$ and $B$ is a point on the $X\\text{ axis}$ whose abscissae is $5$ then the equation of the line $AB$ is",
+        options: [
+          { key: "A", text: "$8x + 5y = 40$" },
+          { key: "B", text: "$8x - 5y = 40$" },
+          { key: "C", text: "$x = 8$" },
+          { key: "D", text: "$y = 5$" }
+        ],
+        correct: "A",
+        explanation: "Here $x$-intercept $a = 5$ and $y$-intercept $b = 8$. Using the intercept form $\\dfrac{x}{a} + \\dfrac{y}{b} = 1 \\implies \\dfrac{x}{5} + \\dfrac{y}{8} = 1$. Multiplying through by $40$ gives $8x + 5y = 40$."
+      },
+      {
+        id: 10,
+        topic: "Perpendicular Lines",
+        question: "The equation of a line passing through the origin and perpendicular to the line $7x - 3y + 4 = 0$ is",
+        options: [
+          { key: "A", text: "$7x - 3y + 4 = 0$" },
+          { key: "B", text: "$3x - 7y + 4 = 0$" },
+          { key: "C", text: "$3x + 7y = 0$" },
+          { key: "D", text: "$7x - 3y = 0$" }
+        ],
+        correct: "C",
+        explanation: "Any line perpendicular to $7x - 3y + 4 = 0$ has the form $3x + 7y + k = 0$. Since it passes through the origin $(0,0)$, $3(0) + 7(0) + k = 0 \\implies k = 0$. Hence, $3x + 7y = 0$."
+      },
+      {
+        id: 11,
+        topic: "Parallel & Perpendicular Lines",
+        question: "Consider four straight lines:<br>(i) $l_1; 3y = 4x + 5$ &nbsp; (ii) $l_2; 4y = 3x - 1$ &nbsp; (iii) $l_3; 4y + 3x = 7$ &nbsp; (iv) $l_4; 4x + 3y = 2$<br>Which of the following statement is true?",
+        options: [
+          { key: "A", text: "$l_1$ and $l_2$ are perpendicular" },
+          { key: "B", text: "$l_1$ and $l_4$ are parallel" },
+          { key: "C", text: "$l_2$ and $l_4$ are perpendicular" },
+          { key: "D", text: "$l_2$ and $l_3$ are parallel" }
+        ],
+        correct: "C",
+        explanation: "Slopes: $m_1 = \\dfrac{4}{3}$, $m_2 = \\dfrac{3}{4}$, $m_3 = -\\dfrac{3}{4}$, and $m_4 = -\\dfrac{4}{3}$. Since $m_2 \\times m_4 = \\dfrac{3}{4} \\times \\left(-\\dfrac{4}{3}\\right) = -1$, lines $l_2$ and $l_4$ are perpendicular."
+      },
+      {
+        id: 12,
+        topic: "Slope-Intercept Form",
+        question: "A straight line has equation $8y = 4x + 21$. Which of the following is true",
+        options: [
+          { key: "A", text: "The slope is $0.5$ and the $y\\text{ intercept}$ is $2.6$" },
+          { key: "B", text: "The slope is $5$ and the $y\\text{ intercept}$ is $1.6$" },
+          { key: "C", text: "The slope is $0.5$ and the $y\\text{ intercept}$ is $1.6$" },
+          { key: "D", text: "The slope is $5$ and the $y\\text{ intercept}$ is $2.6$" }
+        ],
+        correct: "A",
+        explanation: "Dividing $8y = 4x + 21$ by $8$ gives $y = \\dfrac{4}{8}x + \\dfrac{21}{8} = 0.5x + 2.625$. Thus, the slope is $0.5$ and the $y$-intercept is approximately $2.6$."
+      },
+      {
+        id: 13,
+        topic: "Quadrilaterals & Slopes",
+        question: "When proving that a quadrilateral is a trapezium, it is necessary to show",
+        options: [
+          { key: "A", text: "Two sides are parallel." },
+          { key: "B", text: "Two parallel and two non-parallel sides." },
+          { key: "C", text: "Opposite sides are parallel." },
+          { key: "D", text: "All sides are of equal length." }
+        ],
+        correct: "B",
+        explanation: "By definition, a trapezium is a quadrilateral with exactly one pair of parallel opposite sides and one pair of non-parallel opposite sides."
+      },
+      {
+        id: 14,
+        topic: "Quadrilaterals & Slopes",
+        question: "When proving that a quadrilateral is a parallelogram by using slopes you must find",
+        options: [
+          { key: "A", text: "The slopes of two sides" },
+          { key: "B", text: "The slopes of two pair of opposite sides" },
+          { key: "C", text: "The lengths of all sides" },
+          { key: "D", text: "Both the lengths and slopes of two sides" }
+        ],
+        correct: "B",
+        explanation: "To prove a quadrilateral is a parallelogram using slopes, you must show that both pairs of opposite sides are parallel by finding the slopes of both pairs of opposite sides."
+      },
+      {
+        id: 15,
+        topic: "Intersection of Lines",
+        question: "$(2, 1)$ is the point of intersection of two lines.",
+        options: [
+          { key: "A", text: "$x - y - 3 = 0;\\ 3x - y - 7 = 0$" },
+          { key: "B", text: "$x + y = 3;\\ 3x + y = 7$" },
+          { key: "C", text: "$3x + y = 3;\\ x + y = 7$" },
+          { key: "D", text: "$x + 3y - 3 = 0;\\ x - y - 7 = 0$" }
+        ],
+        correct: "B",
+        explanation: "Substituting $(x, y) = (2, 1)$ into option (B): $2 + 1 = 3$ (satisfied) and $3(2) + 1 = 6 + 1 = 7$ (satisfied). Hence $(2, 1)$ is their point of intersection."
+      }
+    ];
+
+    // Quiz State
+    let currentQuestionIndex = 0;
+    let userAnswers = new Array(quizData.length).fill(null);
+    let studentName = "";
+    let studentClass = "Class 10 - A";
+    let studentSchool = "GHSS KANIYAMBADI";
+    let soundEnabled = true;
+    let timerEnabled = true;
+    let timerHidden = false;
+    let timerInterval = null;
+    let secondsElapsed = 0;
+    let currentStreak = 0;
+    let bestStreak = 0;
+    let audioCtx = null;
+
+    // Sound Synthesizer using Web Audio API
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const playTone = (freq, startOffset, duration, waveType = "triangle", gainVal = 0.16) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = waveType;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime + startOffset);
+          gain.gain.setValueAtTime(gainVal, audioCtx.currentTime + startOffset);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + startOffset + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + startOffset);
+          osc.stop(audioCtx.currentTime + startOffset + duration);
+        };
+
+        if (type === "correct") {
+          playTone(523.25, 0, 0.14);
+          playTone(659.25, 0.09, 0.14);
+          playTone(783.99, 0.18, 0.24);
+        } else if (type === "wrong") {
+          playTone(220.0, 0, 0.18, "sawtooth", 0.1);
+          playTone(174.61, 0.14, 0.24, "sawtooth", 0.1);
+        } else if (type === "click") {
+          playTone(440.0, 0, 0.06, "sine", 0.1);
+        } else if (type === "finish") {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            playTone(freq, i * 0.1, 0.22);
+          });
+        }
+      } catch (e) {
+        console.warn("Audio feedback skipped:", e);
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById("sound-icon").textContent = soundEnabled ? "🔊" : "🔇";
+      document.getElementById("sound-label").textContent = soundEnabled ? "Sound On" : "Muted";
+      if (soundEnabled) playSound("click");
+    }
+
+    function formatTime(secs) {
+      const mins = Math.floor(secs / 60).toString().padStart(2, "0");
+      const remSecs = (secs % 60).toString().padStart(2, "0");
+      return `${mins}:${remSecs}`;
+    }
+
+    function toggleTimerVisibility() {
+      timerHidden = !timerHidden;
+      const display = document.getElementById("timer-display");
+      display.textContent = timerHidden ? "Hidden" : formatTime(secondsElapsed);
+      playSound("click");
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      secondsElapsed = 0;
+      timerHidden = !timerEnabled;
+
+      const badge = document.getElementById("timer-toggle-btn");
+      const display = document.getElementById("timer-display");
+      badge.classList.remove("hidden");
+      badge.classList.add("flex");
+      display.textContent = timerHidden ? "Hidden" : "00:00";
+
+      timerInterval = setInterval(() => {
+        secondsElapsed++;
+        if (!timerHidden) {
+          display.textContent = formatTime(secondsElapsed);
+        }
+      }, 1000);
+    }
+
+    function renderMath(element) {
+      if (typeof renderMathInElement === "function" && element) {
+        renderMathInElement(element, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function startQuiz(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById("student-name").value.trim();
+
+      studentName = nameInput || "Student";
+      studentClass = document.getElementById("student-class").value.trim() || "Class 10";
+      studentSchool = document.getElementById("student-school").value.trim() || "GHSS KANIYAMBADI";
+      timerEnabled = document.getElementById("enable-timer-checkbox").checked;
+
+      launchQuizSession();
+    }
+
+    function quickStartGuest() {
+      const nameInput = document.getElementById("student-name").value.trim();
+      studentName = nameInput || "GHSS Student";
+      studentClass = document.getElementById("student-class").value.trim() || "Class 10 - A";
+      studentSchool = document.getElementById("student-school").value.trim() || "GHSS KANIYAMBADI";
+      timerEnabled = document.getElementById("enable-timer-checkbox").checked;
+
+      launchQuizSession();
+    }
+
+    function launchQuizSession() {
+      document.getElementById("display-student-name").textContent = `${studentName} (${studentClass})`;
+      document.getElementById("welcome-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("quiz-screen").classList.remove("hidden");
+
+      currentQuestionIndex = 0;
+      userAnswers = new Array(quizData.length).fill(null);
+      currentStreak = 0;
+      bestStreak = 0;
+
+      playSound("click");
+      startTimer();
+      renderQuestion();
+      renderPalette();
+      updateScoreAndProgress();
+    }
+
+    function renderQuestion() {
+      const q = quizData[currentQuestionIndex];
+      const userAnswer = userAnswers[currentQuestionIndex];
+
+      document.getElementById("question-badge").textContent = `Question ${q.id} of ${quizData.length}`;
+      document.getElementById("topic-tag").textContent = q.topic;
+
+      const questionTextEl = document.getElementById("question-text");
+      questionTextEl.innerHTML = `${q.id}. ${q.question}`;
+
+      const optionsContainer = document.getElementById("options-container");
+      optionsContainer.innerHTML = "";
+
+      q.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+
+        let stateClasses = "bg-slate-50 hover:bg-indigo-50/80 border-slate-200 hover:border-indigo-400 text-slate-800 cursor-pointer";
+        let badgeClasses = "bg-white text-indigo-700 border-slate-300";
+
+        if (userAnswer !== null) {
+          if (opt.key === q.correct) {
+            stateClasses = "bg-emerald-50 border-emerald-500 text-emerald-950 ring-2 ring-emerald-500/20";
+            badgeClasses = "bg-emerald-600 text-white border-emerald-600";
+          } else if (opt.key === userAnswer && userAnswer !== q.correct) {
+            stateClasses = "bg-rose-50 border-rose-500 text-rose-950 ring-2 ring-rose-500/20";
+            badgeClasses = "bg-rose-600 text-white border-rose-600";
+          } else {
+            stateClasses = "bg-slate-50/60 border-slate-200 text-slate-400 opacity-75";
+            badgeClasses = "bg-slate-100 text-slate-400 border-slate-200";
+          }
+        }
+
+        btn.className = `w-full text-left p-4 rounded-2xl border-2 transition-all flex items-center gap-3.5 font-semibold text-base ${stateClasses}`;
+        btn.disabled = userAnswer !== null;
+        btn.onclick = () => selectOption(opt.key);
+
+        btn.innerHTML = `
+          <span class="w-9 h-9 rounded-xl border flex items-center justify-center font-display font-extrabold text-sm shrink-0 ${badgeClasses}">
+            ${opt.key}
+          </span>
+          <span class="flex-grow">${opt.text}</span>
+          ${userAnswer !== null && opt.key === q.correct ? '<span class="text-lg">✅</span>' : ''}
+          ${userAnswer !== null && opt.key === userAnswer && userAnswer !== q.correct ? '<span class="text-lg">❌</span>' : ''}
+        `;
+
+        optionsContainer.appendChild(btn);
+      });
+
+      const feedbackBox = document.getElementById("feedback-box");
+      if (userAnswer !== null) {
+        const isCorrect = userAnswer === q.correct;
+        feedbackBox.classList.remove("hidden", "bg-emerald-50", "border-emerald-300", "text-emerald-900", "bg-rose-50", "border-rose-300", "text-rose-900");
+
+        if (isCorrect) {
+          feedbackBox.classList.add("bg-emerald-50", "border-emerald-300", "text-emerald-900");
+          document.getElementById("feedback-icon").textContent = "🎉";
+          document.getElementById("feedback-title").textContent = "Excellent! That's the Correct Answer!";
+        } else {
+          feedbackBox.classList.add("bg-rose-50", "border-rose-300", "text-rose-900");
+          document.getElementById("feedback-icon").textContent = "💡";
+          document.getElementById("feedback-title").textContent = `Not quite! The correct option is (${q.correct}).`;
+        }
+        document.getElementById("feedback-explanation").innerHTML = q.explanation;
+      } else {
+        feedbackBox.classList.add("hidden");
+      }
+
+      document.getElementById("prev-btn").disabled = currentQuestionIndex === 0;
+      const nextBtn = document.getElementById("next-btn");
+      if (currentQuestionIndex === quizData.length - 1) {
+        nextBtn.classList.add("hidden");
+      } else {
+        nextBtn.classList.remove("hidden");
+      }
+
+      renderMath(document.getElementById("question-card"));
+    }
+
+    function selectOption(selectedKey) {
+      if (userAnswers[currentQuestionIndex] !== null) return;
+
+      userAnswers[currentQuestionIndex] = selectedKey;
+      const isCorrect = selectedKey === quizData[currentQuestionIndex].correct;
+
+      if (isCorrect) {
+        currentStreak++;
+        if (currentStreak > bestStreak) bestStreak = currentStreak;
+        if (typeof confetti === "function") {
+          confetti({
+            particleCount: 45,
+            spread: 55,
+            origin: { y: 0.7 }
+          });
+        }
+      } else {
+        currentStreak = 0;
+      }
+
+      playSound(isCorrect ? "correct" : "wrong");
+
+      renderQuestion();
+      renderPalette();
+      updateScoreAndProgress();
+    }
+
+    function navigateQuestion(step) {
+      const target = currentQuestionIndex + step;
+      if (target >= 0 && target < quizData.length) {
+        currentQuestionIndex = target;
+        playSound("click");
+        renderQuestion();
+        renderPalette();
+        updateScoreAndProgress();
+      }
+    }
+
+    function jumpToQuestion(index) {
+      currentQuestionIndex = index;
+      playSound("click");
+      renderQuestion();
+      renderPalette();
+      updateScoreAndProgress();
+    }
+
+    function renderPalette() {
+      const palette = document.getElementById("question-palette");
+      palette.innerHTML = "";
+
+      quizData.forEach((q, idx) => {
+        const ans = userAnswers[idx];
+        const isCurrent = idx === currentQuestionIndex;
+
+        let classes = "bg-slate-100 text-slate-700 border-slate-200 hover:bg-indigo-50";
+        if (ans !== null) {
+          classes = ans === q.correct
+            ? "bg-emerald-500 text-white border-emerald-600 shadow-sm"
+            : "bg-rose-500 text-white border-rose-600 shadow-sm";
+        }
+        if (isCurrent) {
+          classes += " ring-2 ring-offset-2 ring-indigo-600 font-extrabold";
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = q.id;
+        btn.className = `h-10 rounded-xl border font-bold text-sm transition cursor-pointer ${classes}`;
+        btn.onclick = () => jumpToQuestion(idx);
+        palette.appendChild(btn);
+      });
+    }
+
+    function updateScoreAndProgress() {
+      let score = 0;
+      let answeredCount = 0;
+
+      userAnswers.forEach((ans, idx) => {
+        if (ans !== null) {
+          answeredCount++;
+          if (ans === quizData[idx].correct) score++;
+        }
+      });
+
+      document.getElementById("live-score").textContent = score;
+      document.getElementById("live-streak").textContent = currentStreak;
+      document.getElementById("progress-text").textContent = `Question ${currentQuestionIndex + 1} of ${quizData.length}`;
+      document.getElementById("answered-count-text").textContent = `${answeredCount} / ${quizData.length} Answered`;
+
+      const percent = ((currentQuestionIndex + 1) / quizData.length) * 100;
+      document.getElementById("progress-bar-fill").style.width = `${percent}%`;
+    }
+
+    function finishQuiz() {
+      clearInterval(timerInterval);
+      playSound("finish");
+
+      let score = 0;
+      userAnswers.forEach((ans, idx) => {
+        if (ans === quizData[idx].correct) score++;
+      });
+
+      const accuracy = Math.round((score / quizData.length) * 100);
+      let grade = "B";
+      let remark = "👍 Good Effort! Review the step-by-step solutions below to aim for 100%.";
+
+      if (accuracy >= 90) {
+        grade = "A+";
+        remark = "🌟 Outstanding Mastery in Exercise 5.5 (Coordinate Geometry)!";
+      } else if (accuracy >= 75) {
+        grade = "A";
+        remark = "🏆 Great Job! Strong Grasp of Coordinate Geometry & Straight Lines!";
+      } else if (accuracy >= 50) {
+        grade = "B+";
+        remark = "👏 Well Done! Keep Practicing Coordinate Geometry.";
+      }
+
+      document.getElementById("cert-student-name").textContent = studentName;
+      document.getElementById("cert-student-meta").textContent = `${studentClass} • ${studentSchool}`;
+      document.getElementById("cert-score").textContent = `${score} / ${quizData.length}`;
+      document.getElementById("cert-accuracy").textContent = `${accuracy}%`;
+      document.getElementById("cert-grade").textContent = grade;
+      document.getElementById("cert-streak").textContent = `🔥 ${bestStreak}`;
+      document.getElementById("cert-remark").textContent = remark;
+
+      const today = new Date();
+      const dateStr = today.toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+      document.getElementById("cert-date").textContent = `${dateStr} • Time: ${formatTime(secondsElapsed)}`;
+
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+
+      renderReviewList();
+
+      if (accuracy >= 60 && typeof confetti === "function") {
+        confetti({
+          particleCount: 120,
+          spread: 75,
+          origin: { y: 0.6 }
+        });
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReviewList() {
+      const reviewList = document.getElementById("review-list");
+      reviewList.innerHTML = "";
+
+      quizData.forEach((q, idx) => {
+        const userAns = userAnswers[idx];
+        const isCorrect = userAns === q.correct;
+        const correctOpt = q.options.find(o => o.key === q.correct);
+        const userOpt = q.options.find(o => o.key === userAns);
+
+        const card = document.createElement("div");
+        card.className = `p-4 sm:p-5 rounded-2xl border-2 ${
+          isCorrect
+            ? "bg-emerald-50/40 border-emerald-200"
+            : userAns === null
+              ? "bg-slate-50 border-slate-200"
+              : "bg-rose-50/40 border-rose-200"
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <div class="font-bold text-slate-900 text-sm sm:text-base">
+              <span class="text-indigo-700">Q${q.id}.</span> ${q.question}
+            </div>
+            <span class="shrink-0 text-xs font-extrabold px-2.5 py-1 rounded-full ${
+              isCorrect
+                ? "bg-emerald-100 text-emerald-800"
+                : userAns === null
+                  ? "bg-slate-200 text-slate-700"
+                  : "bg-rose-100 text-rose-800"
+            }">
+              ${isCorrect ? "✅ Correct" : userAns === null ? "⚪ Skipped" : "❌ Incorrect"}
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm mb-2.5">
+            <div class="p-2 rounded-xl bg-white border border-slate-200">
+              <span class="font-bold text-slate-500">Your Answer:</span>
+              <span class="font-bold ${isCorrect ? "text-emerald-700" : "text-rose-700"}">
+                ${userOpt ? `(${userOpt.key}) ${userOpt.text}` : "Not Answered"}
+              </span>
+            </div>
+            <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200">
+              <span class="font-bold text-emerald-700">Correct Answer:</span>
+              <span class="font-bold text-emerald-900">
+                (${correctOpt.key}) ${correctOpt.text}
+              </span>
+            </div>
+          </div>
+
+          <div class="text-xs sm:text-sm text-slate-700 bg-white/90 p-3 rounded-xl border border-slate-200/80">
+            <strong class="text-indigo-700">Step-by-Step Solution:</strong> ${q.explanation}
+          </div>
+        `;
+
+        reviewList.appendChild(card);
+      });
+
+      renderMath(reviewList);
+    }
+
+    function downloadCertificateImage() {
+      let score = 0;
+      userAnswers.forEach((ans, idx) => {
+        if (ans === quizData[idx].correct) score++;
+      });
+      const accuracy = Math.round((score / quizData.length) * 100);
+      const grade = accuracy >= 90 ? "A+" : accuracy >= 75 ? "A" : accuracy >= 50 ? "B+" : "B";
+      const dateStr = document.getElementById("cert-date").textContent;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 1200;
+      canvas.height = 820;
+      const ctx = canvas.getContext("2d");
+
+      const bgGrad = ctx.createLinearGradient(0, 0, 1200, 820);
+      bgGrad.addColorStop(0, "#eef2ff");
+      bgGrad.addColorStop(0.5, "#ffffff");
+      bgGrad.addColorStop(1, "#fdf2f8");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, 1200, 820);
+
+      ctx.strokeStyle = "#312e81";
+      ctx.lineWidth = 14;
+      ctx.strokeRect(28, 28, 1144, 764);
+
+      ctx.save();
+      ctx.setLineDash([12, 8]);
+      ctx.strokeStyle = "#818cf8";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(50, 50, 1100, 720);
+      ctx.restore();
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#4338ca";
+      ctx.font = "bold 22px sans-serif";
+      ctx.fillText("GOVERNMENT HIGHER SECONDARY SCHOOL", 600, 115);
+
+      ctx.fillStyle = "#1e1b4b";
+      ctx.font = "800 48px sans-serif";
+      ctx.fillText("GHSS KANIYAMBADI", 600, 172);
+
+      ctx.fillStyle = "#7e22ce";
+      ctx.font = "bold 26px sans-serif";
+      ctx.fillText("Class 10 Mathematics — Exercise 5.5 (Coordinate Geometry)", 600, 220);
+
+      ctx.fillStyle = "#ec4899";
+      ctx.fillRect(480, 245, 240, 5);
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = "600 22px sans-serif";
+      ctx.fillText("THIS ACHIEVEMENT SCORECARD IS PROUDLY PRESENTED TO", 600, 305);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "800 46px sans-serif";
+      ctx.fillText(studentName, 600, 368);
+
+      ctx.fillStyle = "#475569";
+      ctx.font = "600 24px sans-serif";
+      ctx.fillText(`${studentClass}  •  ${studentSchool}`, 600, 412);
+
+      const stats = [
+        { label: "SCORE", value: `${score} / ${quizData.length}`, bg: "#e0e7ff", border: "#6366f1", text: "#1e1b4b" },
+        { label: "ACCURACY", value: `${accuracy}%`, bg: "#d1fae5", border: "#10b981", text: "#064e3b" },
+        { label: "GRADE", value: grade, bg: "#fef3c7", border: "#f59e0b", text: "#78350f" },
+        { label: "BEST STREAK", value: `${bestStreak}`, bg: "#fce7f3", border: "#ec4899", text: "#831843" }
+      ];
+
+      stats.forEach((st, i) => {
+        const boxX = 140 + i * 240;
+        const boxY = 460;
+        ctx.fillStyle = st.bg;
+        ctx.fillRect(boxX, boxY, 200, 125);
+        ctx.strokeStyle = st.border;
+        ctx.lineWidth = 3;
+        ctx.strokeRect(boxX, boxY, 200, 125);
+
+        ctx.fillStyle = st.text;
+        ctx.font = "bold 18px sans-serif";
+        ctx.fillText(st.label, boxX + 100, boxY + 40);
+
+        ctx.font = "800 38px sans-serif";
+        ctx.fillText(st.value, boxX + 100, boxY + 92);
+      });
+
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(110, 645);
+      ctx.lineTo(1090, 645);
+      ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#64748b";
+      ctx.font = "600 18px sans-serif";
+      ctx.fillText("Completion Details:", 110, 688);
+      ctx.fillStyle = "#1e293b";
+      ctx.font = "bold 20px sans-serif";
+      ctx.fillText(dateStr, 110, 720);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#1e1b4b";
+      ctx.font = "800 26px sans-serif";
+      ctx.fillText("K.Sankar, BT Maths", 1090, 690);
+      ctx.fillStyle = "#4338ca";
+      ctx.font = "bold 22px sans-serif";
+      ctx.fillText("GHSS KANIYAMBADI", 1090, 722);
+
+      const link = document.createElement("a");
+      link.download = `${studentName.replace(/\s+/g, "_")}_Exercise_5_5_Scorecard.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    function restartQuiz() {
+      playSound("click");
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("timer-toggle-btn").classList.add("hidden");
+      document.getElementById("welcome-screen").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    window.addEventListener("load", () => {
+      renderMath(document.body);
+    });
+  </script>
+</body>
+</html>

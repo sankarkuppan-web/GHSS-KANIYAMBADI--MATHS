@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coordinate Treasure Hunt — Grade 8 Math Adventure</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka for playful headings & Nunito for crisp readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ocean-deep: #0c4a6e;
+      --ocean-mid: #0284c7;
+      --sand-light: #fef3c7;
+      --sand-gold: #f59e0b;
+      --emerald-island: #10b981;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: radial-gradient(circle at top right, #38bdf8, #0284c7 45%, #0c4a6e 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Animated ocean wave background pattern */
+    .ocean-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 2px, transparent 2px);
+      background-size: 28px 28px;
+    }
+
+    /* Parchment Card Styling */
+    .parchment-card {
+      background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%);
+      border: 3px solid #d97706;
+      box-shadow: 0 10px 25px -5px rgba(12, 74, 110, 0.45), inset 0 0 18px rgba(245, 158, 11, 0.22);
+    }
+
+    /* Custom tactile pirate buttons */
+    .btn-pirate {
+      transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
+    }
+    .btn-pirate:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.25);
+    }
+    .btn-pirate:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    /* Canvas responsive container */
+    #canvas-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    canvas#gridCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 1rem;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* Subtle floating animation for decorative icons */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(3deg); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    /* Shake animation for wrong answer feedback */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    /* Pop-in animation for modals & badges */
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    /* Smooth continuous school marquee animation */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .school-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 22s linear infinite;
+    }
+    .school-marquee-wrapper:hover .school-marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Confetti canvas overlay */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body class="ocean-pattern text-slate-800 pb-10">
+
+  <!-- Confetti Overlay -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- School Identity Scrolling Marquee Banner -->
+  <div class="school-marquee-wrapper bg-gradient-to-r from-sky-950 via-indigo-950 to-sky-950 text-amber-300 border-b-2 border-amber-400/80 py-1.5 overflow-hidden relative z-40 shadow-md">
+    <div class="school-marquee-track flex items-center">
+      <div class="flex items-center gap-8 sm:gap-14 px-4 sm:px-7 font-display font-bold tracking-widest text-xs sm:text-sm md:text-base uppercase drop-shadow-[0_0_8px_rgba(251,191,36,0.55)]">
+        <span class="flex items-center gap-2">🏫 <span class="text-amber-300">GHSS KANIYAMBADI</span></span>
+        <span class="text-cyan-300">⚓</span>
+        <span class="flex items-center gap-2 text-emerald-300">🧭 GRADE 8 MATHEMATICS — COORDINATE TREASURE HUNT</span>
+        <span class="text-cyan-300">⚓</span>
+        <span class="flex items-center gap-2">🏫 <span class="text-amber-300">GHSS KANIYAMBADI</span></span>
+        <span class="text-cyan-300">⚓</span>
+        <span class="flex items-center gap-2 text-sky-200">📐 GRAPHS, PLOTTING &amp; QUADRANT INTERPRETATION</span>
+        <span class="text-cyan-300">⚓</span>
+      </div>
+      <!-- Duplicate track for seamless infinite loop -->
+      <div class="flex items-center gap-8 sm:gap-14 px-4 sm:px-7 font-display font-bold tracking-widest text-xs sm:text-sm md:text-base uppercase drop-shadow-[0_0_8px_rgba(251,191,36,0.55)]" aria-hidden="true">
+        <span class="flex items-center gap-2">🏫 <span class="text-amber-300">GHSS KANIYAMBADI</span></span>
+        <span class="text-cyan-300">⚓</span>
+        <span class="flex items-center gap-2 text-emerald-300">🧭 GRADE 8 MATHEMATICS — COORDINATE TREASURE HUNT</span>
+        <span class="text-cyan-300">⚓</span>
+        <span class="flex items-center gap-2">🏫 <span class="text-amber-300">GHSS KANIYAMBADI</span></span>
+        <span class="text-cyan-300">⚓</span>
+        <span class="flex items-center gap-2 text-sky-200">📐 GRAPHS, PLOTTING &amp; QUADRANT INTERPRETATION</span>
+        <span class="text-cyan-300">⚓</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Vibrant Header Banner -->
+  <header class="bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 border-b-4 border-amber-700 shadow-lg sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand / Title & Educator Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-sky-900 text-amber-300 flex items-center justify-center text-2xl shadow-inner border-2 border-amber-200 animate-float">
+          🧭
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-sky-950 tracking-tight leading-none drop-shadow-sm">
+              Coordinate Treasure Hunt
+            </h1>
+            <span class="inline-flex items-center gap-1.5 bg-sky-950 text-amber-300 border-2 border-amber-200/80 px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-extrabold shadow-sm">
+              <span>👨‍🏫</span>
+              <span>K. Sankar, BT Assistant</span>
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-amber-950/85 mt-0.5">
+            Grade 8 Math • Graphs, Plotting &amp; Quadrant Interpretation
+          </p>
+        </div>
+      </div>
+
+      <!-- Top Action Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Quadrant Labels Hint Toggle -->
+        <button id="toggleQuadrantsBtn" onclick="toggleQuadrantLabels()"
+          class="btn-pirate bg-sky-800 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold px-3 py-2 rounded-xl border-2 border-sky-950 flex items-center gap-1.5"
+          title="Show or hide Quadrant I-IV labels on the map">
+          <span>🗺️</span>
+          <span class="hidden sm:inline">Quadrants:</span>
+          <span id="quadrantToggleState" class="text-amber-300">ON</span>
+        </button>
+
+        <!-- Formula / Quadrant Guide Modal Trigger -->
+        <button onclick="openGuideModal()"
+          class="btn-pirate bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-3 py-2 rounded-xl border-2 border-emerald-800 flex items-center gap-1.5">
+          <span>📜</span>
+          <span>Navigator's Guide</span>
+        </button>
+
+        <!-- Audio Mute Toggle -->
+        <button id="muteBtn" onclick="toggleMute()"
+          class="btn-pirate bg-amber-100 hover:bg-white text-amber-950 text-sm font-bold p-2 rounded-xl border-2 border-amber-700"
+          title="Toggle Sound Effects">
+          🔊
+        </button>
+
+        <!-- New Mission / Reset -->
+        <button onclick="startNewMission()"
+          class="btn-pirate bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-bold px-3 py-2 rounded-xl border-2 border-rose-800 flex items-center gap-1">
+          <span>🔄</span>
+          <span class="hidden md:inline">New Mission</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dashboard Container -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
+
+    <!-- Scoreboard & Stage Progress Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-4 mb-5">
+      <!-- Gems Collected -->
+      <div class="bg-sky-950/90 backdrop-blur border-2 border-sky-400/50 rounded-2xl p-3 flex items-center gap-3 text-white shadow-md">
+        <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-400 flex items-center justify-center text-2xl">💎</div>
+        <div>
+          <div class="text-[11px] uppercase tracking-wider text-sky-300 font-bold">Treasure Gems</div>
+          <div id="scoreDisplay" class="text-xl sm:text-2xl font-display font-bold text-amber-300">0</div>
+        </div>
+      </div>
+
+      <!-- Streak Counter -->
+      <div class="bg-sky-950/90 backdrop-blur border-2 border-sky-400/50 rounded-2xl p-3 flex items-center gap-3 text-white shadow-md">
+        <div class="w-10 h-10 rounded-xl bg-orange-500/20 border border-orange-400 flex items-center justify-center text-2xl">🔥</div>
+        <div>
+          <div class="text-[11px] uppercase tracking-wider text-sky-300 font-bold">Hot Streak</div>
+          <div id="streakDisplay" class="text-xl sm:text-2xl font-display font-bold text-orange-300">0</div>
+        </div>
+      </div>
+
+      <!-- Shovels / Lives Remaining -->
+      <div class="bg-sky-950/90 backdrop-blur border-2 border-sky-400/50 rounded-2xl p-3 flex items-center gap-3 text-white shadow-md">
+        <div class="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-400 flex items-center justify-center text-2xl">⛏️</div>
+        <div>
+          <div class="text-[11px] uppercase tracking-wider text-sky-300 font-bold">Shovels Left</div>
+          <div id="livesDisplay" class="text-lg sm:text-xl font-bold tracking-widest text-rose-300">❤️❤️❤️❤️❤️</div>
+        </div>
+      </div>
+
+      <!-- Stage Selector & Progress Bar -->
+      <div class="col-span-2 bg-sky-950/90 backdrop-blur border-2 border-amber-400/70 rounded-2xl p-3 flex flex-col justify-between text-white shadow-md">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Expedition Stage</span>
+          <div class="flex gap-1">
+            <button onclick="switchStage(1)" id="stagePill1" class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-amber-400 text-sky-950 transition">1: Plot</button>
+            <button onclick="switchStage(2)" id="stagePill2" class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-sky-800 text-sky-200 hover:bg-sky-700 transition">2: Read Map</button>
+            <button onclick="switchStage(3)" id="stagePill3" class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-sky-800 text-sky-200 hover:bg-sky-700 transition">3: Linear Path</button>
+          </div>
+        </div>
+        <div class="w-full bg-sky-900 rounded-full h-3.5 p-0.5 border border-sky-700 overflow-hidden">
+          <div id="progressBar" class="bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 h-full rounded-full transition-all duration-500" style="width: 10%"></div>
+        </div>
+        <div class="flex justify-between text-[11px] text-sky-300 font-semibold mt-1">
+          <span id="stageLabel">Stage 1: Plot the Clues</span>
+          <span id="stepCounter">Clue 1 of 5</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Workspace: Left Interactive Grid, Right Mission Scroll -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- LEFT COLUMN: 4-Quadrant Cartesian Coordinate Plane (7 cols on lg) -->
+      <div class="lg:col-span-7 bg-sky-950/85 backdrop-blur-md border-4 border-amber-400 rounded-3xl p-3 sm:p-5 shadow-2xl">
+        <!-- Map Top Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
+            <h2 class="text-white font-display text-lg sm:text-xl font-bold tracking-wide">
+              Treasure Island Coordinate Plane
+            </h2>
+          </div>
+          <!-- Live Cursor Readout Pill -->
+          <div class="bg-sky-900 border border-sky-500/60 px-3 py-1 rounded-xl text-xs sm:text-sm font-bold text-cyan-200 flex items-center gap-2">
+            <span>Cursor:</span>
+            <span id="liveCoords" class="font-mono text-amber-300 text-sm sm:text-base font-extrabold">(0, 0)</span>
+          </div>
+        </div>
+
+        <!-- Responsive Square Canvas Wrapper -->
+        <div id="canvas-wrapper" class="shadow-inner rounded-2xl overflow-hidden border-2 border-amber-600/80 bg-[#e0f2fe]">
+          <canvas id="gridCanvas"></canvas>
+        </div>
+
+        <!-- Bottom Quick Legend & Manual Coordinate Input -->
+        <div class="mt-3.5 pt-3 border-t border-sky-800/80 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <!-- Legend -->
+          <div class="flex flex-wrap items-center justify-center gap-3 text-xs font-bold text-sky-200">
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-rose-500 inline-block border border-white"></span> X-Axis (Horizontal)</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block border border-white"></span> Y-Axis (Vertical)</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block border border-slate-900"></span> Origin (0,0)</span>
+          </div>
+
+          <!-- Optional Keyboard Coordinate Input (Useful for Stage 1 & 3 plotting) -->
+          <form id="manualPlotForm" onsubmit="handleManualPlot(event)" class="flex items-center gap-1.5 bg-sky-900/90 px-2.5 py-1.5 rounded-xl border border-sky-600">
+            <span class="text-xs font-bold text-amber-300">Plot: (</span>
+            <input id="inputX" type="number" min="-8" max="8" step="1" placeholder="x" required
+              class="w-11 text-center bg-sky-950 text-white font-bold text-sm rounded-lg border border-sky-500 py-0.5 focus:outline-none focus:border-amber-400" />
+            <span class="text-xs font-bold text-amber-300">,</span>
+            <input id="inputY" type="number" min="-8" max="8" step="1" placeholder="y" required
+              class="w-11 text-center bg-sky-950 text-white font-bold text-sm rounded-lg border border-sky-500 py-0.5 focus:outline-none focus:border-amber-400" />
+            <span class="text-xs font-bold text-amber-300">)</span>
+            <button type="submit" id="manualPlotBtn"
+              class="btn-pirate ml-1 bg-amber-400 hover:bg-amber-300 text-sky-950 font-extrabold text-xs px-2.5 py-1 rounded-lg">
+              Dig!
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Captain's Clue Scroll & Interactive Tasks (5 cols on lg) -->
+      <div class="lg:col-span-5 flex flex-col gap-4">
+
+        <!-- Main Parchment Mission Card -->
+        <div id="missionCard" class="parchment-card rounded-3xl p-5 sm:p-6 relative overflow-hidden">
+          <!-- Decorative Corner Rivets -->
+          <div class="w-3 h-3 rounded-full bg-amber-700/40 absolute top-3 left-3"></div>
+          <div class="w-3 h-3 rounded-full bg-amber-700/40 absolute top-3 right-3"></div>
+
+          <!-- Stage Header Badge -->
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span id="stageBadge" class="inline-flex items-center gap-1.5 bg-amber-600 text-white text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
+              🏴‍☠️ Stage 1 • Plotting Coordinates
+            </span>
+            <span id="pointsWorthBadge" class="text-xs font-extrabold text-amber-900 bg-amber-300/80 px-2.5 py-1 rounded-full border border-amber-500">
+              +100 Gems
+            </span>
+          </div>
+
+          <!-- Dynamic Prompt Title & Instructions -->
+          <h3 id="questionTitle" class="font-display text-xl sm:text-2xl font-bold text-amber-950 mb-2 leading-snug">
+            Locate the Buried Ruby!
+          </h3>
+          <p id="questionPrompt" class="text-sm sm:text-base text-amber-950/90 font-semibold leading-relaxed mb-4">
+            Click directly on the grid at coordinates <span class="font-mono font-extrabold bg-amber-200 px-2 py-0.5 rounded border border-amber-400 text-sky-900">(4, -3)</span> to dig up the treasure!
+          </p>
+
+          <!-- Dynamic Interactive Area (Changes per Stage) -->
+          <div id="interactiveZone" class="space-y-3">
+            <!-- Populated by JavaScript based on current stage/question -->
+          </div>
+
+          <!-- Feedback & Math Hint Box -->
+          <div id="feedbackBox" class="hidden mt-4 p-3.5 rounded-2xl border-2 text-sm font-bold transition-all">
+            <div class="flex items-start gap-2.5">
+              <span id="feedbackIcon" class="text-xl leading-none mt-0.5">💡</span>
+              <div>
+                <div id="feedbackTitle" class="font-extrabold text-base"></div>
+                <p id="feedbackText" class="font-semibold mt-0.5 leading-snug"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Next Clue Button (Appears after solving or when advancing) -->
+          <div id="nextActionRow" class="hidden mt-4 flex justify-end">
+            <button id="nextBtn" onclick="nextChallenge()"
+              class="btn-pirate w-full sm:w-auto bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-display font-bold text-base px-6 py-2.5 rounded-2xl border-2 border-emerald-800 flex items-center justify-center gap-2">
+              <span id="nextBtnText">Next Treasure Clue</span>
+              <span>➡️</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible Quick Reference Card (Always handy for Grade 8 students) -->
+        <div class="bg-sky-950/90 backdrop-blur border-2 border-sky-400/50 rounded-3xl p-4 text-white shadow-lg">
+          <button onclick="toggleQuickTip()" class="w-full flex items-center justify-between text-left font-display font-bold text-base text-amber-300">
+            <span class="flex items-center gap-2">🧭 Quick Compass Cheat-Sheet</span>
+            <span id="quickTipArrow" class="text-xs bg-sky-800 px-2 py-1 rounded-lg text-sky-200">Hide ▲</span>
+          </button>
+          <div id="quickTipBody" class="mt-3 grid grid-cols-2 gap-2 text-xs">
+            <div class="bg-sky-900/90 p-2.5 rounded-xl border border-emerald-500/40">
+              <span class="font-extrabold text-emerald-300 block">Quadrant I (+, +)</span>
+              <span class="text-sky-200">Right (+x), Up (+y)</span>
+            </div>
+            <div class="bg-sky-900/90 p-2.5 rounded-xl border border-amber-500/40">
+              <span class="font-extrabold text-amber-300 block">Quadrant II (−, +)</span>
+              <span class="text-sky-200">Left (−x), Up (+y)</span>
+            </div>
+            <div class="bg-sky-900/90 p-2.5 rounded-xl border border-rose-500/40">
+              <span class="font-extrabold text-rose-300 block">Quadrant III (−, −)</span>
+              <span class="text-sky-200">Left (−x), Down (−y)</span>
+            </div>
+            <div class="bg-sky-900/90 p-2.5 rounded-xl border border-purple-500/40">
+              <span class="font-extrabold text-purple-300 block">Quadrant IV (+, −)</span>
+              <span class="text-sky-200">Right (+x), Down (−y)</span>
+            </div>
+            <div class="col-span-2 bg-sky-900/60 px-3 py-2 rounded-xl border border-sky-700 text-sky-200 flex flex-wrap justify-between gap-2">
+              <span>• On <b>X-axis</b>: <code class="text-amber-300">(x, 0)</code></span>
+              <span>• On <b>Y-axis</b>: <code class="text-amber-300">(0, y)</code></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL 1: Navigator's Guide (Pedagogical Reference) -->
+  <div id="guideModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="parchment-card max-w-2xl w-full rounded-3xl p-6 sm:p-7 relative animate-pop max-h-[90vh] overflow-y-auto">
+      <button onclick="closeGuideModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-amber-800 text-white font-bold hover:bg-amber-700 flex items-center justify-center">✕</button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-3xl">📜</span>
+        <div>
+          <h2 class="font-display text-2xl font-bold text-amber-950">Navigator's Coordinate Guide</h2>
+          <p class="text-xs font-bold text-amber-800">Grade 8 Cartesian Plane &amp; Linear Graphs Handbook</p>
+        </div>
+      </div>
+
+      <div class="space-y-4 text-sm text-amber-950">
+        <div class="bg-white/80 p-4 rounded-2xl border border-amber-400">
+          <h3 class="font-display font-bold text-base text-sky-900 mb-1">1. Ordered Pairs (x, y) — "Walk Before You Climb!"</h3>
+          <p class="leading-relaxed">
+            Every location on the map is written as <b>(x, y)</b>. Always start at the <b>Origin (0, 0)</b>:
+            <br>• First move horizontally along the <b>x-axis</b> (Right for <b>+</b>, Left for <b>−</b>).
+            <br>• Second move vertically parallel to the <b>y-axis</b> (Up for <b>+</b>, Down for <b>−</b>).
+          </p>
+        </div>
+
+        <div class="bg-white/80 p-4 rounded-2xl border border-amber-400">
+          <h3 class="font-display font-bold text-base text-sky-900 mb-2">2. The Four Quadrants &amp; Axes</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="p-2.5 rounded-xl bg-amber-100 border border-amber-300">
+              <b>Quadrant II (−, +)</b><br>x is negative, y is positive. Example: <code>(-4, 5)</code>
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-100 border border-emerald-300">
+              <b>Quadrant I (+, +)</b><br>Both x and y are positive. Example: <code>(3, 6)</code>
+            </div>
+            <div class="p-2.5 rounded-xl bg-rose-100 border border-rose-300">
+              <b>Quadrant III (−, −)</b><br>Both x and y are negative. Example: <code>(-5, -2)</code>
+            </div>
+            <div class="p-2.5 rounded-xl bg-sky-100 border border-sky-300">
+              <b>Quadrant IV (+, −)</b><br>x is positive, y is negative. Example: <code>(4, -6)</code>
+            </div>
+          </div>
+          <p class="mt-2.5 text-xs font-bold text-amber-900">
+            ⚠️ Important: Points like <code>(5, 0)</code> lie <b>on the X-axis</b> and points like <code>(0, -4)</code> lie <b>on the Y-axis</b> — they are not inside any quadrant!
+          </p>
+        </div>
+
+        <div class="bg-white/80 p-4 rounded-2xl border border-amber-400">
+          <h3 class="font-display font-bold text-base text-sky-900 mb-1">3. Linear Equations &amp; Table of Values (Stage 3)</h3>
+          <p class="leading-relaxed">
+            An equation like <b>y = x + 2</b> connects inputs (<b>x</b>) to outputs (<b>y</b>). Substitute each x-value into the rule to get y, plot the points, and see how they form a straight line! Where the line crosses the vertical y-axis (at <code>x = 0</code>) is called the <b>y-intercept</b>.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-5 text-right">
+        <button onclick="closeGuideModal()" class="btn-pirate bg-sky-800 hover:bg-sky-700 text-white font-display font-bold px-6 py-2.5 rounded-2xl">
+          Got It, Captain! ⚓
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Victory Certificate / Out-of-Shovels Summary -->
+  <div id="victoryModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="parchment-card max-w-lg w-full rounded-3xl p-6 sm:p-8 text-center relative animate-pop border-4 border-amber-500">
+      <div id="victoryEmoji" class="text-6xl mb-2 animate-bounce">🏆</div>
+      <h2 id="victoryTitle" class="font-display text-2xl sm:text-3xl font-bold text-amber-950 mb-1">
+        Master Navigator Certificate!
+      </h2>
+      <p id="victorySubtitle" class="text-sm font-bold text-amber-800 mb-5">
+        You conquered all 3 stages of Coordinate Treasure Island!
+      </p>
+
+      <!-- Stats Summary Grid -->
+      <div class="grid grid-cols-3 gap-2.5 mb-5">
+        <div class="bg-white/90 p-3 rounded-2xl border-2 border-amber-400">
+          <div class="text-xs font-bold text-slate-500 uppercase">Total Gems</div>
+          <div id="finalGems" class="font-display text-2xl font-bold text-amber-600">0</div>
+        </div>
+        <div class="bg-white/90 p-3 rounded-2xl border-2 border-emerald-400">
+          <div class="text-xs font-bold text-slate-500 uppercase">Accuracy</div>
+          <div id="finalAccuracy" class="font-display text-2xl font-bold text-emerald-600">100%</div>
+        </div>
+        <div class="bg-white/90 p-3 rounded-2xl border-2 border-sky-400">
+          <div class="text-xs font-bold text-slate-500 uppercase">Best Streak</div>
+          <div id="finalStreak" class="font-display text-2xl font-bold text-sky-600">0</div>
+        </div>
+      </div>
+
+      <!-- Grade 8 Concepts Mastered Checklist -->
+      <div class="bg-amber-100/90 border border-amber-400 rounded-2xl p-3.5 text-left text-xs font-bold text-amber-950 mb-4 space-y-1.5">
+        <div class="text-amber-800 uppercase tracking-wider text-[11px] mb-1">Grade 8 Skills Demonstrated:</div>
+        <div>✅ Plotting positive &amp; negative ordered pairs (x, y)</div>
+        <div>✅ Identifying Quadrants I–IV and X/Y intercepts</div>
+        <div>✅ Computing horizontal &amp; vertical grid distances</div>
+        <div>✅ Graphing linear relationships from tables of values</div>
+      </div>
+
+      <!-- Educator & School Attribution Stamp -->
+      <div class="bg-sky-950 text-amber-300 border-2 border-amber-400 rounded-2xl px-4 py-2.5 mb-5 text-xs sm:text-sm font-bold shadow-inner flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
+        <span>👨‍🏫 Guided by <strong class="text-white">K. Sankar, BT Assistant</strong></span>
+        <span class="hidden sm:inline text-sky-400">•</span>
+        <span>🏫 <strong class="text-amber-300">GHSS KANIYAMBADI</strong></span>
+      </div>
+
+      <button onclick="closeVictoryAndRestart()"
+        class="btn-pirate w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-sky-950 font-display font-extrabold text-lg py-3 rounded-2xl border-2 border-amber-800">
+        🗺️ Start a Brand New Expedition
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * COORDINATE TREASURE HUNT — GRADE 8 MATHEMATICS ENGINE
+     * ============================================================================
+     * Covers:
+     *  - Stage 1: Plotting integer ordered pairs (x, y) across all 4 quadrants & axes,
+     *             with smart misconception detection (swapped x/y, sign errors).
+     *  - Stage 2: Reading coordinates of island landmarks, identifying quadrants/axes,
+     *             and calculating horizontal/vertical distance between two landmarks.
+     *  - Stage 3: Completing a linear table of values (e.g. y = x + 2, y = 2x - 1),
+     *             plotting the collinear points to form a path, and identifying the y-intercept.
+     */
+
+    // --- Sound Effects Engine (Web Audio API, no external files) ---
+    const SoundFX = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) ctx = new AudioContext();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+      }
+
+      function playTone(freq, type, duration, delay = 0, gainVal = 0.15) {
+        if (muted) return;
+        try {
+          ensureCtx();
+          if (!ctx) return;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+          gain.gain.setValueAtTime(gainVal, ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + delay);
+          osc.stop(ctx.currentTime + delay + duration);
+        } catch (e) { /* Ignore audio errors if blocked */ }
+      }
+
+      return {
+        toggleMute() {
+          muted = !muted;
+          return muted;
+        },
+        click() {
+          playTone(520, 'sine', 0.06, 0, 0.08);
+        },
+        dig() {
+          playTone(180, 'triangle', 0.12, 0, 0.14);
+          playTone(130, 'triangle', 0.12, 0.06, 0.12);
+        },
+        success() {
+          playTone(523.25, 'triangle', 0.15, 0, 0.16);    // C5
+          playTone(659.25, 'triangle', 0.15, 0.09, 0.16); // E5
+          playTone(783.99, 'triangle', 0.25, 0.18, 0.18); // G5
+          playTone(1046.5, 'sine', 0.35, 0.28, 0.15);     // C6
+        },
+        wrong() {
+          playTone(230, 'sawtooth', 0.18, 0, 0.12);
+          playTone(185, 'sawtooth', 0.24, 0.14, 0.12);
+        },
+        fanfare() {
+          const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+          const times = [0, 0.11, 0.22, 0.33, 0.48, 0.6];
+          notes.forEach((n, i) => playTone(n, 'triangle', 0.28, times[i], 0.18));
+        }
+      };
+    })();
+
+    // --- Game Configuration & State ---
+    const GRID_MIN = -8;
+    const GRID_MAX = 8;
+
+    const state = {
+      stage: 1,               // 1: Plot, 2: Read Map, 3: Linear Path
+      stepIndex: 0,           // Current challenge index within the stage
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      lives: 5,
+      totalAttempts: 0,
+      correctAttempts: 0,
+      showQuadrants: true,
+      hoverCoord: null,       // { x, y } snapped integer under pointer
+      plottedMarkers: [],     // Markers currently displayed on canvas: { x, y, icon, label, color, pulse }
+      projectionPoint: null,  // { x, y, color } dashed lines to axes
+      connectLinePoints: [],  // Array of {x, y} for Stage 3 linear path line
+      challengeSolved: false,
+      challenges: {
+        1: [],
+        2: [],
+        3: []
+      }
+    };
+
+    // Island Landmark Definitions for Stage 2
+    const LANDMARKS = [
+      { name: 'Volcano Peak', icon: '🌋', color: '#ef4444' },
+      { name: 'Old Lighthouse', icon: '🗼', color: '#f59e0b' },
+      { name: 'Sunken Galleon', icon: '🚢', color: '#3b82f6' },
+      { name: 'Emerald Palms', icon: '🌴', color: '#10b981' },
+      { name: 'Ancient Temple', icon: '🏛️', color: '#8b5cf6' },
+      { name: 'Skull Cavern', icon: '💀', color: '#64748b' }
+    ];
+
+    // --- Utility Helpers ---
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function getQuadrantOrAxis(x, y) {
+      if (x === 0 && y === 0) return 'Origin';
+      if (x === 0) return 'Y-Axis';
+      if (y === 0) return 'X-Axis';
+      if (x > 0 && y > 0) return 'Quadrant I';
+      if (x < 0 && y > 0) return 'Quadrant II';
+      if (x < 0 && y < 0) return 'Quadrant III';
+      return 'Quadrant IV';
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // --- Mission Generator (Creates fresh randomized challenges every replay) ---
+    function generateMissionData() {
+      // STAGE 1: 5 Plotting Challenges (covering Q1, Q2, Q3, Q4, and an Axis point)
+      const q1 = { x: randInt(2, 7), y: randInt(2, 7), loot: '💎 Ruby Gem', title: 'Dig in Quadrant I!' };
+      const q2 = { x: randInt(-7, -2), y: randInt(2, 7), loot: '🪙 Gold Doubloon', title: 'Search the Northwest Cove!' };
+      const q3 = { x: randInt(-7, -2), y: randInt(-7, -2), loot: '👑 Royal Crown', title: 'Explore the Deep Southwest!' };
+      const q4 = { x: randInt(2, 7), y: randInt(-7, -2), loot: '🏺 Ancient Relic', title: 'Unbury the Southeast Relic!' };
+      const axisPt = Math.random() < 0.5
+        ? { x: 0, y: randInt(-6, 6) || 4, loot: '🗝️ Skeleton Key', title: 'Check the Vertical Axis!' }
+        : { x: randInt(-6, 6) || -5, y: 0, loot: '🗝️ Skeleton Key', title: 'Check the Horizontal Axis!' };
+
+      state.challenges[1] = shuffleArray([q1, q2, q3, q4, axisPt]);
+
+      // STAGE 2: 4 Map Interpretation Challenges
+      // Generate 5 distinct well-spaced landmarks on the grid
+      const placedLandmarks = [];
+      const shuffledTemplates = shuffleArray(LANDMARKS).slice(0, 5);
+
+      // Ensure at least two share an x or y coordinate for distance calculation
+      const baseX = randInt(-5, 4);
+      const baseY1 = randInt(2, 6);
+      const baseY2 = randInt(-6, -2);
+
+      const presetCoords = [
+        { x: baseX, y: baseY1 },
+        { x: baseX, y: baseY2 },
+        { x: randInt(2, 7), y: randInt(1, 6) },
+        { x: randInt(-7, -2), y: randInt(-6, -1) },
+        { x: 0, y: randInt(2, 7) }
+      ];
+
+      // Deduplicate coordinates safely
+      const usedKeys = new Set();
+      presetCoords.forEach((pt, idx) => {
+        let { x, y } = pt;
+        while (usedKeys.has(`${x},${y}`)) {
+          x = randInt(-7, 7);
+          y = randInt(-7, 7);
+        }
+        usedKeys.add(`${x},${y}`);
+        placedLandmarks.push({
+          ...shuffledTemplates[idx],
+          x,
+          y
+        });
+      });
+
+      const lmRead = placedLandmarks[2];
+      const lmQuad = placedLandmarks[3];
+      const lmAxis = placedLandmarks[4];
+      const lmDistA = placedLandmarks[0];
+      const lmDistB = placedLandmarks[1];
+      const verticalDist = Math.abs(lmDistA.y - lmDistB.y);
+
+      state.challenges[2] = [
+        {
+          type: 'read_coords',
+          landmarks: placedLandmarks,
+          target: lmRead,
+          title: `Locate the ${lmRead.name} ${lmRead.icon}`,
+          prompt: `Look at the island map. What are the exact <b>(x, y)</b> coordinates of the <b>${lmRead.name}</b> ${lmRead.icon}?`
+        },
+        {
+          type: 'identify_quadrant',
+          landmarks: placedLandmarks,
+          target: lmQuad,
+          title: `Quadrant Navigation: ${lmQuad.name} ${lmQuad.icon}`,
+          prompt: `Which Quadrant or Axis is the <b>${lmQuad.name}</b> ${lmQuad.icon} located in?`
+        },
+        {
+          type: 'axis_check',
+          landmarks: placedLandmarks,
+          target: lmAxis,
+          title: `Boundary Watch: ${lmAxis.name} ${lmAxis.icon}`,
+          prompt: `The <b>${lmAxis.name}</b> ${lmAxis.icon} sits directly on a coordinate line. Which axis or quadrant does it belong to?`
+        },
+        {
+          type: 'distance',
+          landmarks: placedLandmarks,
+          targetA: lmDistA,
+          targetB: lmDistB,
+          answer: verticalDist,
+          title: 'Chart the Supply Route Distance!',
+          prompt: `Both the <b>${lmDistA.name}</b> ${lmDistA.icon} at <code>(${lmDistA.x}, ${lmDistA.y})</code> and the <b>${lmDistB.name}</b> ${lmDistB.icon} at <code>(${lmDistB.x}, ${lmDistB.y})</code> lie along <code>x = ${lmDistA.x}</code>. How many grid units apart are they?`
+        }
+      ];
+
+      // STAGE 3: 2 Linear Equation Path Missions (Table of Values + Plotting + Y-intercept)
+      const linearTemplates = [
+        {
+          equationText: 'y = x + 2',
+          fn: (x) => x + 2,
+          xs: [-3, -1, 0, 2],
+          yIntercept: 2,
+          story: 'Follow the captain’s linear compass rule to reveal the hidden bridge across Treasure Island!'
+        },
+        {
+          equationText: 'y = 2x - 1',
+          fn: (x) => 2 * x - 1,
+          xs: [-2, 0, 1, 3],
+          yIntercept: -1,
+          story: 'Steer along a steeper course! Compute each y-value and plot all 4 beacons to unlock the Master Chest!'
+        },
+        {
+          equationText: 'y = -x + 3',
+          fn: (x) => -x + 3,
+          xs: [-2, 0, 2, 4],
+          yIntercept: 3,
+          story: 'Sail southeast along this descending linear trail to uncover the final golden treasure!'
+        }
+      ];
+
+      const chosenLinear = shuffleArray(linearTemplates).slice(0, 2).map(tpl => ({
+        ...tpl,
+        points: tpl.xs.map(x => ({ x, y: tpl.fn(x), plotted: false })),
+        tableCompleted: false,
+        interceptSolved: false
+      }));
+
+      state.challenges[3] = chosenLinear;
+    }
+
+    // --- Canvas Rendering Engine ---
+    const canvas = document.getElementById('gridCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      const wrapper = document.getElementById('canvas-wrapper');
+      const rect = wrapper.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawGrid();
+    }
+
+    function gridToPixel(gx, gy, width, height) {
+      const pad = Math.max(26, width * 0.065);
+      const plotW = width - pad * 2;
+      const plotH = height - pad * 2;
+      const stepX = plotW / (GRID_MAX - GRID_MIN);
+      const stepY = plotH / (GRID_MAX - GRID_MIN);
+      const px = pad + (gx - GRID_MIN) * stepX;
+      const py = pad + (GRID_MAX - gy) * stepY;
+      return { px, py, stepX, stepY, pad };
+    }
+
+    function pixelToGrid(px, py, width, height) {
+      const pad = Math.max(26, width * 0.065);
+      const plotW = width - pad * 2;
+      const plotH = height - pad * 2;
+      const stepX = plotW / (GRID_MAX - GRID_MIN);
+      const stepY = plotH / (GRID_MAX - GRID_MIN);
+      const gx = Math.round((px - pad) / stepX + GRID_MIN);
+      const gy = Math.round(GRID_MAX - (py - pad) / stepY);
+      return {
+        x: Math.max(GRID_MIN, Math.min(GRID_MAX, gx)),
+        y: Math.max(GRID_MIN, Math.min(GRID_MAX, gy))
+      };
+    }
+
+    function drawGrid() {
+      const wrapper = document.getElementById('canvas-wrapper');
+      const width = wrapper.clientWidth;
+      const height = wrapper.clientHeight;
+      if (!width || !height) return;
+
+      ctx.clearRect(0, 0, width, height);
+
+      // 1. Vibrant Ocean & Sandy Island Backdrop
+      const bgGrad = ctx.createRadialGradient(width / 2, height / 2, width * 0.08, width / 2, height / 2, width * 0.65);
+      bgGrad.addColorStop(0, '#fef9c3');   // Warm golden sand center
+      bgGrad.addColorStop(0.68, '#fde68a'); // Island shore
+      bgGrad.addColorStop(0.76, '#7dd3fc'); // Shallow turquoise lagoon
+      bgGrad.addColorStop(1, '#38bdf8');    // Ocean waters
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, width, height);
+
+      // Subtle decorative island contour ring
+      const origin = gridToPixel(0, 0, width, height);
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(origin.px, origin.py, width * 0.39, height * 0.38, 0.15, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(254, 243, 199, 0.72)';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.setLineDash([8, 6]);
+      ctx.strokeStyle = 'rgba(217, 119, 6, 0.35)';
+      ctx.stroke();
+      ctx.restore();
+
+      // 2. Quadrant Watermark Labels (Toggleable)
+      if (state.showQuadrants) {
+        ctx.save();
+        ctx.font = `700 ${Math.max(11, Math.round(width * 0.028))}px Fredoka, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        const qPositions = [
+          { label: 'QUADRANT I (+, +)', gx: 4.3, gy: 4.5, color: 'rgba(5, 150, 105, 0.38)' },
+          { label: 'QUADRANT II (−, +)', gx: -4.3, gy: 4.5, color: 'rgba(180, 83, 9, 0.38)' },
+          { label: 'QUADRANT III (−, −)', gx: -4.3, gy: -4.5, color: 'rgba(190, 18, 60, 0.38)' },
+          { label: 'QUADRANT IV (+, −)', gx: 4.3, gy: -4.5, color: 'rgba(3, 105, 161, 0.38)' }
+        ];
+
+        qPositions.forEach(q => {
+          const pos = gridToPixel(q.gx, q.gy, width, height);
+          ctx.fillStyle = q.color;
+          ctx.fillText(q.label, pos.px, pos.py);
+        });
+        ctx.restore();
+      }
+
+      // 3. Grid Lines
+      for (let i = GRID_MIN; i <= GRID_MAX; i++) {
+        const pVertical = gridToPixel(i, 0, width, height);
+        const pHorizontal = gridToPixel(0, i, width, height);
+        const topEdge = gridToPixel(i, GRID_MAX, width, height);
+        const bottomEdge = gridToPixel(i, GRID_MIN, width, height);
+        const leftEdge = gridToPixel(GRID_MIN, i, width, height);
+        const rightEdge = gridToPixel(GRID_MAX, i, width, height);
+
+        // Vertical grid line
+        ctx.beginPath();
+        ctx.moveTo(pVertical.px, topEdge.py);
+        ctx.lineTo(pVertical.px, bottomEdge.py);
+        ctx.lineWidth = i === 0 ? 3 : 1;
+        ctx.strokeStyle = i === 0 ? '#059669' : 'rgba(12, 74, 110, 0.18)';
+        ctx.stroke();
+
+        // Horizontal grid line
+        ctx.beginPath();
+        ctx.moveTo(leftEdge.px, pHorizontal.py);
+        ctx.lineTo(rightEdge.px, pHorizontal.py);
+        ctx.lineWidth = i === 0 ? 3 : 1;
+        ctx.strokeStyle = i === 0 ? '#e11d48' : 'rgba(12, 74, 110, 0.18)';
+        ctx.stroke();
+      }
+
+      // 4. Axes Arrows & Axis Labels (X and Y)
+      const xRight = gridToPixel(GRID_MAX, 0, width, height);
+      const xLeft = gridToPixel(GRID_MIN, 0, width, height);
+      const yTop = gridToPixel(0, GRID_MAX, width, height);
+      const yBottom = gridToPixel(0, GRID_MIN, width, height);
+
+      drawArrowHead(xRight.px + 8, xRight.py, 0, '#e11d48');
+      drawArrowHead(xLeft.px - 8, xLeft.py, Math.PI, '#e11d48');
+      drawArrowHead(yTop.px, yTop.py - 8, -Math.PI / 2, '#059669');
+      drawArrowHead(yBottom.px, yBottom.py + 8, Math.PI / 2, '#059669');
+
+      ctx.font = `800 ${Math.max(12, Math.round(width * 0.026))}px Nunito, sans-serif`;
+      ctx.fillStyle = '#be123c';
+      ctx.textAlign = 'left';
+      ctx.fillText('x', xRight.px + 11, xRight.py - 8);
+
+      ctx.fillStyle = '#047857';
+      ctx.textAlign = 'center';
+      ctx.fillText('y', yTop.px + 12, yTop.py - 6);
+
+      // 5. Axis Number Ticks
+      const tickFontSize = Math.max(9, Math.round(width * 0.021));
+      ctx.font = `700 ${tickFontSize}px Nunito, sans-serif`;
+      for (let i = GRID_MIN; i <= GRID_MAX; i++) {
+        if (i === 0) continue;
+        // X-axis numbers
+        const ptX = gridToPixel(i, 0, width, height);
+        ctx.fillStyle = '#0f172a';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText(i.toString(), ptX.px, ptX.py + 5);
+
+        // Y-axis numbers
+        const ptY = gridToPixel(0, i, width, height);
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(i.toString(), ptY.px - 6, ptY.py);
+      }
+
+      // Origin (0,0) badge
+      ctx.beginPath();
+      ctx.arc(origin.px, origin.py, 5, 0, Math.PI * 2);
+      ctx.fillStyle = '#f59e0b';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#0f172a';
+      ctx.stroke();
+
+      // 6. Stage 3 Connecting Linear Line (if points plotted)
+      if (state.connectLinePoints.length >= 2) {
+        const sorted = [...state.connectLinePoints].sort((a, b) => a.x - b.x);
+        ctx.save();
+        ctx.beginPath();
+        sorted.forEach((pt, idx) => {
+          const pos = gridToPixel(pt.x, pt.y, width, height);
+          if (idx === 0) ctx.moveTo(pos.px, pos.py);
+          else ctx.lineTo(pos.px, pos.py);
+        });
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#0284c7';
+        ctx.setLineDash([10, 6]);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 7. Dashed Projection Lines to X and Y Axes for the latest plotted point
+      if (state.projectionPoint) {
+        const { x, y, color } = state.projectionPoint;
+        const ptPos = gridToPixel(x, y, width, height);
+        const xAxisPos = gridToPixel(x, 0, width, height);
+        const yAxisPos = gridToPixel(0, y, width, height);
+
+        ctx.save();
+        ctx.setLineDash([5, 5]);
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = color || '#d97706';
+
+        // Vertical drop to x-axis
+        ctx.beginPath();
+        ctx.moveTo(ptPos.px, ptPos.py);
+        ctx.lineTo(xAxisPos.px, xAxisPos.py);
+        ctx.stroke();
+
+        // Horizontal drop to y-axis
+        ctx.beginPath();
+        ctx.moveTo(ptPos.px, ptPos.py);
+        ctx.lineTo(yAxisPos.px, yAxisPos.py);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 8. Plotted Markers & Stage 2 Landmarks
+      state.plottedMarkers.forEach(m => {
+        const pos = gridToPixel(m.x, m.y, width, height);
+
+        // Glow ring
+        ctx.beginPath();
+        ctx.arc(pos.px, pos.py, 15, 0, Math.PI * 2);
+        ctx.fillStyle = m.color ? `${m.color}33` : 'rgba(245, 158, 11, 0.3)';
+        ctx.fill();
+
+        // Core dot
+        ctx.beginPath();
+        ctx.arc(pos.px, pos.py, 7, 0, Math.PI * 2);
+        ctx.fillStyle = m.color || '#f59e0b';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+
+        // Emoji Icon above point
+        if (m.icon) {
+          ctx.font = `${Math.max(18, Math.round(width * 0.042))}px sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          ctx.fillText(m.icon, pos.px, pos.py - 8);
+        }
+
+        // Coordinate or Landmark Label pill
+        if (m.label) {
+          ctx.font = `800 ${Math.max(10, Math.round(width * 0.022))}px Nunito, sans-serif`;
+          const textW = ctx.measureText(m.label).width;
+          const boxW = textW + 10;
+          const boxH = 18;
+          const bx = Math.min(Math.max(4, pos.px - boxW / 2), width - boxW - 4);
+          const by = pos.py + 10;
+
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+          roundRect(ctx, bx, by, boxW, boxH, 6);
+          ctx.fill();
+
+          ctx.fillStyle = '#fde047';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(m.label, bx + boxW / 2, by + boxH / 2);
+        }
+      });
+
+      // 9. Interactive Hover Crosshair Snapping
+      if (state.hoverCoord && !state.challengeSolved) {
+        const { x, y } = state.hoverCoord;
+        const pos = gridToPixel(x, y, width, height);
+
+        ctx.save();
+        // Crosshair lines
+        ctx.strokeStyle = 'rgba(2, 132, 199, 0.55)';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(pos.px, 0);
+        ctx.lineTo(pos.px, height);
+        ctx.moveTo(0, pos.py);
+        ctx.lineTo(width, pos.py);
+        ctx.stroke();
+
+        // Snap target circle
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.arc(pos.px, pos.py, 9, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(14, 165, 233, 0.35)';
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#0369a1';
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    function drawArrowHead(x, y, angle, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(-9, -5);
+      ctx.lineTo(-9, 5);
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    // --- Pointer & Touch Events on Canvas ---
+    function getPointerGridCoord(evt) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+      const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+      const px = clientX - rect.left;
+      const py = clientY - rect.top;
+      return pixelToGrid(px, py, rect.width, rect.height);
+    }
+
+    canvas.addEventListener('mousemove', (e) => {
+      const coord = getPointerGridCoord(e);
+      state.hoverCoord = coord;
+      document.getElementById('liveCoords').textContent = `(${coord.x}, ${coord.y})`;
+      drawGrid();
+    });
+
+    canvas.addEventListener('mouseleave', () => {
+      state.hoverCoord = null;
+      drawGrid();
+    });
+
+    canvas.addEventListener('click', (e) => {
+      const coord = getPointerGridCoord(e);
+      handleGridSelection(coord.x, coord.y);
+    });
+
+    canvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      const coord = getPointerGridCoord(e);
+      state.hoverCoord = coord;
+      document.getElementById('liveCoords').textContent = `(${coord.x}, ${coord.y})`;
+      drawGrid();
+      handleGridSelection(coord.x, coord.y);
+    }, { passive: false });
+
+    // --- Core Gameplay Logic & Pedagogical Hints ---
+    function handleManualPlot(e) {
+      e.preventDefault();
+      const xVal = parseInt(document.getElementById('inputX').value, 10);
+      const yVal = parseInt(document.getElementById('inputY').value, 10);
+      if (isNaN(xVal) || isNaN(yVal)) return;
+      const clampedX = Math.max(GRID_MIN, Math.min(GRID_MAX, xVal));
+      const clampedY = Math.max(GRID_MIN, Math.min(GRID_MAX, yVal));
+      handleGridSelection(clampedX, clampedY);
+    }
+
+    function handleGridSelection(x, y) {
+      if (state.challengeSolved) return;
+
+      const currentChallenge = state.challenges[state.stage][state.stepIndex];
+
+      // Stage 1: Direct Coordinate Plotting
+      if (state.stage === 1) {
+        SoundFX.dig();
+        state.totalAttempts++;
+        const target = currentChallenge;
+
+        if (x === target.x && y === target.y) {
+          // Correct plot!
+          state.correctAttempts++;
+          state.challengeSolved = true;
+          state.score += 100 + state.streak * 15;
+          state.streak++;
+          state.bestStreak = Math.max(state.bestStreak, state.streak);
+
+          state.plottedMarkers.push({
+            x, y,
+            icon: target.loot.split(' ')[0],
+            label: `(${x}, ${y})`,
+            color: '#10b981'
+          });
+          state.projectionPoint = { x, y, color: '#059669' };
+
+          SoundFX.success();
+          launchMiniConfetti();
+          showFeedback(
+            'success',
+            `Bullseye! You found the ${target.loot}!`,
+            `Great job! Starting at (0,0), moving ${x >= 0 ? x + ' right' : Math.abs(x) + ' left'} and ${y >= 0 ? y + ' up' : Math.abs(y) + ' down'} lands right on (${x}, ${y}) in ${getQuadrantOrAxis(x, y)}.`
+          );
+          document.getElementById('nextActionRow').classList.remove('hidden');
+          updateHUD();
+          drawGrid();
+        } else {
+          // Smart Misconception Analysis for Grade 8 students
+          handleWrongAnswer(x, y, target.x, target.y);
+        }
+      }
+      // Stage 3: Plotting the Linear Equation Points after completing table
+      else if (state.stage === 3) {
+        if (!currentChallenge.tableCompleted) {
+          showFeedback(
+            'hint',
+            'Complete the Table of Values First!',
+            `Fill in the missing y-values for ${currentChallenge.equationText} on the right before plotting points on the map.`
+          );
+          return;
+        }
+
+        // Check if (x, y) matches one of the unplotted points in the linear table
+        const matchIdx = currentChallenge.points.findIndex(pt => pt.x === x && pt.y === y && !pt.plotted);
+        const alreadyPlotted = currentChallenge.points.some(pt => pt.x === x && pt.y === y && pt.plotted);
+
+        if (alreadyPlotted) {
+          showFeedback('hint', 'Beacon Already Lit!', `You already plotted (${x}, ${y}). Plot the remaining points from your table!`);
+          return;
+        }
+
+        state.totalAttempts++;
+        if (matchIdx !== -1) {
+          SoundFX.dig();
+          state.correctAttempts++;
+          currentChallenge.points[matchIdx].plotted = true;
+
+          state.plottedMarkers.push({
+            x, y,
+            icon: '🚩',
+            label: `(${x}, ${y})`,
+            color: '#0284c7'
+          });
+          state.projectionPoint = { x, y, color: '#0284c7' };
+          state.connectLinePoints.push({ x, y });
+
+          const remaining = currentChallenge.points.filter(p => !p.plotted).length;
+          renderStage3Interactive(currentChallenge);
+          drawGrid();
+
+          if (remaining === 0) {
+            SoundFX.success();
+            showFeedback(
+              'success',
+              'Linear Path Connected!',
+              `Look how all 4 points line up cleanly along ${currentChallenge.equationText}! Answer the final intercept question below to unlock the chest.`
+            );
+          } else {
+            showFeedback(
+              'success',
+              `Beacon Plotted at (${x}, ${y})!`,
+              `${remaining} point${remaining > 1 ? 's' : ''} left to plot from your table of values.`
+            );
+          }
+          updateHUD();
+        } else {
+          // Wrong point for Stage 3
+          SoundFX.wrong();
+          deductLife();
+          triggerCardShake();
+          state.plottedMarkers = state.plottedMarkers.filter(m => m.icon !== '❌');
+          state.plottedMarkers.push({ x, y, icon: '❌', label: `(${x}, ${y})`, color: '#ef4444' });
+          drawGrid();
+
+          const expectedY = currentChallenge.fn(x);
+          let tip = `You clicked (${x}, ${y}). Check the coordinate pairs in your completed table!`;
+          if (currentChallenge.xs.includes(x)) {
+            tip = `At x = ${x}, the rule ${currentChallenge.equationText} gives y = ${expectedY}, so plot (${x}, ${expectedY}) instead of (${x}, ${y}).`;
+          }
+          showFeedback('error', 'Off the Linear Course!', tip);
+        }
+      }
+    }
+
+    function handleWrongAnswer(clickedX, clickedY, targetX, targetY) {
+      SoundFX.wrong();
+      deductLife();
+      triggerCardShake();
+
+      // Show temporary red X marker & projection lines so student sees where they clicked
+      state.plottedMarkers = state.plottedMarkers.filter(m => m.icon !== '❌');
+      state.plottedMarkers.push({
+        x: clickedX,
+        y: clickedY,
+        icon: '❌',
+        label: `(${clickedX}, ${clickedY})`,
+        color: '#ef4444'
+      });
+      state.projectionPoint = { x: clickedX, y: clickedY, color: '#ef4444' };
+      drawGrid();
+
+      // Pedagogical Hint Generator
+      let hintMsg = `You dug at (${clickedX}, ${clickedY}) in ${getQuadrantOrAxis(clickedX, clickedY)}. `;
+
+      if (clickedX === targetY && clickedY === targetX && targetX !== targetY) {
+        hintMsg += `Careful! You swapped x and y. Remember (x, y) means walk horizontally to ${targetX} first, then vertically to ${targetY}!`;
+      } else if (Math.abs(clickedX) === Math.abs(targetX) && Math.abs(clickedY) === Math.abs(targetY)) {
+        hintMsg += `Check your + and − signs! Target (${targetX}, ${targetY}) belongs in ${getQuadrantOrAxis(targetX, targetY)}.`;
+      } else if (clickedX === targetX) {
+        hintMsg += `Your x-coordinate (${targetX}) is spot on! Now adjust your vertical y-position to ${targetY}.`;
+      } else if (clickedY === targetY) {
+        hintMsg += `Your y-coordinate (${targetY}) is right! Now adjust your horizontal x-position to ${targetX}.`;
+      } else {
+        hintMsg += `Start at (0, 0), move ${targetX >= 0 ? targetX + ' units right' : Math.abs(targetX) + ' units left'}, then ${targetY >= 0 ? targetY + ' units up' : Math.abs(targetY) + ' units down'}.`;
+      }
+
+      showFeedback('error', 'Empty Sand! Check Your Coordinates', hintMsg);
+    }
+
+    function deductLife() {
+      state.streak = 0;
+      state.lives = Math.max(0, state.lives - 1);
+      updateHUD();
+      if (state.lives === 0) {
+        setTimeout(() => showEndModal(false), 600);
+      }
+    }
+
+    // --- Render Current Challenge UI ---
+    function loadCurrentChallenge() {
+      state.challengeSolved = false;
+      state.projectionPoint = null;
+      state.connectLinePoints = [];
+      hideFeedback();
+      document.getElementById('nextActionRow').classList.add('hidden');
+      document.getElementById('inputX').value = '';
+      document.getElementById('inputY').value = '';
+
+      const challenge = state.challenges[state.stage][state.stepIndex];
+      const totalInStage = state.challenges[state.stage].length;
+
+      // Update Stage Pills & Progress
+      [1, 2, 3].forEach(s => {
+        const pill = document.getElementById(`stagePill${s}`);
+        if (s === state.stage) {
+          pill.className = 'px-2.5 py-0.5 rounded-lg text-xs font-bold bg-amber-400 text-sky-950 shadow-sm transition';
+        } else {
+          pill.className = 'px-2.5 py-0.5 rounded-lg text-xs font-bold bg-sky-800 text-sky-200 hover:bg-sky-700 transition';
+        }
+      });
+
+      const stageNames = {
+        1: 'Stage 1: Plot the Clues',
+        2: 'Stage 2: Read the Map',
+        3: 'Stage 3: Linear Path & Graphs'
+      };
+      document.getElementById('stageLabel').textContent = stageNames[state.stage];
+      document.getElementById('stepCounter').textContent = `Clue ${state.stepIndex + 1} of ${totalInStage}`;
+
+      // Overall progress calculation (5 + 4 + 2 = 11 total steps)
+      const completedSteps =
+        (state.stage === 1 ? state.stepIndex : state.stage === 2 ? 5 + state.stepIndex : 9 + state.stepIndex);
+      const pct = Math.max(8, Math.round((completedSteps / 11) * 100));
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      const interactiveZone = document.getElementById('interactiveZone');
+      interactiveZone.innerHTML = '';
+
+      // Show/Hide manual coordinate input bar based on stage
+      const manualForm = document.getElementById('manualPlotForm');
+      manualForm.style.display = (state.stage === 2) ? 'none' : 'flex';
+
+      // --- STAGE 1 RENDER ---
+      if (state.stage === 1) {
+        // Keep previously found treasures in Stage 1 on the map!
+        state.plottedMarkers = state.challenges[1]
+          .slice(0, state.stepIndex)
+          .map(item => ({
+            x: item.x,
+            y: item.y,
+            icon: item.loot.split(' ')[0],
+            label: `(${item.x}, ${item.y})`,
+            color: '#10b981'
+          }));
+
+        document.getElementById('stageBadge').textContent = '🏴‍☠️ Stage 1 • Plotting Ordered Pairs';
+        document.getElementById('pointsWorthBadge').textContent = '+100 Gems';
+        document.getElementById('questionTitle').textContent = challenge.title;
+        document.getElementById('questionPrompt').innerHTML = `
+          Dig for the <b>${challenge.loot}</b> by clicking on the coordinate grid at:
+          <span class="inline-block mt-1 font-mono text-lg font-extrabold bg-sky-900 text-amber-300 px-3 py-1 rounded-xl border-2 border-amber-400 shadow-sm">
+            (${challenge.x}, ${challenge.y})
+          </span>
+        `;
+
+        interactiveZone.innerHTML = `
+          <div class="bg-amber-100/80 border border-amber-400 rounded-2xl p-3 text-xs font-bold text-amber-950 flex items-center gap-2.5">
+            <span class="text-xl">👆</span>
+            <span>Tap directly on the grid intersection or type <b>x</b> and <b>y</b> below the map and press <b>Dig!</b></span>
+          </div>
+        `;
+      }
+
+      // --- STAGE 2 RENDER ---
+      else if (state.stage === 2) {
+        // Display all 5 island landmarks on the map
+        state.plottedMarkers = challenge.landmarks.map(lm => ({
+          x: lm.x,
+          y: lm.y,
+          icon: lm.icon,
+          label: lm.name,
+          color: lm.color
+        }));
+
+        document.getElementById('stageBadge').textContent = '🔭 Stage 2 • Map & Quadrant Interpretation';
+        document.getElementById('pointsWorthBadge').textContent = '+125 Gems';
+        document.getElementById('questionTitle').textContent = challenge.title;
+        document.getElementById('questionPrompt').innerHTML = challenge.prompt;
+
+        if (challenge.type === 'read_coords') {
+          interactiveZone.innerHTML = `
+            <form onsubmit="submitStage2Coords(event)" class="bg-white/90 p-4 rounded-2xl border-2 border-amber-400 space-y-3">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Enter the Landmark's Ordered Pair:</div>
+              <div class="flex items-center justify-center gap-2">
+                <span class="font-display text-2xl font-bold text-sky-950">(</span>
+                <input id="s2X" type="number" min="-8" max="8" required placeholder="x"
+                  class="w-16 text-center text-lg font-extrabold bg-amber-50 border-2 border-amber-500 rounded-xl py-2 focus:outline-none focus:border-sky-600" />
+                <span class="font-display text-2xl font-bold text-sky-950">,</span>
+                <input id="s2Y" type="number" min="-8" max="8" required placeholder="y"
+                  class="w-16 text-center text-lg font-extrabold bg-amber-50 border-2 border-amber-500 rounded-xl py-2 focus:outline-none focus:border-sky-600" />
+                <span class="font-display text-2xl font-bold text-sky-950">)</span>
+              </div>
+              <button type="submit" class="btn-pirate w-full bg-sky-800 hover:bg-sky-700 text-white font-display font-bold py-2.5 rounded-xl">
+                Verify Coordinates 🧭
+              </button>
+            </form>
+          `;
+        } else if (challenge.type === 'identify_quadrant' || challenge.type === 'axis_check') {
+          const options = ['Quadrant I', 'Quadrant II', 'Quadrant III', 'Quadrant IV', 'X-Axis', 'Y-Axis'];
+          interactiveZone.innerHTML = `
+            <div class="grid grid-cols-2 gap-2.5">
+              ${options.map(opt => `
+                <button type="button" onclick="submitStage2Choice('${opt}')"
+                  class="btn-pirate bg-white hover:bg-amber-100 text-amber-950 font-display font-bold text-sm py-3 px-3 rounded-2xl border-2 border-amber-500 shadow-sm">
+                  ${opt}
+                </button>
+              `).join('')}
+            </div>
+          `;
+        } else if (challenge.type === 'distance') {
+          // Highlight the two landmarks with a projection line
+          state.projectionPoint = { x: challenge.targetA.x, y: challenge.targetA.y, color: '#8b5cf6' };
+          interactiveZone.innerHTML = `
+            <form onsubmit="submitStage2Distance(event)" class="bg-white/90 p-4 rounded-2xl border-2 border-amber-400 space-y-3">
+              <div class="text-xs font-bold text-amber-900">
+                Hint: Count the grid steps vertically from <code>y = ${challenge.targetB.y}</code> up to <code>y = ${challenge.targetA.y}</code> (or find <code>|${challenge.targetA.y} − (${challenge.targetB.y})|</code>).
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="s2Dist" type="number" min="1" max="16" required placeholder="Units"
+                  class="w-full text-center text-lg font-extrabold bg-amber-50 border-2 border-amber-500 rounded-xl py-2 focus:outline-none focus:border-sky-600" />
+                <button type="submit" class="btn-pirate bg-sky-800 hover:bg-sky-700 text-white font-display font-bold px-5 py-2.5 rounded-xl whitespace-nowrap">
+                  Check Distance
+                </button>
+              </div>
+            </form>
+          `;
+        }
+      }
+
+      // --- STAGE 3 RENDER ---
+      else if (state.stage === 3) {
+        state.plottedMarkers = [];
+        document.getElementById('stageBadge').textContent = '📈 Stage 3 • Linear Equations & Graphs';
+        document.getElementById('pointsWorthBadge').textContent = '+200 Gems';
+        document.getElementById('questionTitle').textContent = `Chart the Course: ${challenge.equationText}`;
+        document.getElementById('questionPrompt').innerHTML = `
+          ${challenge.story}
+          <div class="mt-2 inline-block bg-sky-950 text-amber-300 font-mono font-extrabold text-base px-3.5 py-1 rounded-xl border border-amber-400">
+            Rule: ${challenge.equationText}
+          </div>
+        `;
+        renderStage3Interactive(challenge);
+      }
+
+      updateHUD();
+      drawGrid();
+    }
+
+    // --- Stage 2 Submission Handlers ---
+    function submitStage2Coords(e) {
+      e.preventDefault();
+      if (state.challengeSolved) return;
+      const challenge = state.challenges[2][state.stepIndex];
+      const userX = parseInt(document.getElementById('s2X').value, 10);
+      const userY = parseInt(document.getElementById('s2Y').value, 10);
+      state.totalAttempts++;
+
+      if (userX === challenge.target.x && userY === challenge.target.y) {
+        state.correctAttempts++;
+        state.challengeSolved = true;
+        state.score += 125 + state.streak * 15;
+        state.streak++;
+        state.bestStreak = Math.max(state.bestStreak, state.streak);
+        state.projectionPoint = { x: userX, y: userY, color: '#059669' };
+
+        SoundFX.success();
+        launchMiniConfetti();
+        showFeedback(
+          'success',
+          `Spot On! (${userX}, ${userY})`,
+          `The ${challenge.target.name} ${challenge.target.icon} is at x = ${userX} and y = ${userY} in ${getQuadrantOrAxis(userX, userY)}.`
+        );
+        document.getElementById('nextActionRow').classList.remove('hidden');
+        updateHUD();
+        drawGrid();
+      } else {
+        handleWrongAnswer(userX, userY, challenge.target.x, challenge.target.y);
+      }
+    }
+
+    function submitStage2Choice(choice) {
+      if (state.challengeSolved) return;
+      const challenge = state.challenges[2][state.stepIndex];
+      const correctAns = getQuadrantOrAxis(challenge.target.x, challenge.target.y);
+      state.totalAttempts++;
+
+      if (choice === correctAns) {
+        state.correctAttempts++;
+        state.challengeSolved = true;
+        state.score += 125 + state.streak * 15;
+        state.streak++;
+        state.bestStreak = Math.max(state.bestStreak, state.streak);
+        state.projectionPoint = { x: challenge.target.x, y: challenge.target.y, color: '#059669' };
+
+        SoundFX.success();
+        launchMiniConfetti();
+        showFeedback(
+          'success',
+          `Correct! It lies in ${correctAns}`,
+          `At (${challenge.target.x}, ${challenge.target.y}), ${
+            correctAns.includes('Axis')
+              ? 'one coordinate is 0, placing it right on the axis boundary!'
+              : `x is ${challenge.target.x > 0 ? 'positive' : 'negative'} and y is ${challenge.target.y > 0 ? 'positive' : 'negative'}.`
+          }`
+        );
+        document.getElementById('nextActionRow').classList.remove('hidden');
+        updateHUD();
+        drawGrid();
+      } else {
+        SoundFX.wrong();
+        deductLife();
+        triggerCardShake();
+        showFeedback(
+          'error',
+          `Not ${choice}!`,
+          `Look at the coordinates of ${challenge.target.name}: (${challenge.target.x}, ${challenge.target.y}). Check the signs of x and y (or whether one of them is 0).`
+        );
+      }
+    }
+
+    function submitStage2Distance(e) {
+      e.preventDefault();
+      if (state.challengeSolved) return;
+      const challenge = state.challenges[2][state.stepIndex];
+      const userDist = parseInt(document.getElementById('s2Dist').value, 10);
+      state.totalAttempts++;
+
+      if (userDist === challenge.answer) {
+        state.correctAttempts++;
+        state.challengeSolved = true;
+        state.score += 150 + state.streak * 15;
+        state.streak++;
+        state.bestStreak = Math.max(state.bestStreak, state.streak);
+
+        SoundFX.success();
+        launchMiniConfetti();
+        showFeedback(
+          'success',
+          `Exact Distance: ${challenge.answer} Units!`,
+          `Since both landmarks share x = ${challenge.targetA.x}, the vertical distance is |${challenge.targetA.y} − (${challenge.targetB.y})| = ${challenge.answer} units.`
+        );
+        document.getElementById('nextActionRow').classList.remove('hidden');
+        updateHUD();
+      } else {
+        SoundFX.wrong();
+        deductLife();
+        triggerCardShake();
+        showFeedback(
+          'error',
+          `Not Quite ${userDist} Units`,
+          `Remember: ${challenge.targetA.name} is ${Math.abs(challenge.targetA.y)} units above the x-axis, and ${challenge.targetB.name} is ${Math.abs(challenge.targetB.y)} units below it. Add those distances together!`
+        );
+      }
+    }
+
+    // --- Stage 3 Table of Values & Intercept Handlers ---
+    function renderStage3Interactive(challenge) {
+      const interactiveZone = document.getElementById('interactiveZone');
+      const allPlotted = challenge.points.every(p => p.plotted);
+
+      if (!challenge.tableCompleted) {
+        interactiveZone.innerHTML = `
+          <form onsubmit="verifyStage3Table(event)" class="bg-white/95 p-3.5 rounded-2xl border-2 border-amber-400 space-y-3">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-sky-900">
+              Step 1: Complete the Table of Values (${challenge.equationText})
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-center border-collapse text-sm font-bold">
+                <thead>
+                  <tr class="bg-amber-200 text-amber-950">
+                    <th class="border border-amber-400 py-1.5 px-2">Input (x)</th>
+                    <th class="border border-amber-400 py-1.5 px-2">Output (y)</th>
+                    <th class="border border-amber-400 py-1.5 px-2">Ordered Pair</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${challenge.points.map((pt, idx) => `
+                    <tr class="bg-amber-50/60">
+                      <td class="border border-amber-300 py-1.5 font-mono text-base text-sky-950">${pt.x}</td>
+                      <td class="border border-amber-300 py-1.5">
+                        <input id="tblY_${idx}" type="number" required placeholder="?"
+                          class="w-16 text-center bg-white border-2 border-sky-400 rounded-lg py-1 font-extrabold text-sky-950 focus:outline-none focus:border-amber-500" />
+                      </td>
+                      <td class="border border-amber-300 py-1.5 font-mono text-xs text-slate-500">(${pt.x}, y)</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+            <button type="submit" class="btn-pirate w-full bg-sky-800 hover:bg-sky-700 text-white font-display font-bold py-2.5 rounded-xl">
+              Check Table of Values ✓
+            </button>
+          </form>
+        `;
+      } else if (!allPlotted) {
+        interactiveZone.innerHTML = `
+          <div class="bg-white/95 p-3.5 rounded-2xl border-2 border-sky-400 space-y-2.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-sky-900">
+              Step 2: Click All 4 Points on the Map to Connect the Line!
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              ${challenge.points.map(pt => `
+                <div class="px-3 py-2 rounded-xl border-2 font-mono font-extrabold text-sm flex items-center justify-between ${
+                  pt.plotted
+                    ? 'bg-emerald-100 border-emerald-500 text-emerald-900'
+                    : 'bg-amber-50 border-amber-400 text-amber-950'
+                }">
+                  <span>(${pt.x}, ${pt.y})</span>
+                  <span>${pt.plotted ? '✅' : '📍 Plot'}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        // Step 3: Graph Interpretation Question (Y-Intercept)
+        interactiveZone.innerHTML = `
+          <form onsubmit="verifyStage3Intercept(event)" class="bg-white/95 p-4 rounded-2xl border-2 border-emerald-500 space-y-3 animate-pop">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">
+              Step 3: Graph Interpretation — Master Treasure Lock!
+            </div>
+            <p class="text-sm font-bold text-slate-800">
+              Look at the straight line you plotted for <code>${challenge.equationText}</code>. At what <b>y-value</b> (y-intercept) does the line cross the vertical <b>y-axis</b> (where x = 0)?
+            </p>
+            <div class="flex items-center gap-2">
+              <span class="font-mono font-extrabold text-base text-sky-950">y =</span>
+              <input id="s3Intercept" type="number" required placeholder="?"
+                class="w-24 text-center text-lg font-extrabold bg-emerald-50 border-2 border-emerald-500 rounded-xl py-1.5 focus:outline-none" />
+              <button type="submit" class="btn-pirate flex-1 bg-amber-500 hover:bg-amber-400 text-sky-950 font-display font-extrabold py-2 px-4 rounded-xl border border-amber-700">
+                Unlock Chest! 🏆
+              </button>
+            </div>
+          </form>
+        `;
+      }
+    }
+
+    function verifyStage3Table(e) {
+      e.preventDefault();
+      const challenge = state.challenges[3][state.stepIndex];
+      let allCorrect = true;
+      state.totalAttempts++;
+
+      challenge.points.forEach((pt, idx) => {
+        const inputEl = document.getElementById(`tblY_${idx}`);
+        const val = parseInt(inputEl.value, 10);
+        if (val === pt.y) {
+          inputEl.classList.remove('border-rose-500', 'bg-rose-50');
+          inputEl.classList.add('border-emerald-500', 'bg-emerald-50');
+        } else {
+          allCorrect = false;
+          inputEl.classList.remove('border-emerald-500', 'bg-emerald-50');
+          inputEl.classList.add('border-rose-500', 'bg-rose-50');
+        }
+      });
+
+      if (allCorrect) {
+        state.correctAttempts++;
+        challenge.tableCompleted = true;
+        SoundFX.success();
+        showFeedback(
+          'success',
+          'Table Complete! Now Plot Your Points',
+          'Click each of the 4 ordered pairs on the coordinate grid to draw the straight line!'
+        );
+        renderStage3Interactive(challenge);
+      } else {
+        SoundFX.wrong();
+        deductLife();
+        triggerCardShake();
+        showFeedback(
+          'error',
+          'Check Highlighted Output Values',
+          `Substitute each x-value carefully into ${challenge.equationText}. Watch negative signs!`
+        );
+      }
+    }
+
+    function verifyStage3Intercept(e) {
+      e.preventDefault();
+      if (state.challengeSolved) return;
+      const challenge = state.challenges[3][state.stepIndex];
+      const userVal = parseInt(document.getElementById('s3Intercept').value, 10);
+      state.totalAttempts++;
+
+      if (userVal === challenge.yIntercept) {
+        state.correctAttempts++;
+        state.challengeSolved = true;
+        state.score += 200 + state.streak * 20;
+        state.streak++;
+        state.bestStreak = Math.max(state.bestStreak, state.streak);
+
+        // Place Master Treasure Chest right on the y-intercept!
+        state.plottedMarkers.push({
+          x: 0,
+          y: challenge.yIntercept,
+          icon: '🧰',
+          label: `Y-Intercept (0, ${challenge.yIntercept})`,
+          color: '#f59e0b'
+        });
+        state.projectionPoint = { x: 0, y: challenge.yIntercept, color: '#f59e0b' };
+
+        SoundFX.fanfare();
+        launchMiniConfetti();
+        showFeedback(
+          'success',
+          `Treasure Chest Unlocked! Y-Intercept = ${challenge.yIntercept}`,
+          `When x = 0, ${challenge.equationText} gives y = ${challenge.yIntercept}, so the line crosses the y-axis at (0, ${challenge.yIntercept})!`
+        );
+        document.getElementById('nextActionRow').classList.remove('hidden');
+        document.getElementById('nextBtnText').textContent =
+          state.stepIndex + 1 < state.challenges[3].length ? 'Next Linear Course' : 'Claim Victory Certificate';
+        updateHUD();
+        drawGrid();
+      } else {
+        SoundFX.wrong();
+        deductLife();
+        triggerCardShake();
+        showFeedback(
+          'error',
+          `Not y = ${userVal}`,
+          `Look where your plotted line crosses the vertical green y-axis (at x = 0). What is the y-coordinate of that point?`
+        );
+      }
+    }
+
+    // --- Progression & Stage Switching ---
+    function nextChallenge() {
+      SoundFX.click();
+      const stageList = state.challenges[state.stage];
+      if (state.stepIndex + 1 < stageList.length) {
+        state.stepIndex++;
+        loadCurrentChallenge();
+      } else if (state.stage < 3) {
+        state.stage++;
+        state.stepIndex = 0;
+        SoundFX.fanfare();
+        launchMiniConfetti();
+        loadCurrentChallenge();
+      } else {
+        // Completed all 3 stages!
+        document.getElementById('progressBar').style.width = '100%';
+        SoundFX.fanfare();
+        launchMiniConfetti();
+        showEndModal(true);
+      }
+    }
+
+    function switchStage(targetStage) {
+      SoundFX.click();
+      state.stage = targetStage;
+      state.stepIndex = 0;
+      loadCurrentChallenge();
+    }
+
+    function startNewMission() {
+      SoundFX.click();
+      state.stage = 1;
+      state.stepIndex = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.lives = 5;
+      state.totalAttempts = 0;
+      state.correctAttempts = 0;
+      generateMissionData();
+      loadCurrentChallenge();
+    }
+
+    // --- UI Feedback & HUD Helpers ---
+    function updateHUD() {
+      document.getElementById('scoreDisplay').textContent = state.score;
+      document.getElementById('streakDisplay').textContent = state.streak;
+      const hearts = '❤️'.repeat(state.lives) + '🖤'.repeat(5 - state.lives);
+      document.getElementById('livesDisplay').textContent = hearts;
+    }
+
+    function showFeedback(type, title, text) {
+      const box = document.getElementById('feedbackBox');
+      const iconEl = document.getElementById('feedbackIcon');
+      const titleEl = document.getElementById('feedbackTitle');
+      const textEl = document.getElementById('feedbackText');
+
+      box.classList.remove(
+        'hidden',
+        'bg-emerald-100', 'border-emerald-500', 'text-emerald-950',
+        'bg-rose-100', 'border-rose-500', 'text-rose-950',
+        'bg-sky-100', 'border-sky-500', 'text-sky-950'
+      );
+
+      if (type === 'success') {
+        box.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-950');
+        iconEl.textContent = '🎉';
+      } else if (type === 'error') {
+        box.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-950');
+        iconEl.textContent = '🧭';
+      } else {
+        box.classList.add('bg-sky-100', 'border-sky-500', 'text-sky-950');
+        iconEl.textContent = '💡';
+      }
+
+      titleEl.textContent = title;
+      textEl.textContent = text;
+    }
+
+    function hideFeedback() {
+      document.getElementById('feedbackBox').classList.add('hidden');
+    }
+
+    function triggerCardShake() {
+      const card = document.getElementById('missionCard');
+      card.classList.remove('animate-shake');
+      void card.offsetWidth; // trigger reflow
+      card.classList.add('animate-shake');
+    }
+
+    function toggleQuadrantLabels() {
+      SoundFX.click();
+      state.showQuadrants = !state.showQuadrants;
+      document.getElementById('quadrantToggleState').textContent = state.showQuadrants ? 'ON' : 'OFF';
+      drawGrid();
+    }
+
+    function toggleMute() {
+      const isMuted = SoundFX.toggleMute();
+      document.getElementById('muteBtn').textContent = isMuted ? '🔇' : '🔊';
+    }
+
+    function toggleQuickTip() {
+      const body = document.getElementById('quickTipBody');
+      const arrow = document.getElementById('quickTipArrow');
+      const hidden = body.classList.toggle('hidden');
+      arrow.textContent = hidden ? 'Show ▼' : 'Hide ▲';
+    }
+
+    function openGuideModal() {
+      SoundFX.click();
+      document.getElementById('guideModal').classList.remove('hidden');
+    }
+
+    function closeGuideModal() {
+      SoundFX.click();
+      document.getElementById('guideModal').classList.add('hidden');
+    }
+
+    function showEndModal(won) {
+      const modal = document.getElementById('victoryModal');
+      const accuracy = state.totalAttempts > 0
+        ? Math.round((state.correctAttempts / state.totalAttempts) * 100)
+        : 100;
+
+      document.getElementById('victoryEmoji').textContent = won ? '🏆' : '⛵';
+      document.getElementById('victoryTitle').textContent = won
+        ? 'Master Navigator Certificate!'
+        : 'Out of Shovels — Regroup at Port!';
+      document.getElementById('victorySubtitle').textContent = won
+        ? 'Incredible work! You mastered plotting, quadrants, and linear graphs!'
+        : 'Every great explorer learns from their map readings. Ready to sail again?';
+
+      document.getElementById('finalGems').textContent = state.score;
+      document.getElementById('finalAccuracy').textContent = `${accuracy}%`;
+      document.getElementById('finalStreak').textContent = state.bestStreak;
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeVictoryAndRestart() {
+      document.getElementById('victoryModal').classList.add('hidden');
+      startNewMission();
+    }
+
+    // --- Lightweight Celebratory Confetti Effect ---
+    function launchMiniConfetti() {
+      const cCanvas = document.getElementById('confettiCanvas');
+      const cCtx = cCanvas.getContext('2d');
+      cCanvas.width = window.innerWidth;
+      cCanvas.height = window.innerHeight;
+
+      const colors = ['#f59e0b', '#10b981', '#38bdf8', '#f43f5e', '#a855f7', '#fde047'];
+      const particles = Array.from({ length: 65 }, () => ({
+        x: cCanvas.width * (0.3 + Math.random() * 0.4),
+        y: cCanvas.height * 0.45,
+        vx: (Math.random() - 0.5) * 12,
+        vy: -Math.random() * 11 - 4,
+        size: Math.random() * 7 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.25
+      }));
+
+      let frame = 0;
+      function animateConfetti() {
+        frame++;
+        cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.35; // gravity
+          p.rot += p.vRot;
+
+          cCtx.save();
+          cCtx.translate(p.x, p.y);
+          cCtx.rotate(p.rot);
+          cCtx.fillStyle = p.color;
+          cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          cCtx.restore();
+        });
+
+        if (frame < 75) {
+          requestAnimationFrame(animateConfetti);
+        } else {
+          cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+        }
+      }
+      requestAnimationFrame(animateConfetti);
+    }
+
+    // --- Boot Application on Window Load ---
+    window.addEventListener('resize', resizeCanvas);
+    window.onload = function () {
+      generateMissionData();
+      resizeCanvas();
+      loadCurrentChallenge();
+    };
+  </script>
+</body>
+</html>

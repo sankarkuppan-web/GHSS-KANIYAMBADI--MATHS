@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Angle Bisector Theorem – Fig. 4.33</title>
+<style>
+:root{--bg1:#e6fbf5;--bg2:#fff0e0;--card:#fff;--ink:#1d1b3a;--mut:#5a5878;--ab:#2563eb;--ac:#ea580c;--bc:#7c3aed;--bd:#db2777;--dc:#b45309;--a1:#0f766e;--a2:#be123c;--pink:#f9a8d4;--yel:#fde047;--ok:#15803d;--bad:#b91c1c;--line:#d9d6ee;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg1:#0f2a2a;--bg2:#2a1a36;--card:#1f2447;--ink:#f1efff;--mut:#b6b3d8;--ab:#7ab0ff;--ac:#ffa466;--bc:#c4a8ff;--bd:#ff8ac0;--dc:#f5c26b;--a1:#5eead4;--a2:#fda4af;--pink:#a3366f;--yel:#8a7a10;--ok:#4ade80;--bad:#ff8a8a;--line:#3a3670}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,var(--bg1),var(--bg2));background-attachment:fixed;min-height:100vh;padding:12px}
+h1{font-size:1.5rem;margin:6px 0}h2{font-size:1.05rem;margin:0 0 8px}
+.wrap{max-width:1000px;margin:auto;display:grid;gap:14px}
+.card{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 6px 20px rgba(60,40,120,.15)}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+svg{width:100%;height:auto;touch-action:none;display:block}
+label{display:block;font-weight:600;margin:6px 0 2px}input[type=range]{width:100%;accent-color:var(--bc)}
+input[type=number]{width:90px;padding:6px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:1rem}
+button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:8px 14px;margin:3px;background:var(--bc);color:#fff;cursor:pointer;transition:transform .15s}
+button:hover{transform:scale(1.06)}button.alt{background:var(--ab)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--bd);outline-offset:2px}
+table{border-collapse:collapse;width:100%}td{padding:4px 6px;border-bottom:1px solid var(--line)}
+.c-ab{color:var(--ab)}.c-ac{color:var(--ac)}.c-bd{color:var(--bd)}.c-dc{color:var(--dc)}.c-1{color:var(--a1)}.c-2{color:var(--a2)}
+.eq{font-size:1.05rem;line-height:1.7}.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.step{padding:6px 8px;border-radius:10px;margin:4px 0;background:var(--bg1);animation:pop .4s}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cap{background:var(--bg2);border-left:5px solid var(--bc);padding:8px 10px;border-radius:10px;margin:8px 0}
+.t{transition:opacity .5s}.conf{font-size:2rem;text-align:center;animation:pop .6s}
+.mq{overflow:hidden;white-space:nowrap;border-radius:999px;background:linear-gradient(90deg,var(--bc),var(--bd),var(--ac));padding:8px 0;box-shadow:0 4px 14px rgba(60,40,120,.25)}
+.mq span{display:inline-block;padding-left:100%;color:#fff;font-weight:800;font-size:1.25rem;letter-spacing:2px;animation:mq 14s linear infinite}
+.mq:hover span{animation-play-state:paused}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div class="wrap">
+<div class="mq" role="marquee" aria-label="GHSS KANIYAMBADI"><span>🏫 GHSS KANIYAMBADI ✨ GHSS KANIYAMBADI 🏫 GHSS KANIYAMBADI ✨ GHSS KANIYAMBADI 🏫</span></div>
+<h1>📐 Theorem 3: Angle Bisector Theorem <small style="font-weight:400;color:var(--mut)">(Fig. 4.33)</small></h1>
+<div style="display:inline-block;background:var(--bc);color:#fff;padding:4px 14px;border-radius:999px;font-weight:700">✍️ Created by K.SANKAR, BT Assistant, GHSS Kaniyambadi</div>
+<div class="card"><b>Statement:</b> The internal bisector of an angle of a triangle divides the opposite side internally in the ratio of the corresponding sides containing the angle.<br>
+<b>Given:</b> In ΔABC, AD is the internal bisector of ∠A. <b>To prove:</b> AB/AC = BD/CD.<br><b>Construction:</b> Draw a line through C parallel to AB. Extend AD to meet this line at E.</div>
+
+<div class="grid">
+<div class="card"><h2>Figure 4.33 – drag C to reshape</h2>
+<svg id="fig" viewBox="0 0 600 330" role="img" aria-label="Triangle ABC with angle bisector AD extended to E on a line through C parallel to AB">
+<polygon id="pABD" class="t" fill="var(--pink)" stroke="none"/><polygon id="pECD" class="t" fill="var(--yel)" stroke="none"/>
+<polygon id="tri" fill="none" stroke="var(--bc)" stroke-width="3.5" stroke-linejoin="round"/>
+<line id="lCE" stroke="var(--ab)" stroke-width="2.5" stroke-dasharray="7 5"/><line id="lDE" stroke="var(--ab)" stroke-width="2.5" stroke-dasharray="7 5"/><line id="lAD" stroke="var(--bd)" stroke-width="3"/>
+<line id="sAC" class="t" stroke="var(--ac)" stroke-width="9" stroke-linecap="round"/><line id="sCE" class="t" stroke="var(--ac)" stroke-width="9" stroke-linecap="round"/>
+<polyline id="aA1" class="t" fill="none" stroke="var(--a1)" stroke-width="4"/><polyline id="aA2" class="t" fill="none" stroke="var(--a1)" stroke-width="4"/><polyline id="aE" class="t" fill="none" stroke="var(--a1)" stroke-width="4"/>
+<polyline id="aB" class="t" fill="none" stroke="var(--a2)" stroke-width="4"/><polyline id="aC" class="t" fill="none" stroke="var(--a2)" stroke-width="4"/>
+<g font-size="20" font-weight="700" text-anchor="middle" fill="currentColor"><text id="tA">A</text><text id="tB">B</text><text id="tC">C</text><text id="tD">D</text><text id="tE">E</text></g>
+<g font-size="16" font-weight="700" text-anchor="middle"><text id="n1" fill="var(--a1)">1</text><text id="n2" fill="var(--a1)">1</text><text id="n3" fill="var(--a1)">1</text><text id="n4" fill="var(--a2)">2</text><text id="n5" fill="var(--a2)">2</text></g>
+<circle id="hC" r="16" fill="var(--bc)" opacity=".25" style="cursor:grab"/>
+</svg></div>
+
+<div class="card"><h2>Change the triangle</h2>
+<label for="sab" class="c-ab">AB = <span id="vab"></span></label><input id="sab" type="range" min="2" max="15" step="0.5" aria-label="Length AB">
+<label for="sac" class="c-ac">AC = <span id="vac"></span></label><input id="sac" type="range" min="2" max="15" step="0.5" aria-label="Length AC">
+<label for="sang">∠A = <span id="vang"></span>°</label><input id="sang" type="range" min="25" max="155" step="1" aria-label="Angle A">
+<div><button class="alt" id="p1">AB = AC</button><button class="alt" id="p2">AB = 2 × AC</button><button class="alt" id="p3">∠A = 90°</button></div>
+<table id="tbl"></table><div class="eq" id="chk"></div></div></div>
+
+<div class="card"><h2>Step-by-step proof</h2>
+<div><button id="bBack">◀ Back</button><button id="bNext">Next ▶</button><button id="bPlay">▶ Play</button><button id="bReset" class="alt">↺ Reset</button>
+<label style="display:inline">Speed <input id="spd" type="range" min="1" max="6" value="3" style="width:120px" aria-label="Speed"></label></div>
+<div class="cap" id="cap" aria-live="polite"></div><div id="proof"></div><div id="win"></div></div>
+
+<div class="card"><h2>Find the missing part</h2><div id="q" class="eq"></div>
+<input id="ans" type="number" step="any" aria-label="Your answer"><button id="bAns">Check</button><button class="alt" id="bNew">New question</button> Score: <b id="sc">0/0</b><div id="fb" class="eq"></div></div>
+<footer style="text-align:center;color:var(--mut);font-weight:600;padding:6px">© K.SANKAR, BT Assistant · GHSS Kaniyambadi · Grade 10 Mathematics · Angle Bisector Theorem</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id),f=(x,d=2)=>(+x).toFixed(d).replace(/\.?0+$/,''),R=Math.PI/180;
+let AB=6,AC=4,ANG=70,step=0,timer=null,drag=false,S=30,OX=50,OY=290;
+const pts=a=>a.map(p=>p.join(',')).join(' ');
+function geo(){const c=AB,b=AC,al=ANG*R,A=[0,0],B=[c,0],C=[b*Math.cos(al),b*Math.sin(al)];
+ const BC=Math.hypot(B[0]-C[0],B[1]-C[1]),BD=BC*c/(b+c),DC=BC-BD,D=[B[0]+(C[0]-B[0])*c/(b+c),C[1]*c/(b+c)],E=[D[0]*(b+c)/c,C[1]];return{A,B,C,D,E,BC,BD,DC}}
+const T=p=>[OX+p[0]*S,OY-p[1]*S];
+function arc(P,a1,a2,r){const q=T(P),o=[];for(let i=0;i<=12;i++){const a=(a1+(a2-a1)*i/12)*R;o.push([q[0]+r*Math.cos(a),q[1]-r*Math.sin(a)])}return pts(o)}
+function draw(){const g=geo(),{A,B,C,D,E}=g;
+ if(!drag){const xs=[A[0],B[0],C[0],E[0]],mn=Math.min(...xs),mx=Math.max(...xs),w=mx-mn||1,h=C[1]||1;S=Math.min(500/w,230/h);OX=50-mn*S+(500-w*S)/2;OY=285}
+ const [a,b,c,d,e]=[A,B,C,D,E].map(T),L=(id,p,q)=>{const n=$(id);n.setAttribute('x1',p[0]);n.setAttribute('y1',p[1]);n.setAttribute('x2',q[0]);n.setAttribute('y2',q[1])};
+ $('pABD').setAttribute('points',pts([a,b,d]));$('pECD').setAttribute('points',pts([e,c,d]));$('tri').setAttribute('points',pts([a,b,c]));
+ L('lCE',c,e);L('lDE',d,e);L('lAD',a,d);L('sAC',a,c);L('sCE',c,e);
+ const h2=ANG/2,bb=Math.atan2(C[1],C[0]-AB)/R,cc=Math.atan2(-C[1],AB-C[0])/R;
+ $('aA1').setAttribute('points',arc(A,0,h2,34));$('aA2').setAttribute('points',arc(A,h2,ANG,44));$('aE').setAttribute('points',arc(E,180,180+h2,30));
+ $('aB').setAttribute('points',arc(B,bb,180,30));$('aC').setAttribute('points',arc(C,cc,0,30));
+ const tx=(id,p,dx,dy)=>{$(id).setAttribute('x',p[0]+dx);$(id).setAttribute('y',p[1]+dy)};
+ tx('tA',a,-16,20);tx('tB',b,16,20);tx('tC',c,-14,-8);tx('tD',d,16,6);tx('tE',e,16,-6);
+ const pol=(P,m,r)=>{const q=T(P);return[q[0]+r*Math.cos(m*R),q[1]-r*Math.sin(m*R)]};
+ const q1=pol(A,h2/2,58),q2=pol(A,h2+h2/2,66),q3=pol(E,180+h2/2,46),q4=pol(B,(bb+180)/2,46),q5=pol(C,cc/2,46);
+ tx('n1',q1,0,5);tx('n2',q2,0,5);tx('n3',q3,0,5);tx('n4',q4,0,5);tx('n5',q5,0,5);
+ $('hC').setAttribute('cx',c[0]);$('hC').setAttribute('cy',c[1]);
+ $('sab').value=AB;$('sac').value=AC;$('sang').value=ANG;$('vab').textContent=f(AB);$('vac').textContent=f(AC);$('vang').textContent=f(ANG,0);
+ const r=(n,cl,v,e)=>`<tr><td class="${cl}"><b>${n}</b></td><td>${f(v)}</td><td>${e}</td></tr>`;
+ $('tbl').innerHTML=r('AB','c-ab',AB,'')+r('AC','c-ac',AC,'')+r('BD','c-bd',g.BD,'part of BC')+r('DC','c-dc',g.DC,'part of BC')+r('CE','c-ac',AC,'= AC (isosceles ΔACE)')+r('AB ÷ AC','',AB/AC,'')+r('BD ÷ DC','',g.BD/g.DC,'');
+ $('chk').innerHTML=`<span class="c-ab">AB</span>/<span class="c-ac">AC</span> = ${f(AB)}/${f(AC)} = ${f(AB/AC,3)}<br><span class="c-bd">BD</span>/<span class="c-dc">DC</span> = ${f(g.BD)}/${f(g.DC)} = ${f(g.BD/g.DC,3)} <span class="ok">✔ equal</span>`;hl()}
+// drag vertex C
+$('hC').addEventListener('pointerdown',e=>{drag=true;$('hC').setPointerCapture(e.pointerId)});
+window.addEventListener('pointermove',e=>{if(!drag)return;const r=$('fig').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*600,y=(e.clientY-r.top)/r.height*330;
+ const mx=(x-OX)/S,my=(OY-y)/S;AC=Math.min(15,Math.max(2,Math.hypot(mx,my)));ANG=Math.min(155,Math.max(25,Math.atan2(my,mx)/R));draw()});
+window.addEventListener('pointerup',()=>{if(drag){drag=false;draw()}});
+$('sab').oninput=e=>{AB=+e.target.value;draw()};$('sac').oninput=e=>{AC=+e.target.value;draw()};$('sang').oninput=e=>{ANG=+e.target.value;draw()};
+$('p1').onclick=()=>{AC=AB;draw()};$('p2').onclick=()=>{AB=2*AC>15?(AC=7,14):2*AC;draw()};$('p3').onclick=()=>{ANG=90;draw()};
+// proof
+const P=[
+{c:'AD splits ∠A into two equal angles. We draw a line through C parallel to AB, and extend AD until it meets that line at E.',s:'Given: AD bisects ∠A. Construction: CE ∥ AB, extend AD to meet it at E.',h:[0,0,0,0]},
+{c:'Parallel lines cut by the line AE (and by BC) make alternate angles equal. Same colour = equal angle.',s:'<span class="c-1">∠AEC = ∠BAE = ∠1</span>; <span class="c-2">∠ABD = ∠ECD = ∠2</span>. <i>Reason: two parallel lines cut by a transversal make alternate angles equal.</i>',h:[1,1,0,0]},
+{c:'In ΔACE two angles are equal, so the two sides opposite them are equal. That gives AC = CE.',s:'ΔACE is isosceles: ∠CAE = ∠CEA ⇒ <b class="c-ac">AC = CE</b> …(1)',h:[1,0,1,0]},
+{c:'ΔABD and ΔECD have two equal angles (and the vertical angles at D), so they are similar by AA. Matching sides are in the same ratio.',s:'ΔABD ∼ ΔECD <i>(AA similarity)</i> ⇒ <span class="c-ab">AB</span>/<span class="c-ac">CE</span> = <span class="c-bd">BD</span>/<span class="c-dc">CD</span>',h:[1,1,0,1]},
+{c:'Replace CE by AC using (1). The theorem is proved! 🎉',s:'From (1), CE = AC, so <b><span class="c-ab">AB</span>/<span class="c-ac">AC</span> = <span class="c-bd">BD</span>/<span class="c-dc">CD</span></b>. Hence proved ✔',h:[1,1,1,1]}];
+const LAST=P.length-1;
+function hl(){const h=P[step].h,o=(id,v,off=.18)=>$(id).style.opacity=v?1:off;
+ ['aA1','aA2','aE','n1','n2','n3'].forEach(i=>o(i,h[0]||step==0,.35));['aB','aC','n4','n5'].forEach(i=>o(i,h[1]||step==0,.35));
+ o('sAC',h[2],0);o('sCE',h[2],0);$('pABD').style.opacity=h[3]?.8:0;$('pECD').style.opacity=h[3]?.8:0}
+function show(){let h='';for(let i=0;i<=step;i++)h+=`<div class="step">${i?i+'. ':''}${P[i].s}</div>`;
+ $('proof').innerHTML=h;$('cap').textContent=P[step].c;$('win').innerHTML=step==LAST?'<div class="conf">🎉✨🥳✨🎉</div>':'';hl()}
+const go=d=>{step=Math.max(0,Math.min(LAST,step+d));show()};
+$('bNext').onclick=()=>go(1);$('bBack').onclick=()=>go(-1);
+$('bReset').onclick=()=>{clearInterval(timer);timer=null;$('bPlay').textContent='▶ Play';step=0;show()};
+$('bPlay').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('bPlay').textContent='▶ Play';return}
+ $('bPlay').textContent='⏸ Pause';if(step==LAST)step=0;show();
+ timer=setInterval(()=>{if(step>=LAST){clearInterval(timer);timer=null;$('bPlay').textContent='▶ Play';return}go(1)},7000/+$('spd').value)};
+// practice: AD bisects ∠A, BD = BC × AB/(AB+AC)
+const Q=[[6,4,5],[9,6,10],[8,4,6],[10,5,6],[12,8,10],[6,3,6]];let ans,sc=0,tot=0;
+function newQ(){const [x,y,z]=Q[Math.random()*Q.length|0],bd=z*x/(x+y),askBD=Math.random()<.5;ans=askBD?bd:z-bd;$('fb').textContent='';$('ans').value='';
+ $('q').textContent=`In ΔABC, AD bisects ∠A and meets BC at D. AB = ${x}, AC = ${y}, BC = ${z}. Find ${askBD?'BD':'DC'}.`}
+$('bAns').onclick=()=>{const v=parseFloat($('ans').value);if(isNaN(v))return;tot++;
+ if(Math.abs(v-ans)<.051){sc++;$('fb').innerHTML='<span class="ok">🎉 Correct!</span>'}else $('fb').innerHTML='<span class="bad">Not quite. Hint: BD/DC = AB/AC, and BD + DC = BC.</span>';$('sc').textContent=sc+'/'+tot};
+$('bNew').onclick=newQ;newQ();show();draw();
+</script></body></html>

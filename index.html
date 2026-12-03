@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b6b4f">
+<title>கணித மின் நூலகம் | GHSS Kaniyambadi Mathematics Digital Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green-900:#07402f; --green-700:#0b6b4f; --green-500:#1fa774; --green-100:#e3f5ec;
+  --blue-900:#0a2f57; --blue-700:#0f5fa8; --blue-500:#2b8be0; --blue-100:#e4f0fc;
+  --ink:#10261f; --muted:#4b6359; --paper:#f4faf7; --white:#fff; --sun:#ffd24a;
+  --font:"Nunito","Noto Sans Tamil","Latha","Nirmala UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--font);color:var(--ink);background:var(--paper);line-height:1.6;font-size:16px}
+body.lang-ta .en{display:none}
+body.lang-en .ta{display:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:50;background:var(--green-900);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.bar{display:flex;align-items:center;gap:8px;min-height:56px}
+.home-btn{display:inline-flex;align-items:center;gap:6px;background:var(--sun);color:var(--green-900);font-weight:800;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:.95rem;white-space:nowrap}
+.brand{flex:1;font-weight:800;font-size:.95rem;line-height:1.2;padding-left:4px;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;font-weight:400;opacity:.8;font-size:.72rem}
+.icon-btn{background:transparent;border:2px solid rgba(255,255,255,.5);color:#fff;border-radius:10px;min-width:44px;height:40px;font-size:1.2rem;cursor:pointer;font-family:inherit;font-weight:700}
+.lang-btn{font-size:.8rem;padding:0 10px}
+nav.menu{display:none;background:var(--green-700);border-top:1px solid rgba(255,255,255,.15)}
+nav.menu.open{display:block}
+nav.menu a{display:block;padding:13px 16px;text-decoration:none;color:#fff;font-weight:600;border-bottom:1px solid rgba(255,255,255,.12)}
+nav.menu a span.en{opacity:.8;font-weight:400;font-size:.88rem}
+nav.menu a:hover{background:var(--blue-700)}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--green-700) 0%,var(--blue-700) 100%);color:#fff;position:relative;overflow:hidden;padding:36px 0 56px}
+.hero::after{content:"π  ∑  √  ∠  %  ÷  ∞";position:absolute;right:-10px;bottom:-14px;font-size:3.4rem;font-weight:800;color:rgba(255,255,255,.08);white-space:nowrap;letter-spacing:.3em}
+.hero .school{display:inline-block;background:rgba(255,255,255,.16);padding:5px 14px;border-radius:999px;font-size:.88rem;margin-bottom:14px}
+.hero h1{font-size:clamp(1.9rem,7vw,3.2rem);line-height:1.2;font-weight:800;margin-bottom:6px}
+.hero h2{font-size:clamp(1.05rem,4vw,1.5rem);font-weight:600;color:#cfeee0;margin-bottom:14px}
+.hero p{max-width:560px;opacity:.95}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-block;padding:11px 20px;border-radius:12px;font-weight:800;text-decoration:none;font-size:.95rem}
+.btn.primary{background:var(--sun);color:var(--green-900)}
+.btn.ghost{border:2px solid rgba(255,255,255,.7);color:#fff}
+
+/* Formula of the day */
+.formula{margin:-30px auto 0;position:relative;z-index:2}
+.formula .box{background:#fff;border-left:8px solid var(--green-500);border-radius:14px;padding:14px 18px;box-shadow:0 6px 18px rgba(10,47,87,.15);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.formula b{color:var(--blue-700)}
+.formula .eq{font-size:1.35rem;font-weight:800;color:var(--green-700);font-family:"Cambria","Times New Roman",serif}
+
+/* Sections */
+section{padding:40px 0}
+.sec-title{font-size:1.5rem;font-weight:800;color:var(--green-900);line-height:1.3}
+.sec-title small{display:block;font-size:1rem;color:var(--blue-700);font-weight:700}
+.sec-sub{color:var(--muted);margin:6px 0 22px}
+
+/* Resource cards */
+.cards{display:grid;gap:14px;grid-template-columns:1fr}
+.card{display:flex;align-items:stretch;background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;box-shadow:0 2px 10px rgba(7,64,47,.12);border:1px solid #d5e8de;transition:transform .15s,box-shadow .15s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 8px 20px rgba(15,95,168,.22)}
+.card .tile{flex:0 0 84px;display:flex;align-items:center;justify-content:center;font-size:2.4rem;font-weight:800;color:#fff;font-family:"Cambria","Times New Roman",serif}
+.card .body{padding:14px 16px;flex:1}
+.card h3{font-size:1.18rem;line-height:1.3;color:var(--green-900)}
+.card h3 small{display:block;font-size:.92rem;color:var(--blue-700);font-weight:700}
+.card p{font-size:.92rem;color:var(--muted);margin-top:6px}
+.card .go{display:inline-block;margin-top:8px;font-weight:800;font-size:.88rem;color:var(--blue-700)}
+.t-green{background:linear-gradient(160deg,var(--green-500),var(--green-700))}
+.t-blue{background:linear-gradient(160deg,var(--blue-500),var(--blue-700))}
+.t-teal{background:linear-gradient(160deg,#18a3a3,#0b6b7f)}
+
+/* About + teachers */
+.alt{background:var(--green-100)}
+.about-grid{display:grid;gap:16px}
+.panel{background:#fff;border-radius:16px;padding:18px;border:1px solid #d5e8de}
+.panel h3{color:var(--blue-900);margin-bottom:6px}
+.teachers{display:grid;gap:14px;grid-template-columns:1fr}
+.teacher{background:#fff;border-radius:16px;padding:16px;display:flex;gap:14px;align-items:center;border:1px solid #cfe0f3}
+.avatar{flex:0 0 62px;height:62px;border-radius:50%;background:linear-gradient(135deg,var(--green-500),var(--blue-500));color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:800}
+.teacher h4{font-size:1.05rem;line-height:1.3}
+.teacher p{font-size:.88rem;color:var(--muted)}
+
+footer{background:var(--blue-900);color:#d6e7f7;text-align:center;padding:26px 16px;font-size:.9rem}
+footer strong{color:#fff}
+.totop{position:fixed;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;border:none;background:var(--blue-700);color:#fff;font-size:1.3rem;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.3);display:none;z-index:40}
+
+@media(min-width:640px){
+  .cards{grid-template-columns:1fr 1fr}
+  .teachers{grid-template-columns:1fr 1fr}
+  .about-grid{grid-template-columns:1fr 1fr}
+}
+@media(min-width:900px){
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .card{flex-direction:column}
+  .card .tile{flex:0 0 96px}
+  .teachers{grid-template-columns:repeat(3,1fr)}
+  /* desktop: menu always visible inline */
+  .menu-toggle{display:none}
+  nav.menu{display:block;background:transparent;border:0}
+  nav.menu .wrap{display:flex;justify-content:flex-end;gap:2px;padding:0}
+  nav.menu a{border:0;padding:8px 12px;border-radius:8px;font-size:.9rem}
+  nav.menu a .en{display:none}
+  body.lang-en nav.menu a .en{display:inline}
+  header.top .bar{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Embedded interactive resources */
+.embed-section{padding:40px 0;background:#eaf5f0}
+.embed-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.embed-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;min-height:142px;padding:16px;border:1px solid #cfe4d9;border-radius:16px;background:#fff;color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 2px 10px rgba(7,64,47,.10);transition:transform .15s,box-shadow .15s}
+.embed-card:hover,.embed-card:focus-visible{transform:translateY(-3px);box-shadow:0 8px 20px rgba(15,95,168,.18)}
+.embed-card .tag{display:inline-block;background:var(--green-100);color:var(--green-900);font-size:.78rem;font-weight:800;padding:3px 9px;border-radius:999px;margin-bottom:8px}
+.embed-card strong{font-size:1.04rem;line-height:1.35;color:var(--green-900)}
+.embed-card .desc{font-size:.9rem;color:var(--muted);margin-top:6px}
+.embed-card .open-label{margin-top:auto;padding-top:12px;color:var(--blue-700);font-weight:800}
+.viewer{display:none;margin-top:24px;background:#fff;border:1px solid #cfe4d9;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(7,64,47,.12)}
+.viewer.active{display:block}
+.viewer-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--green-900);color:#fff}
+.viewer-head h3{font-size:1rem;flex:1;min-width:180px}
+.viewer-actions{display:flex;gap:8px;flex-wrap:wrap}
+.viewer-actions button{border:0;border-radius:9px;padding:8px 12px;font:700 .88rem inherit;font-family:inherit;cursor:pointer}
+.viewer-actions .close-viewer{background:#ffd24a;color:#07402f}
+.viewer-actions .new-tab{background:#fff;color:#07402f}
+#resourceFrame{display:block;width:100%;height: min(78vh,900px);min-height:620px;border:0;background:#fff}
+.viewer-note{padding:8px 14px;color:var(--muted);font-size:.82rem;background:#f4faf7}
+@media(max-width:600px){#resourceFrame{height:78vh;min-height:540px}.embed-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body class="lang-both">
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="home-btn" href="index.html" aria-label="Home / முகப்பு">🏠 <span class="ta">முகப்பு</span><span class="en">Home</span></a>
+    <div class="brand">GHSS Kaniyambadi<small><span class="ta">கணித மின் நூலகம்</span><span class="en"> Mathematics Digital Library</span></small></div>
+    <button class="icon-btn lang-btn" id="langBtn" type="button" aria-label="Change language">தமிழ்+EN</button>
+    <button class="icon-btn menu-toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">☰</button>
+  </div>
+  <nav class="menu" id="menu" aria-label="Main menu">
+    <div class="wrap">
+      <a href="index.html"><span class="ta">முகப்பு</span> <span class="en">Home</span></a>
+      <a href="#resources"><span class="ta">கற்றல் வளங்கள்</span> <span class="en">Resources</span></a>
+      <a href="#interactive-resources"><span class="ta">ஊடாடும் வளங்கள்</span> <span class="en">Interactive</span></a>
+      <a href="quiz.html"><span class="ta">வினாடி வினா</span> <span class="en">Quiz</span></a>
+      <a href="worksheets.html"><span class="ta">பயிற்சித் தாள்கள்</span> <span class="en">Worksheets</span></a>
+      <a href="#teachers"><span class="ta">ஆசிரியர்கள்</span> <span class="en">Teachers</span></a>
+      <a href="#about"><span class="ta">பள்ளி பற்றி</span> <span class="en">About</span></a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <span class="school"><span class="ta">அரசு மேல்நிலைப்பள்ளி, கணியாம்பாடி</span><span class="en"> Government Higher Secondary School, Kaniyambadi</span></span>
+    <h1><span class="ta">கணித மின் நூலகம்</span><span class="en"><br>Mathematics Digital Library</span></h1>
+    <h2><span class="ta">கற்போம் கணிதம், வெல்வோம் வாழ்வில்!</span><span class="en"> Learn maths, grow in life!</span></h2>
+    <p><span class="ta">வடிவியல், இயற்கணிதம், அளவியல் பாடங்களைப் படிக்கவும், வினாடி வினா எழுதவும், பயிற்சித் தாள்களைப் பெறவும் – அனைத்தும் ஒரே இடத்தில்.</span>
+       <span class="en"><br>Study Geometry, Algebra and Mensuration, take quizzes and get worksheets, all in one place.</span></p>
+    <div class="cta">
+      <a class="btn primary" href="#resources"><span class="ta">படிக்கத் தொடங்கு</span><span class="en"> Start learning</span></a>
+      <a class="btn ghost" href="quiz.html"><span class="ta">வினாடி வினா</span><span class="en"> Take a quiz</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap formula">
+  <div class="box" aria-live="polite">
+    <div><b><span class="ta">இன்றைய சூத்திரம்</span><span class="en"> Formula of the day</span></b><br><span id="fName" class="ta"></span><span id="fNameEn" class="en"></span></div>
+    <div class="eq" id="fEq"></div>
+  </div>
+</div>
+
+<section id="resources">
+  <div class="wrap">
+    <h2 class="sec-title"><span class="ta">கணித கற்றல் வளங்கள்</span><small class="en">Mathematics learning resources</small></h2>
+    <p class="sec-sub"><span class="ta">ஒரு அட்டையைத் தொட்டு அந்தப் பகுதியைத் திறக்கவும்.</span><span class="en"> Tap a card to open that section.</span></p>
+    <div class="cards" id="cardList"></div>
+  </div>
+</section>
+
+
+<section id="interactive-resources" class="embed-section">
+  <div class="wrap">
+    <h2 class="sec-title"><span class="ta">ஊடாடும் கணிதக் கற்றல் வளங்கள்</span><small class="en">Interactive Mathematics Resources</small></h2>
+    <p class="sec-sub"><span class="ta">கீழே உள்ள அட்டையைத் தொட்டால், அந்தச் செயல்பாடு இதே மின் நூலகத்திற்குள் திறக்கும்.</span><span class="en">Select a resource to open it inside this digital library.</span></p>
+    <div class="embed-grid" id="embeddedResourceCards"></div>
+    <div class="viewer" id="resourceViewer" aria-live="polite">
+      <div class="viewer-head">
+        <h3 id="resourceViewerTitle">Learning resource</h3>
+        <div class="viewer-actions">
+          <button class="new-tab" id="openResourceTab" type="button">Open in new tab ↗</button>
+          <button class="close-viewer" id="closeResourceViewer" type="button">✕ Close</button>
+        </div>
+      </div>
+      <iframe id="resourceFrame" title="Embedded mathematics learning resource" allow="fullscreen; autoplay"></iframe>
+      <div class="viewer-note"><span class="ta">குறிப்பு: சில செயல்பாடுகள் இணைய இணைப்பைத் தேவைப்படுத்தலாம்.</span><span class="en">Note: Some activities may require an internet connection.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="teachers" class="alt">
+  <div class="wrap">
+    <h2 class="sec-title"><span class="ta">கணித ஆசிரியர்கள்</span><small class="en">Our mathematics teachers</small></h2>
+    <p class="sec-sub"><span class="ta">உங்கள் கணித வகுப்பு ஆசிரியர்கள்.</span><span class="en"> The teachers who guide you in class.</span></p>
+    <div class="teachers" id="teacherList"></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="panel">
+      <h3><span class="ta">இந்த நூலகம் பற்றி</span><span class="en">About this library</span></h3>
+      <p><span class="ta">தமிழ்நாடு அரசுப் பாடத்திட்டத்தின் அடிப்படையில், மாணவர்கள் எந்த நேரத்திலும் தங்கள் கைப்பேசியிலேயே கணிதம் கற்க இந்த மின் நூலகம் உருவாக்கப்பட்டுள்ளது.</span>
+         <span class="en"><br>Based on the Tamil Nadu State syllabus, this library lets students learn maths on their phone at any time.</span></p>
+    </div>
+    <div class="panel">
+      <h3><span class="ta">பள்ளி</span><span class="en">School</span></h3>
+      <p><strong>GHSS Kaniyambadi</strong><br><span class="ta">அரசு மேல்நிலைப்பள்ளி, கணியாம்பாடி<br>வேலூர் மாவட்டம், தமிழ்நாடு</span><span class="en">Government Higher Secondary School<br>Vellore District, Tamil Nadu</span></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><strong>GHSS Kaniyambadi</strong> – <span class="ta">கணித மின் நூலகம்</span><span class="en"> Mathematics Digital Library</span></p>
+  <p><span class="ta">மாணவர்களுக்காக, மாணவர்களின் வளர்ச்சிக்காக.</span><span class="en"> Made for students, for their growth.</span></p>
+</footer>
+<button class="totop" id="toTop" type="button" aria-label="Back to top">↑</button>
+
+<script>
+/* ---------- Edit these lists to update the page ---------- */
+var RESOURCES = [
+  {file:"geometry.html",    sym:"∠", tone:"t-green", ta:"வடிவியல்",         en:"Geometry",
+   dTa:"கோணங்கள், முக்கோணங்கள், வட்டங்கள், வரைபடங்கள்.", dEn:"Angles, triangles, circles and constructions."},
+  {file:"algebra.html",     sym:"x", tone:"t-blue",  ta:"இயற்கணிதம்",       en:"Algebra",
+   dTa:"மாறிகள், சமன்பாடுகள், காரணிப்படுத்துதல்.",       dEn:"Variables, equations and factorisation."},
+  {file:"mensuration.html", sym:"▱", tone:"t-teal",  ta:"அளவியல்",          en:"Mensuration",
+   dTa:"பரப்பளவு, சுற்றளவு, கன அளவு கணக்குகள்.",         dEn:"Area, perimeter and volume problems."},
+  {file:"quiz.html",        sym:"?", tone:"t-green", ta:"ஊடாடும் வினாடி வினா", en:"Interactive Quiz",
+   dTa:"உடனடி விடையுடன் உங்கள் அறிவைச் சோதிக்கவும்.",     dEn:"Test yourself and see answers instantly."},
+  {file:"worksheets.html",  sym:"✎", tone:"t-blue",  ta:"பயிற்சித் தாள்கள்",   en:"Worksheets",
+   dTa:"வகுப்பு வாரியான பயிற்சித் தாள்களைப் பதிவிறக்கவும்.", dEn:"Download practice sheets class by class."}
+];
+var TEACHERS = [
+  {name:"ஆசிரியர் பெயர் 1", en:"Teacher Name 1", roleTa:"கணித ஆசிரியர்", roleEn:"Mathematics Teacher", ini:"க"},
+  {name:"ஆசிரியர் பெயர் 2", en:"Teacher Name 2", roleTa:"கணித ஆசிரியர்", roleEn:"Mathematics Teacher", ini:"ம"},
+  {name:"ஆசிரியர் பெயர் 3", en:"Teacher Name 3", roleTa:"கணித ஆசிரியர்", roleEn:"Mathematics Teacher", ini:"ஆ"}
+];
+var FORMULAS = [
+  {ta:"வட்டத்தின் பரப்பளவு", en:"Area of a circle", eq:"A = πr²"},
+  {ta:"செவ்வகத்தின் பரப்பளவு", en:"Area of a rectangle", eq:"A = l × b"},
+  {ta:"பிதாகரஸ் தேற்றம்", en:"Pythagoras theorem", eq:"a² + b² = c²"},
+  {ta:"முக்கோணத்தின் பரப்பளவு", en:"Area of a triangle", eq:"A = ½ × b × h"},
+  {ta:"இருமடி சர்வசமன்", en:"Algebraic identity", eq:"(a + b)² = a² + 2ab + b²"},
+  {ta:"உருளையின் கன அளவு", en:"Volume of a cylinder", eq:"V = πr²h"},
+  {ta:"கோளத்தின் புறப்பரப்பு", en:"Surface area of a sphere", eq:"S = 4πr²"}
+];
+
+/* ---------- Build page ---------- */
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+document.getElementById("cardList").innerHTML = RESOURCES.map(function(r){
+  return '<a class="card" href="'+esc(r.file)+'">'+
+    '<div class="tile '+r.tone+'" aria-hidden="true">'+esc(r.sym)+'</div>'+
+    '<div class="body"><h3><span class="ta">'+esc(r.ta)+'</span><small class="en">'+esc(r.en)+'</small></h3>'+
+    '<p><span class="ta">'+esc(r.dTa)+'</span><span class="en"> '+esc(r.dEn)+'</span></p>'+
+    '<span class="go"><span class="ta">திற ›</span><span class="en"> Open ›</span></span></div></a>';
+}).join("");
+
+document.getElementById("teacherList").innerHTML = TEACHERS.map(function(t){
+  return '<div class="teacher"><div class="avatar" aria-hidden="true">'+esc(t.ini)+'</div><div>'+
+    '<h4><span class="ta">'+esc(t.name)+'</span><span class="en">'+esc(t.en)+'</span></h4>'+
+    '<p><span class="ta">'+esc(t.roleTa)+'</span><span class="en"> '+esc(t.roleEn)+'</span></p></div></div>';
+}).join("");
+
+(function(){
+  var f = FORMULAS[new Date().getDate() % FORMULAS.length];
+  document.getElementById("fName").textContent = f.ta;
+  document.getElementById("fNameEn").textContent = f.en;
+  document.getElementById("fEq").textContent = f.eq;
+})();
+
+
+/* ---------- Embedded interactive resources ---------- */
+var EMBEDDED_RESOURCES = [
+  {file:"angle_bisector_theorem.html", title:"Angle Bisector Theorem – Fig. 4.33", category:"Geometry", desc:"Interactive angle-bisector theorem simulation"},
+  {file:"class10_exercise_2_10_quiz.html", title:"Class 10 Maths Quiz – Exercise 2.10", category:"Quiz", desc:"Numbers and sequences practice quiz"},
+  {file:"class10_exercise_3_20_quiz.html", title:"Class 10 Maths Quiz – Exercise 3.20", category:"Quiz", desc:"Interactive exercise practice"},
+  {file:"triangle_congruence.html", title:"Congruence of Triangles – SSS, SAS, ASA, RHS", category:"Geometry", desc:"Explore the four triangle congruence criteria"},
+  {file:"coordinate_treasure_hunt.html", title:"Coordinate Treasure Hunt", category:"Activity", desc:"Grade 8 coordinate geometry adventure"},
+  {file:"venn_diagram_animation.html", title:"Venn Diagram Animation – Example 1.23", category:"Algebra", desc:"Animated set operations and Venn diagrams"},
+  {file:"exercise_1_6_relations_functions.html", title:"Exercise 1.6 – Relations and Functions", category:"Quiz", desc:"Relations and functions practice"},
+  {file:"exercise_4_5_geometry.html", title:"Exercise 4.5 – Geometry", category:"Quiz", desc:"Geometry practice questions"},
+  {file:"exercise_5_5_coordinate_geometry.html", title:"Exercise 5.5 – Coordinate Geometry", category:"Quiz", desc:"Coordinate geometry practice"},
+  {file:"exercise_6_5_trigonometry.html", title:"Exercise 6.5 – Trigonometry", category:"Quiz", desc:"Trigonometry practice"},
+  {file:"exercise_7_5_mensuration.html", title:"Exercise 7.5 – Mensuration", category:"Quiz", desc:"Mensuration practice"},
+  {file:"exercise_8_5_statistics_probability.html", title:"Exercise 8.5 – Statistics and Probability", category:"Quiz", desc:"Statistics and probability practice"},
+  {file:"mensuration_rush_game.html", title:"Mensuration Rush – Subway Surfers Style", category:"Game", desc:"Learn mensuration formulas through a game"}
+];
+var embeddedCards = document.getElementById("embeddedResourceCards");
+var resourceViewer = document.getElementById("resourceViewer");
+var resourceFrame = document.getElementById("resourceFrame");
+var resourceViewerTitle = document.getElementById("resourceViewerTitle");
+var openResourceTab = document.getElementById("openResourceTab");
+var activeResourceFile = "";
+embeddedCards.innerHTML = EMBEDDED_RESOURCES.map(function(r){
+  return '<button class="embed-card" type="button" data-resource="'+esc(r.file)+'" data-title="'+esc(r.title)+'">'+
+    '<span class="tag">'+esc(r.category)+'</span><strong>'+esc(r.title)+'</strong>'+
+    '<span class="desc">'+esc(r.desc)+'</span><span class="open-label"><span class="ta">இங்கே திற ›</span><span class="en">Open here ›</span></span></button>';
+}).join("");
+embeddedCards.addEventListener("click",function(e){
+  var card=e.target.closest("[data-resource]");
+  if(!card)return;
+  activeResourceFile=card.getAttribute("data-resource");
+  resourceViewerTitle.textContent=card.getAttribute("data-title");
+  resourceFrame.src=activeResourceFile;
+  resourceViewer.classList.add("active");
+  resourceViewer.scrollIntoView({behavior:"smooth",block:"start"});
+});
+document.getElementById("closeResourceViewer").addEventListener("click",function(){
+  resourceViewer.classList.remove("active");
+  resourceFrame.src="about:blank";
+});
+openResourceTab.addEventListener("click",function(){
+  if(activeResourceFile)window.open(activeResourceFile,"_blank","noopener");
+});
+
+/* ---------- Menu ---------- */
+var menu = document.getElementById("menu"), menuBtn = document.getElementById("menuBtn");
+menuBtn.addEventListener("click", function(){
+  var open = menu.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open);
+  menuBtn.textContent = open ? "✕" : "☰";
+});
+menu.addEventListener("click", function(e){
+  if(e.target.closest("a")){menu.classList.remove("open");menuBtn.textContent="☰";menuBtn.setAttribute("aria-expanded","false");}
+});
+
+/* ---------- Language: both -> Tamil -> English ---------- */
+var modes = ["lang-both","lang-ta","lang-en"], labels = {"lang-both":"தமிழ்+EN","lang-ta":"தமிழ்","lang-en":"English"};
+function setMode(m){
+  document.body.className = m;
+  document.getElementById("langBtn").textContent = labels[m];
+  try{localStorage.setItem("ghssLang",m)}catch(e){}
+}
+document.getElementById("langBtn").addEventListener("click", function(){
+  var cur = modes.indexOf(document.body.className);
+  setMode(modes[(cur+1)%modes.length]);
+});
+try{var saved = localStorage.getItem("ghssLang"); if(saved && labels[saved]) setMode(saved);}catch(e){}
+
+/* ---------- Back to top ---------- */
+var toTop = document.getElementById("toTop");
+window.addEventListener("scroll", function(){toTop.style.display = window.scrollY>400 ? "block":"none";});
+toTop.addEventListener("click", function(){window.scrollTo({top:0,behavior:"smooth"});});
+</script>
+</body>
+</html>

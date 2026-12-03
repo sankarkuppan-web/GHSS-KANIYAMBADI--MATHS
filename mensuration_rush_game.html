@@ -1,0 +1,2215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subway Surfers: Mensuration Rush — TN Class 10 Maths</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --subway-yellow: #facc15;
+      --subway-orange: #f97316;
+      --subway-cyan: #06b6d4;
+      --subway-pink: #ec4899;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(170deg, #0c4a6e 0%, #1e1b4b 55%, #0f172a 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .font-math {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Smooth continuous school marquee animation */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .school-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
+    .school-marquee-wrapper:hover .school-marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Tactile Arcade Buttons */
+    .btn-subway {
+      transition: all 0.14s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.42);
+    }
+    .btn-subway:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.42);
+    }
+    .btn-subway:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.42);
+    }
+
+    /* 3D Railway Canvas Container */
+    #subwayStage {
+      position: relative;
+      width: 100%;
+      height: 460px;
+    }
+    @media (min-width: 640px) {
+      #subwayStage {
+        height: 510px;
+      }
+    }
+    @media (min-width: 1024px) {
+      #subwayStage {
+        height: 540px;
+      }
+    }
+
+    canvas#railwayCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 1.25rem;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.86); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.24s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes shakeHit {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-7px); }
+      40%, 80% { transform: translateX(7px); }
+    }
+    .shake-stage {
+      animation: shakeHit 0.35s ease-in-out;
+    }
+  </style>
+</head>
+<body class="pb-10">
+
+  <!-- TOP SCHOOL IDENTITY SCROLLING MARQUEE -->
+  <div class="school-marquee-wrapper bg-gradient-to-r from-sky-950 via-indigo-950 to-sky-950 text-amber-300 border-b-2 border-amber-400 py-1.5 overflow-hidden relative z-40 shadow-lg">
+    <div class="school-marquee-track flex items-center">
+      <div class="flex items-center gap-8 sm:gap-14 px-5 font-display font-bold tracking-widest text-xs sm:text-sm md:text-base uppercase drop-shadow-[0_0_8px_rgba(251,191,36,0.65)]">
+        <span class="flex items-center gap-2">🏫 <span class="text-amber-300">GHSS KANIYAMBADI</span></span>
+        <span class="text-cyan-300">•</span>
+        <span class="flex items-center gap-2 text-cyan-200">TAMIL NADU CLASS 10 MATHEMATICS</span>
+        <span class="text-cyan-300">•</span>
+        <span class="flex items-center gap-2 text-emerald-300">MENSURATION: CUBOID, CUBE, SPHERE, HEMISPHERE &amp; FRUSTUM OF CONE</span>
+        <span class="text-cyan-300">•</span>
+      </div>
+      <!-- Duplicate track for seamless loop -->
+      <div class="flex items-center gap-8 sm:gap-14 px-5 font-display font-bold tracking-widest text-xs sm:text-sm md:text-base uppercase drop-shadow-[0_0_8px_rgba(251,191,36,0.65)]" aria-hidden="true">
+        <span class="flex items-center gap-2">🏫 <span class="text-amber-300">GHSS KANIYAMBADI</span></span>
+        <span class="text-cyan-300">•</span>
+        <span class="flex items-center gap-2 text-cyan-200">TAMIL NADU CLASS 10 MATHEMATICS</span>
+        <span class="text-cyan-300">•</span>
+        <span class="flex items-center gap-2 text-emerald-300">MENSURATION: CUBOID, CUBE, SPHERE, HEMISPHERE &amp; FRUSTUM OF CONE</span>
+        <span class="text-cyan-300">•</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRAFFITI SUBWAY SURFERS HEADER -->
+  <header class="bg-gradient-to-r from-sky-600 via-blue-700 to-indigo-800 border-b-4 border-amber-400 shadow-2xl sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Logo & Educator Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-300 via-orange-500 to-rose-600 text-white flex items-center justify-center text-2xl shadow-lg border-2 border-white transform -rotate-3">
+          🎨
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight leading-none drop-shadow-[0_2px_0_rgba(0,0,0,0.6)]">
+              SUBWAY SURFERS: <span class="text-amber-300">MENSURATION RUSH</span>
+            </h1>
+            <span class="inline-flex items-center gap-1.5 bg-slate-950/90 text-amber-300 border-2 border-amber-300 px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-extrabold shadow-md">
+              <span>👨‍🏫</span>
+              <span>K. Sankar, BT Assistant</span>
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-cyan-100 mt-0.5">
+            Tamil Nadu Class 10 Samacheer Kalvi • Unit 7: Mensuration Railway Runner
+          </p>
+        </div>
+      </div>
+
+      <!-- Top Action Controls -->
+      <div class="flex items-center gap-2">
+        <button onclick="openCrewModal()"
+          class="btn-subway bg-pink-500 hover:bg-pink-400 text-white text-xs sm:text-sm font-extrabold px-3 py-2 rounded-xl border-2 border-white flex items-center gap-1.5">
+          <span>🧢</span>
+          <span id="headerCharName">Crew: Jake</span>
+        </button>
+
+        <button id="pauseBtn" onclick="togglePauseModal()"
+          class="btn-subway bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold px-3 py-2 rounded-xl border-2 border-white flex items-center gap-1.5">
+          <span id="pauseBtnIcon">⏸️</span>
+          <span id="pauseBtnText" class="hidden sm:inline">Pause &amp; Solve</span>
+        </button>
+
+        <button onclick="openFormulaModal()"
+          class="btn-subway bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-extrabold px-3 py-2 rounded-xl border-2 border-emerald-100 flex items-center gap-1.5">
+          <span>📖</span>
+          <span class="hidden md:inline">Formula Book</span>
+        </button>
+
+        <button id="muteBtn" onclick="toggleMute()"
+          class="btn-subway bg-slate-900 hover:bg-slate-800 text-amber-300 text-sm font-bold p-2 rounded-xl border-2 border-cyan-300/70"
+          title="Toggle Sound Effects">
+          🔊
+        </button>
+
+        <button onclick="restartWholeRun()"
+          class="btn-subway bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-extrabold px-3 py-2 rounded-xl border-2 border-rose-200 flex items-center gap-1">
+          <span>🔄</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-3.5">
+
+    <!-- SUBWAY HUD BAR (Score & Coins, Hoverboard & Shields, Speed Control, Zone Selector) -->
+    <section class="grid grid-cols-2 lg:grid-cols-12 gap-2.5 sm:gap-3 mb-3.5">
+      <!-- Score & Gold Coins -->
+      <div class="lg:col-span-2 bg-slate-900/90 backdrop-blur border-2 border-amber-400/70 rounded-2xl p-2.5 flex items-center gap-2.5 shadow-lg">
+        <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-400 flex items-center justify-center text-xl">🪙</div>
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-amber-300 font-extrabold">Score • Coins</div>
+          <div class="font-display text-lg sm:text-xl font-bold text-white leading-tight">
+            <span id="hudScore" class="text-amber-300">0</span>
+            <span class="text-xs text-cyan-300 font-bold ml-1">(<span id="hudCoins">0</span>🪙)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shields, Combo & Hoverboard Activation -->
+      <div class="lg:col-span-3 bg-slate-900/90 backdrop-blur border-2 border-cyan-400/70 rounded-2xl p-2.5 flex items-center justify-between gap-2 shadow-lg">
+        <div>
+          <div class="flex items-center gap-2 text-[10px] uppercase tracking-wider text-cyan-300 font-extrabold">
+            <span>Lives</span>
+            <span id="hudCombo" class="text-pink-400">x1</span>
+          </div>
+          <div id="hudLives" class="text-base sm:text-lg font-bold tracking-wider leading-tight">❤️❤️❤️</div>
+        </div>
+        <button id="hoverboardBtn" onclick="activateHoverboard()"
+          class="btn-subway bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400 text-slate-950 font-display font-extrabold text-xs px-2.5 py-2 rounded-xl border-2 border-white flex flex-col items-center leading-none">
+          <span>🛹 BOARD</span>
+          <span id="boardCountText" class="text-[10px] font-black mt-0.5">3 LEFT (H)</span>
+        </button>
+      </div>
+
+      <!-- Student-Friendly Speed Selector -->
+      <div class="col-span-2 lg:col-span-3 bg-slate-900/90 backdrop-blur border-2 border-emerald-400/70 rounded-2xl p-2.5 flex flex-col justify-between shadow-lg">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-extrabold">⏱️ Train Speed (Calc Time)</span>
+          <span id="speedTimeLabel" class="text-[10px] font-bold text-amber-300">~13s / portal</span>
+        </div>
+        <div class="grid grid-cols-3 gap-1">
+          <button onclick="setRunnerSpeed('relaxed')" id="spdBtn_relaxed"
+            class="px-1.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-400 text-slate-950 shadow transition">
+            🐢 Relaxed
+          </button>
+          <button onclick="setRunnerSpeed('normal')" id="spdBtn_normal"
+            class="px-1.5 py-1 rounded-lg text-[11px] font-extrabold bg-slate-800 text-cyan-200 hover:bg-slate-700 transition">
+            🏄 Normal
+          </button>
+          <button onclick="setRunnerSpeed('fast')" id="spdBtn_fast"
+            class="px-1.5 py-1 rounded-lg text-[11px] font-extrabold bg-slate-800 text-cyan-200 hover:bg-slate-700 transition">
+            ⚡ Fast
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Samacheer Kalvi Zones Selector -->
+      <div class="col-span-2 lg:col-span-4 bg-slate-900/90 backdrop-blur border-2 border-amber-400/80 rounded-2xl p-2.5 flex flex-col justify-between shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Class 10 Mensuration Zone</span>
+          <div class="flex gap-1">
+            <button onclick="switchZone(1)" id="zoneBtn1" class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-amber-400 text-slate-950 transition">Z1: Cuboid/Cube</button>
+            <button onclick="switchZone(2)" id="zoneBtn2" class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-slate-800 text-cyan-200 hover:bg-slate-700 transition">Z2: Sphere/Hemi</button>
+            <button onclick="switchZone(3)" id="zoneBtn3" class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-slate-800 text-cyan-200 hover:bg-slate-700 transition">Z3: Hollow</button>
+            <button onclick="switchZone(4)" id="zoneBtn4" class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-slate-800 text-cyan-200 hover:bg-slate-700 transition">Z4: Frustum</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="flex-1 bg-slate-950 h-2.5 rounded-full overflow-hidden border border-cyan-500/50">
+            <div id="hudProgressBar" class="h-full bg-gradient-to-r from-amber-400 via-pink-500 to-cyan-400 transition-all duration-500" style="width: 10%"></div>
+          </div>
+          <span id="hudPortalCounter" class="text-[11px] font-extrabold text-cyan-200 whitespace-nowrap">Portal 1/4</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUESTION HUD CARD + LABELED 3D SVG SOLID DIAGRAM -->
+    <section class="bg-slate-900/95 backdrop-blur-md rounded-3xl p-3.5 sm:p-5 mb-3.5 border-2 border-amber-400 shadow-2xl">
+      <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3.5">
+        <!-- Left: Question Prompt & Controls Legend -->
+        <div class="flex-1 space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="zoneTitleBadge" class="bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 text-xs font-black uppercase tracking-wider px-3 py-0.5 rounded-full">
+              ZONE 1 • CURVED &amp; TOTAL SURFACE AREA
+            </span>
+            <span id="solidTag" class="bg-sky-950 text-cyan-300 border border-cyan-500/60 text-xs font-bold px-2.5 py-0.5 rounded-full">
+              Right Circular Cylinder
+            </span>
+          </div>
+          <h2 id="questionPrompt" class="font-display text-lg sm:text-2xl font-bold text-white leading-snug pt-0.5">
+            Find the Curved Surface Area (CSA) of a cylinder with radius r = 7 cm and height h = 10 cm (π = 22/7):
+          </h2>
+          <div class="text-xs text-cyan-200/95 font-bold flex flex-wrap items-center gap-x-4 gap-y-1 pt-0.5">
+            <span>🛤️ <b>Switch Track:</b> Tap Left/Center/Right track, Swipe, or press <b>◀ / ▶</b></span>
+            <span>🦘 <b>Jump Barrier:</b> Press <b>▲ / SPACE</b> or Swipe Up</span>
+            <span>🤸 <b>Roll Under High Gate:</b> Press <b>▼ / S</b> or Swipe Down</span>
+          </div>
+        </div>
+
+        <!-- Right: Crisp Labeled SVG Geometric Solid Diagram -->
+        <div id="solidDiagramBox" class="w-full md:w-52 h-28 bg-slate-950/95 rounded-2xl border-2 border-cyan-400/60 flex items-center justify-center p-2 shrink-0 shadow-inner">
+          <!-- Populated dynamically with SVG diagram -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-LANE SUBWAY RAILWAY ARENA -->
+    <section id="subwayStage" class="rounded-3xl border-4 border-amber-400 shadow-[0_0_45px_rgba(250,204,21,0.25)] bg-slate-950 overflow-hidden">
+      <canvas id="railwayCanvas"></canvas>
+
+      <!-- CHARACTER SELECTOR OVERLAY (START SCREEN / CREW LOCKER) -->
+      <div id="crewModal" class="absolute inset-0 z-30 bg-slate-950/88 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="bg-gradient-to-b from-sky-900 via-indigo-950 to-slate-950 border-3 border-amber-400 rounded-3xl p-4 sm:p-6 max-w-2xl w-full shadow-2xl animate-pop text-center my-auto">
+          <div class="inline-flex items-center gap-2 bg-amber-400 text-slate-950 font-display font-extrabold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+            🎨 Select Your Subway Surfer Crew Member
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-1">
+            Ready to Surf the Mensuration Tracks?
+          </h2>
+          <p class="text-xs sm:text-sm text-cyan-200 font-semibold mb-4">
+            Pick an original Subway Surfers runner, dodge trains &amp; barriers, collect coins, and dash into the right Class 10 Mensuration portal!
+          </p>
+
+          <!-- 4 Original Subway Surfers Characters Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mb-5">
+            <!-- JAKE -->
+            <button onclick="selectCharacter('jake')" id="charCard_jake"
+              class="char-card p-3 rounded-2xl bg-slate-900/95 border-3 border-amber-400 ring-2 ring-amber-300/60 flex flex-col items-center text-center transition transform hover:scale-105">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-red-500 to-blue-600 flex items-center justify-center mb-1.5 border-2 border-white shadow p-1">
+                <svg viewBox="0 0 64 64" class="w-full h-full">
+                  <circle cx="32" cy="36" r="14" fill="#fde68a" stroke="#0f172a" stroke-width="2.5"/>
+                  <path d="M18,32 A14,14 0 0,1 46,32 Z" fill="#ef4444" stroke="#0f172a" stroke-width="2"/>
+                  <rect x="20" y="29" width="28" height="5" rx="2" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+                  <circle cx="27" cy="37" r="2" fill="#0f172a"/>
+                  <circle cx="37" cy="37" r="2" fill="#0f172a"/>
+                  <path d="M27,43 Q32,47 37,43" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+                  <rect x="48" y="40" width="9" height="16" rx="2" fill="#22d3ee" stroke="#ffffff" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <div class="font-display font-bold text-base text-amber-300">JAKE</div>
+              <div class="text-[11px] font-bold text-cyan-200 leading-tight mt-0.5">Red Cap, Denim &amp; Spray Can</div>
+              <span class="mt-1.5 text-[10px] font-extrabold bg-amber-400/20 text-amber-300 px-2 py-0.5 rounded-full">Classic Surfer</span>
+            </button>
+
+            <!-- TRICKY -->
+            <button onclick="selectCharacter('tricky')" id="charCard_tricky"
+              class="char-card p-3 rounded-2xl bg-slate-900/95 border-2 border-slate-700 hover:border-pink-400 flex flex-col items-center text-center transition transform hover:scale-105">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center mb-1.5 border-2 border-white shadow p-1">
+                <svg viewBox="0 0 64 64" class="w-full h-full">
+                  <circle cx="15" cy="38" r="7" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+                  <circle cx="49" cy="38" r="7" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+                  <circle cx="32" cy="36" r="14" fill="#fef3c7" stroke="#0f172a" stroke-width="2.5"/>
+                  <path d="M17,32 A15,15 0 0,1 47,32 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                  <rect x="17" y="28" width="30" height="5" rx="2" fill="#ef4444"/>
+                  <circle cx="27" cy="37" r="2" fill="#0f172a"/>
+                  <circle cx="37" cy="37" r="2" fill="#0f172a"/>
+                  <path d="M27,43 Q32,47 37,43" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="font-display font-bold text-base text-pink-300">TRICKY</div>
+              <div class="text-[11px] font-bold text-cyan-200 leading-tight mt-0.5">White Beanie &amp; Pigtails</div>
+              <span class="mt-1.5 text-[10px] font-extrabold bg-pink-500/20 text-pink-300 px-2 py-0.5 rounded-full">Acrobat Jump</span>
+            </button>
+
+            <!-- FRESH -->
+            <button onclick="selectCharacter('fresh')" id="charCard_fresh"
+              class="char-card p-3 rounded-2xl bg-slate-900/95 border-2 border-slate-700 hover:border-orange-400 flex flex-col items-center text-center transition transform hover:scale-105">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-500 to-purple-600 flex items-center justify-center mb-1.5 border-2 border-white shadow p-1">
+                <svg viewBox="0 0 64 64" class="w-full h-full">
+                  <rect x="20" y="10" width="24" height="18" rx="4" fill="#1e1b4b" stroke="#0f172a" stroke-width="2"/>
+                  <rect x="20" y="24" width="24" height="4" fill="#f97316"/>
+                  <circle cx="32" cy="38" r="14" fill="#92400e" stroke="#0f172a" stroke-width="2.5"/>
+                  <rect x="21" y="33" width="9" height="6" rx="1.5" fill="#0f172a" stroke="#22d3ee" stroke-width="1.5"/>
+                  <rect x="34" y="33" width="9" height="6" rx="1.5" fill="#0f172a" stroke="#22d3ee" stroke-width="1.5"/>
+                  <rect x="44" y="42" width="16" height="11" rx="2" fill="#f97316" stroke="#fef08a" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <div class="font-display font-bold text-base text-orange-300">FRESH</div>
+              <div class="text-[11px] font-bold text-cyan-200 leading-tight mt-0.5">Hi-Top Fade &amp; 80s Boombox</div>
+              <span class="mt-1.5 text-[10px] font-extrabold bg-orange-500/20 text-orange-300 px-2 py-0.5 rounded-full">Funky Beats</span>
+            </button>
+
+            <!-- SPIKE -->
+            <button onclick="selectCharacter('spike')" id="charCard_spike"
+              class="char-card p-3 rounded-2xl bg-slate-900/95 border-2 border-slate-700 hover:border-emerald-400 flex flex-col items-center text-center transition transform hover:scale-105">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-cyan-600 flex items-center justify-center mb-1.5 border-2 border-white shadow p-1">
+                <svg viewBox="0 0 64 64" class="w-full h-full">
+                  <polygon points="32,6 24,26 40,26" fill="#ec4899" stroke="#22d3ee" stroke-width="2"/>
+                  <circle cx="32" cy="38" r="14" fill="#fde68a" stroke="#0f172a" stroke-width="2.5"/>
+                  <circle cx="27" cy="37" r="2" fill="#0f172a"/>
+                  <circle cx="37" cy="37" r="2" fill="#0f172a"/>
+                  <path d="M26,44 L38,44" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M18,52 L46,52" stroke="#18181b" stroke-width="6" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="font-display font-bold text-base text-emerald-300">SPIKE</div>
+              <div class="text-[11px] font-bold text-cyan-200 leading-tight mt-0.5">Neon Mohawk &amp; Punk Jacket</div>
+              <span class="mt-1.5 text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full">Rebel Runner</span>
+            </button>
+          </div>
+
+          <button onclick="startSubwayRun()"
+            class="btn-subway w-full bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 hover:from-amber-300 hover:to-rose-400 text-slate-950 font-display font-extrabold text-lg sm:text-xl py-3.5 rounded-2xl border-2 border-white shadow-xl">
+            🚆 TAP TO SURF THE RAILS!
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP-BY-STEP FORMULA BREAKDOWN OVERLAY (Shown on Wrong Portal / Crash) -->
+      <div id="breakdownOverlay" class="hidden absolute inset-0 z-20 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-gradient-to-b from-slate-900 to-indigo-950 border-3 border-amber-400 rounded-3xl p-5 sm:p-6 max-w-lg w-full shadow-2xl animate-pop text-left">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-3xl">👮‍♂️🐕</span>
+            <div>
+              <h3 id="bdHeader" class="font-display text-xl sm:text-2xl font-bold text-rose-400">
+                Whistle Blown! Wrong Answer Portal
+              </h3>
+              <p id="bdChosenInfo" class="text-xs font-bold text-slate-300">
+                You ran into: <span class="text-rose-300 font-math">...</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-slate-950/90 border border-emerald-400/60 rounded-2xl p-3.5 my-3 space-y-1.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">
+              ✅ Samacheer Kalvi Class 10 Mensuration Formula:
+            </div>
+            <div id="bdCorrectAns" class="font-math text-base sm:text-lg font-extrabold text-amber-300">
+              Correct Portal: 2h(l + b)
+            </div>
+            <p id="bdExplanation" class="text-xs sm:text-sm text-cyan-100 leading-relaxed font-semibold">
+              Lateral Surface Area (LSA) of a Cuboid = Perimeter of base × height = 2h(l + b).
+            </p>
+          </div>
+
+          <button onclick="resumeAfterBreakdown()"
+            class="btn-subway w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-display font-extrabold text-base py-3 rounded-2xl border-2 border-white">
+            🏃‍♂️ Escape &amp; Keep Surfing!
+          </button>
+        </div>
+      </div>
+
+      <!-- PAUSE & SOLVE OVERLAY -->
+      <div id="pauseOverlay" class="hidden absolute inset-0 z-20 bg-slate-950/78 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border-2 border-amber-400 rounded-3xl p-6 max-w-md w-full text-center animate-pop shadow-2xl">
+          <div class="text-4xl mb-2">⏸️</div>
+          <h3 class="font-display text-2xl font-bold text-amber-300 mb-1">Trains Paused — Calculation Time!</h3>
+          <p class="text-xs sm:text-sm text-cyan-200 font-semibold mb-4">
+            Work out the Mensuration formula calmly, then choose your railway track below or resume!
+          </p>
+          <div class="grid grid-cols-3 gap-2 mb-4">
+            <button onclick="selectTrackAndResume(0)" class="btn-subway bg-sky-600 text-white font-display font-bold py-2.5 rounded-xl text-xs sm:text-sm">◀ Left Track</button>
+            <button onclick="selectTrackAndResume(1)" class="btn-subway bg-amber-400 text-slate-950 font-display font-bold py-2.5 rounded-xl text-xs sm:text-sm">▲ Center</button>
+            <button onclick="selectTrackAndResume(2)" class="btn-subway bg-pink-600 text-white font-display font-bold py-2.5 rounded-xl text-xs sm:text-sm">Right Track ▶</button>
+          </div>
+          <button onclick="togglePauseModal()" class="btn-subway w-full bg-emerald-500 text-slate-950 font-display font-extrabold py-2.5 rounded-2xl">
+            ▶️ Resume Railway Run
+          </button>
+        </div>
+      </div>
+
+      <!-- BOTTOM ARCADE TOUCH CONTROLS STRIP -->
+      <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+        <button onclick="steerLeft()" class="pointer-events-auto btn-subway bg-slate-900/90 hover:bg-sky-600 text-cyan-300 hover:text-white border-2 border-cyan-400 font-display font-bold px-3.5 py-2 rounded-2xl text-xs sm:text-sm">
+          ◀ LEFT
+        </button>
+        <div class="flex gap-2 pointer-events-auto">
+          <button onclick="triggerJump()" class="btn-subway bg-amber-400 hover:bg-amber-300 text-slate-950 border-2 border-white font-display font-extrabold px-3.5 py-2 rounded-2xl text-xs sm:text-sm">
+            🦘 JUMP
+          </button>
+          <button onclick="triggerRoll()" class="btn-subway bg-pink-500 hover:bg-pink-400 text-white border-2 border-white font-display font-extrabold px-3.5 py-2 rounded-2xl text-xs sm:text-sm">
+            🤸 ROLL
+          </button>
+        </div>
+        <button onclick="steerRight()" class="pointer-events-auto btn-subway bg-slate-900/90 hover:bg-pink-600 text-pink-300 hover:text-white border-2 border-pink-400 font-display font-bold px-3.5 py-2 rounded-2xl text-xs sm:text-sm">
+          RIGHT ▶
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL 1: TAMIL NADU CLASS 10 MENSURATION FORMULA SHEET -->
+  <div id="formulaModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border-3 border-amber-400 max-w-3xl w-full rounded-3xl p-5 sm:p-7 relative animate-pop max-h-[90vh] overflow-y-auto shadow-2xl">
+      <button onclick="closeFormulaModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-rose-600 text-white font-bold hover:bg-rose-500 flex items-center justify-center">✕</button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-3xl">📖</span>
+        <div>
+          <h2 class="font-display text-2xl font-bold text-amber-300">TN Class 10 Mensuration Formula Book</h2>
+          <p class="text-xs font-bold text-cyan-300">Cuboid, Cube, Sphere, Hemisphere &amp; Frustum of a Right Circular Cone</p>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-cyan-500/40">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-gradient-to-r from-sky-800 to-indigo-800 text-amber-300 font-display">
+              <th class="p-3 border-b border-cyan-500/40">3D Solid Shape</th>
+              <th class="p-3 border-b border-cyan-500/40">LSA / CSA (sq. units)</th>
+              <th class="p-3 border-b border-cyan-500/40">TSA (sq. units)</th>
+              <th class="p-3 border-b border-cyan-500/40">Volume (cu. units)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800 font-math text-xs">
+            <tr class="bg-slate-950/70">
+              <td class="p-2.5 font-sans font-extrabold text-cyan-300">Cuboid (l, b, h)<br><span class="text-[10px] text-slate-400 font-normal">Diagonal d = √(l² + b² + h²)</span></td>
+              <td class="p-2.5 text-amber-200">2h(l + b)</td>
+              <td class="p-2.5 text-emerald-200">2(lb + bh + hl)</td>
+              <td class="p-2.5 text-pink-200">l × b × h</td>
+            </tr>
+            <tr class="bg-slate-900/70">
+              <td class="p-2.5 font-sans font-extrabold text-cyan-300">Cube (side a)<br><span class="text-[10px] text-slate-400 font-normal">Diagonal d = a√3</span></td>
+              <td class="p-2.5 text-amber-200">4a²</td>
+              <td class="p-2.5 text-emerald-200">6a²</td>
+              <td class="p-2.5 text-pink-200">a³</td>
+            </tr>
+            <tr class="bg-slate-950/70">
+              <td class="p-2.5 font-sans font-extrabold text-cyan-300">Sphere (radius r)</td>
+              <td class="p-2.5 text-amber-200">4πr²</td>
+              <td class="p-2.5 text-emerald-200">4πr²</td>
+              <td class="p-2.5 text-pink-200">⁴⁄₃πr³</td>
+            </tr>
+            <tr class="bg-slate-900/70">
+              <td class="p-2.5 font-sans font-extrabold text-cyan-300">Hollow Sphere (R &gt; r)</td>
+              <td class="p-2.5 text-amber-200">4πR² (outer)</td>
+              <td class="p-2.5 text-emerald-200">4π(R² + r²)</td>
+              <td class="p-2.5 text-pink-200">⁴⁄₃π(R³ − r³)</td>
+            </tr>
+            <tr class="bg-slate-950/70">
+              <td class="p-2.5 font-sans font-extrabold text-cyan-300">Solid Hemisphere (r)</td>
+              <td class="p-2.5 text-amber-200">2πr²</td>
+              <td class="p-2.5 text-emerald-200">3πr²</td>
+              <td class="p-2.5 text-pink-200">⅔πr³</td>
+            </tr>
+            <tr class="bg-slate-900/70">
+              <td class="p-2.5 font-sans font-extrabold text-cyan-300">Hollow Hemisphere (R &gt; r)</td>
+              <td class="p-2.5 text-amber-200">2π(R² + r²)</td>
+              <td class="p-2.5 text-emerald-200">π(3R² + r²)</td>
+              <td class="p-2.5 text-pink-200">⅔π(R³ − r³)</td>
+            </tr>
+            <tr class="bg-slate-950/70">
+              <td class="p-2.5 font-sans font-extrabold text-amber-300">Frustum of Cone (R, r, h)<br><span class="text-[10px] text-slate-400 font-normal">l = √[h² + (R − r)²]</span></td>
+              <td class="p-2.5 text-amber-200">π(R + r)l</td>
+              <td class="p-2.5 text-emerald-200">π(R + r)l + πR² + πr²</td>
+              <td class="p-2.5 text-pink-200">⅓πh(R² + Rr + r²)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-4 bg-indigo-950/90 border border-indigo-400/50 rounded-2xl p-3 text-xs text-cyan-100">
+        <b class="text-amber-300">💡 Board Exam Tip:</b> For an <b>open top cuboid box</b>, Surface Area = <code class="text-emerald-300">lb + 2h(l + b)</code>. For a <b>solid hemisphere</b>, remember the flat circular base adds <code class="text-amber-300">πr²</code> to the CSA (<code class="text-amber-300">2πr²</code>), making TSA = <code class="text-emerald-300">3πr²</code>!
+      </div>
+
+      <div class="mt-5 text-right">
+        <button onclick="closeFormulaModal()" class="btn-subway bg-amber-400 hover:bg-amber-300 text-slate-950 font-display font-extrabold px-6 py-2.5 rounded-2xl">
+          Back to Tracks! 🚆
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: MASTER SURFER CERTIFICATE -->
+  <div id="certificateModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-900 border-4 border-amber-400 max-w-lg w-full rounded-3xl p-6 sm:p-8 text-center relative animate-pop shadow-2xl">
+      <div id="certEmoji" class="text-6xl mb-2 animate-bounce">🏆</div>
+      <h2 id="certTitle" class="font-display text-2xl sm:text-3xl font-bold text-amber-300 mb-1">
+        Master Subway Surfer Certificate!
+      </h2>
+      <p id="certSubtitle" class="text-sm font-bold text-cyan-200 mb-5">
+        You conquered all 4 Tamil Nadu Class 10 Mensuration Zones!
+      </p>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-3 gap-2.5 mb-5">
+        <div class="bg-slate-950/90 p-3 rounded-2xl border border-amber-400">
+          <div class="text-[11px] font-extrabold text-slate-400 uppercase">Total Score</div>
+          <div id="certScore" class="font-display text-2xl font-bold text-amber-300">0</div>
+        </div>
+        <div class="bg-slate-950/90 p-3 rounded-2xl border border-emerald-400">
+          <div class="text-[11px] font-extrabold text-slate-400 uppercase">Coins</div>
+          <div id="certCoins" class="font-display text-2xl font-bold text-emerald-400">0</div>
+        </div>
+        <div class="bg-slate-950/90 p-3 rounded-2xl border border-pink-400">
+          <div class="text-[11px] font-extrabold text-slate-400 uppercase">Accuracy</div>
+          <div id="certAccuracy" class="font-display text-2xl font-bold text-pink-400">100%</div>
+        </div>
+      </div>
+
+      <!-- Grade 10 Syllabus Mastery Checklist -->
+      <div class="bg-slate-950/85 border border-cyan-500/40 rounded-2xl p-3.5 text-left text-xs font-bold text-slate-200 mb-4 space-y-1.5">
+        <div class="text-amber-300 uppercase tracking-wider text-[11px] mb-1">TN Class 10 Mensuration Formulas Mastered:</div>
+        <div>✅ Cuboid &amp; Cube — LSA, TSA, Volume &amp; Diagonal Formulas</div>
+        <div>✅ Sphere &amp; Solid Hemisphere — CSA, TSA (3πr²) &amp; Volume Formulas</div>
+        <div>✅ Hollow Sphere &amp; Hollow Hemisphere — Shell CSA, TSA &amp; Volume Formulas</div>
+        <div>✅ Frustum of a Right Circular Cone — Slant Height, CSA, TSA &amp; Volume Formulas</div>
+      </div>
+
+      <!-- Educator & School Attribution Stamp -->
+      <div class="bg-gradient-to-r from-sky-950 via-indigo-950 to-sky-950 text-amber-300 border-2 border-amber-400 rounded-2xl px-4 py-2.5 mb-5 text-xs sm:text-sm font-extrabold shadow-inner flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
+        <span>👨‍🏫 Guided by <span class="text-white">K. Sankar, BT Assistant</span></span>
+        <span class="hidden sm:inline text-cyan-400">•</span>
+        <span>🏫 <span class="text-amber-300">GHSS KANIYAMBADI</span></span>
+      </div>
+
+      <button onclick="closeCertAndRestart()"
+        class="btn-subway w-full bg-gradient-to-r from-amber-400 via-orange-400 to-pink-500 text-slate-950 font-display font-extrabold text-lg py-3 rounded-2xl border-2 border-white">
+        🚆 Start a New Subway Mensuration Run!
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * SUBWAY SURFERS: MENSURATION RUSH — TN CLASS 10 SAMACHEER KALVI RUNNER ENGINE
+     * School: GHSS KANIYAMBADI | Educator: K. Sankar, BT Assistant
+     * ============================================================================
+     */
+
+    // --- Procedural Web Audio API Sound Effects ---
+    const SubwayAudio = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+      }
+
+      function tone(f1, f2, dur, type = 'sine', vol = 0.13, delay = 0) {
+        if (muted) return;
+        try {
+          ensureCtx();
+          if (!ctx) return;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(f1, ctx.currentTime + delay);
+          osc.frequency.exponentialRampToValueAtTime(Math.max(25, f2), ctx.currentTime + delay + dur);
+          gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + delay);
+          osc.stop(ctx.currentTime + delay + dur);
+        } catch (e) {}
+      }
+
+      return {
+        toggleMute() {
+          muted = !muted;
+          return muted;
+        },
+        swipe() {
+          tone(320, 620, 0.1, 'sine', 0.1);
+        },
+        jump() {
+          tone(340, 760, 0.18, 'triangle', 0.12);
+        },
+        roll() {
+          tone(460, 190, 0.16, 'sine', 0.11);
+        },
+        coin() {
+          tone(987.77, 1318.5, 0.12, 'sine', 0.11); // Classic B5 -> E6 coin chime
+        },
+        whistle() {
+          // Inspector police whistle trill
+          tone(2800, 3200, 0.12, 'sine', 0.12, 0);
+          tone(3100, 2700, 0.14, 'sine', 0.12, 0.13);
+        },
+        hoverboard() {
+          tone(220, 880, 0.28, 'sawtooth', 0.12);
+        },
+        portalSuccess() {
+          tone(523.25, 659.25, 0.14, 'triangle', 0.16, 0);
+          tone(659.25, 783.99, 0.14, 'triangle', 0.16, 0.08);
+          tone(783.99, 1046.5, 0.28, 'triangle', 0.18, 0.16);
+        },
+        crash() {
+          tone(180, 65, 0.3, 'sawtooth', 0.16, 0);
+          this.whistle();
+        },
+        fanfare() {
+          const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+          notes.forEach((n, i) => tone(n, n * 1.02, 0.22, 'triangle', 0.15, i * 0.09));
+        }
+      };
+    })();
+
+    // --- Original Subway Surfers Characters Config ---
+    const CHARACTERS = {
+      jake: {
+        name: 'Jake',
+        jacket: '#2563eb',     // Blue denim vest
+        shirt: '#f8fafc',      // White hoodie
+        pants: '#1d4ed8',      // Blue jeans
+        shoes: '#ef4444',      // Red sneakers
+        skin: '#fde68a',
+        hatType: 'cap',        // Red & white baseball cap
+        hatMain: '#ef4444',
+        hatBrim: '#ffffff',
+        prop: 'spray'
+      },
+      tricky: {
+        name: 'Tricky',
+        jacket: '#ffffff',     // White hoodie
+        shirt: '#f43f5e',      // Red inner top
+        pants: '#2563eb',      // Blue jeans
+        shoes: '#dc2626',      // Red Converse sneakers
+        skin: '#fef3c7',
+        hatType: 'beanie',     // White beanie with red band + blonde hair
+        hatMain: '#ffffff',
+        hatBrim: '#ef4444',
+        hair: '#facc15',
+        prop: 'none'
+      },
+      fresh: {
+        name: 'Fresh',
+        jacket: '#9333ea',     // Purple sleeveless hoodie
+        shirt: '#f97316',      // Orange tee
+        pants: '#15803d',      // Green cargo pants
+        shoes: '#facc15',      // Yellow high-tops
+        skin: '#92400e',
+        hatType: 'hightop',    // Iconic tall high-top fade
+        hatMain: '#1e1b4b',
+        hatBrim: '#f97316',
+        prop: 'boombox'        // Orange/green boombox on shoulder
+      },
+      spike: {
+        name: 'Spike',
+        jacket: '#18181b',     // Black punk leather jacket
+        shirt: '#10b981',      // Emerald tee
+        pants: '#3f3f46',      // Charcoal jeans
+        shoes: '#06b6d4',      // Cyan sneakers
+        skin: '#fde68a',
+        hatType: 'mohawk',     // Tall cyan/green punk mohawk
+        hatMain: '#10b981',
+        hatBrim: '#22d3ee',
+        prop: 'guitar'
+      }
+    };
+
+    // --- SVG Mini Geometric Solid Diagrams for Question Card ---
+    const SOLID_SVGS = {
+      cuboid: `
+        <svg viewBox="0 0 160 100" class="w-full h-full">
+          <polygon points="36,34 102,34 122,20 56,20" fill="rgba(56,189,248,0.35)" stroke="#38bdf8" stroke-width="1.8"/>
+          <rect x="36" y="34" width="66" height="46" fill="rgba(14,165,233,0.24)" stroke="#38bdf8" stroke-width="2"/>
+          <polygon points="102,34 122,20 122,66 102,80" fill="rgba(2,132,199,0.35)" stroke="#38bdf8" stroke-width="1.8"/>
+          <text x="66" y="92" fill="#fde047" font-size="11" font-weight="bold">l</text>
+          <text x="115" y="79" fill="#7dd3fc" font-size="11" font-weight="bold">b</text>
+          <text x="126" y="48" fill="#f472b6" font-size="11" font-weight="bold">h</text>
+        </svg>`,
+      cube: `
+        <svg viewBox="0 0 160 100" class="w-full h-full">
+          <polygon points="52,32 98,32 114,18 68,18" fill="rgba(250,204,21,0.35)" stroke="#facc15" stroke-width="1.8"/>
+          <rect x="52" y="32" width="46" height="46" fill="rgba(245,158,11,0.25)" stroke="#facc15" stroke-width="2"/>
+          <polygon points="98,32 114,18 114,64 98,78" fill="rgba(217,119,6,0.35)" stroke="#facc15" stroke-width="1.8"/>
+          <text x="72" y="91" fill="#fde047" font-size="11" font-weight="bold">a</text>
+          <text x="118" y="46" fill="#7dd3fc" font-size="11" font-weight="bold">a</text>
+          <text x="42" y="58" fill="#f472b6" font-size="11" font-weight="bold">a</text>
+        </svg>`,
+      sphere: `
+        <svg viewBox="0 0 160 100" class="w-full h-full">
+          <circle cx="80" cy="50" r="36" fill="rgba(16,185,129,0.28)" stroke="#34d399" stroke-width="2.2"/>
+          <ellipse cx="80" cy="50" rx="36" ry="11" fill="none" stroke="#6ee7b7" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <circle cx="80" cy="50" r="2.5" fill="#facc15"/>
+          <line x1="80" y1="50" x2="116" y2="50" stroke="#facc15" stroke-width="2"/>
+          <text x="96" y="45" fill="#fde047" font-size="11" font-weight="bold">r</text>
+        </svg>`,
+      hemisphere: `
+        <svg viewBox="0 0 160 100" class="w-full h-full">
+          <path d="M40,42 A40,40 0 0,0 120,42 Z" fill="rgba(245,158,11,0.32)" stroke="#fbbf24" stroke-width="2.2"/>
+          <ellipse cx="80" cy="42" rx="40" ry="11" fill="rgba(251,191,36,0.4)" stroke="#fde68a" stroke-width="2"/>
+          <line x1="80" y1="42" x2="120" y2="42" stroke="#38bdf8" stroke-width="2"/>
+          <text x="98" y="38" fill="#7dd3fc" font-size="11" font-weight="bold">r</text>
+        </svg>`,
+      hollow_sphere: `
+        <svg viewBox="0 0 160 100" class="w-full h-full">
+          <circle cx="80" cy="50" r="37" fill="rgba(139,92,246,0.26)" stroke="#a78bfa" stroke-width="2.2"/>
+          <circle cx="80" cy="50" r="21" fill="#090d16" stroke="#c4b5fd" stroke-width="1.8" stroke-dasharray="3,2"/>
+          <line x1="80" y1="50" x2="117" y2="50" stroke="#facc15" stroke-width="1.8"/>
+          <text x="103" y="45" fill="#fde047" font-size="10" font-weight="bold">R</text>
+          <line x1="80" y1="50" x2="64" y2="36" stroke="#38bdf8" stroke-width="1.8"/>
+          <text x="65" y="33" fill="#7dd3fc" font-size="10" font-weight="bold">r</text>
+        </svg>`,
+      hollow_hemisphere: `
+        <svg viewBox="0 0 160 100" class="w-full h-full">
+          <path d="M38,40 A42,42 0 0,0 122,40 Z" fill="rgba(236,72,153,0.28)" stroke="#f472b6" stroke-width="2"/>
+          <ellipse cx="80" cy="40" rx="42" ry="11" fill="rgba(236,72,153,0.35)" stroke="#f9a8d4" stroke-width="1.8"/>
+          <ellipse cx="80" cy="40" rx="23" ry="6" fill="#090d16" stroke="#fde047" stroke-width="1.6"/>
+          <text x="112" y="32" fill="#fde047" font-size="10" font-weight="bold">R</text>
+          <text x="80" y="32" fill="#7dd3fc" font-size="10" font-weight="bold">r</text>
+        </svg>`,
+      frustum: `
+        <svg viewBox="0 0 160 100" class="w-full h-full">
+          <polygon points="58,20 102,20 120,78 40,78" fill="rgba(244,63,94,0.28)" stroke="#fb7185" stroke-width="2"/>
+          <ellipse cx="80" cy="20" rx="22" ry="7" fill="rgba(244,63,94,0.42)" stroke="#fda4af" stroke-width="1.8"/>
+          <ellipse cx="80" cy="78" rx="40" ry="10" fill="rgba(244,63,94,0.35)" stroke="#fda4af" stroke-width="2"/>
+          <line x1="80" y1="20" x2="102" y2="20" stroke="#facc15" stroke-width="1.8"/>
+          <text x="89" y="16" fill="#fde047" font-size="10" font-weight="bold">r</text>
+          <line x1="80" y1="78" x2="120" y2="78" stroke="#facc15" stroke-width="1.8"/>
+          <text x="98" y="74" fill="#fde047" font-size="10" font-weight="bold">R</text>
+          <line x1="80" y1="20" x2="80" y2="78" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3,3"/>
+          <text x="70" y="54" fill="#7dd3fc" font-size="10" font-weight="bold">h</text>
+          <text x="115" y="50" fill="#fde047" font-size="10" font-weight="bold">l</text>
+        </svg>`
+    };
+
+    // --- Tamil Nadu Class 10 Samacheer Kalvi Mensuration Formula-Only Bank (20 Questions) ---
+    // Focus: Exact Formulas for Cuboid, Cube, Sphere, Solid/Hollow Hemisphere & Frustum of Cone
+    const MENSURATION_BANK = {
+      1: [
+        {
+          solidType: 'cuboid',
+          solidName: 'Cuboid — Lateral Surface Area (LSA)',
+          prompt: 'Identify the formula for the Lateral Surface Area (LSA / Area of 4 walls) of a cuboid of length l, breadth b, and height h:',
+          options: ['2h(l + b)', '2(lb + bh + hl)', 'l × b × h', 'lb + 2h(l + b)'],
+          correctIndex: 0,
+          explanation: 'LSA of a Cuboid = Perimeter of base × height = 2(l + b) × h = 2h(l + b) sq. units.'
+        },
+        {
+          solidType: 'cuboid',
+          solidName: 'Cuboid — Total Surface Area (TSA)',
+          prompt: 'Which formula gives the Total Surface Area (TSA) of a closed cuboid with dimensions l, b, and h?',
+          options: ['2(lb + bh + hl)', '2h(l + b)', 'l × b × h', '√(l² + b² + h²)'],
+          correctIndex: 0,
+          explanation: 'A closed cuboid has 6 rectangular faces in 3 opposite pairs: TSA = 2(lb + bh + hl) sq. units.'
+        },
+        {
+          solidType: 'cuboid',
+          solidName: 'Cuboid — Volume & Diagonal',
+          prompt: 'Select the correct formula for the Volume of a cuboid of length l, breadth b, and height h:',
+          options: ['l × b × h', '2(lb + bh + hl)', '2h(l + b)', '⅓(l × b × h)'],
+          correctIndex: 0,
+          explanation: 'Volume of a Cuboid = Base Area × Height = l × b × h cubic units.'
+        },
+        {
+          solidType: 'cube',
+          solidName: 'Cube — Total Surface Area (TSA)',
+          prompt: 'If the side (edge) of a cube is "a" units, what is its Total Surface Area (TSA)?',
+          options: ['6a²', '4a²', 'a³', 'a√3'],
+          correctIndex: 0,
+          explanation: 'A cube has 6 congruent square faces each of area a², so TSA = 6a² sq. units (and LSA = 4a²).'
+        },
+        {
+          solidType: 'cube',
+          solidName: 'Cube — Volume & Diagonal',
+          prompt: 'Choose the formula for the Volume of a cube with edge length "a":',
+          options: ['a³', '6a²', '4a²', '3a²'],
+          correctIndex: 0,
+          explanation: 'Volume of a Cube = side × side × side = a³ cubic units (and its diagonal d = a√3).'
+        }
+      ],
+      2: [
+        {
+          solidType: 'sphere',
+          solidName: 'Sphere — Curved / Total Surface Area',
+          prompt: 'Identify the formula for the Surface Area (CSA = TSA) of a solid sphere of radius "r":',
+          options: ['4πr²', '2πr²', '3πr²', '⁴⁄₃πr³'],
+          correctIndex: 0,
+          explanation: 'Surface Area of a Sphere equals the area of 4 great circles: CSA = TSA = 4πr² sq. units.'
+        },
+        {
+          solidType: 'sphere',
+          solidName: 'Sphere — Volume Formula',
+          prompt: 'Which formula represents the Volume of a solid sphere of radius "r"?',
+          options: ['⁴⁄₃πr³', '⅔πr³', '4πr²', '⅓πr²h'],
+          correctIndex: 0,
+          explanation: 'Volume of a Sphere = ⁴⁄₃πr³ cubic units.'
+        },
+        {
+          solidType: 'hemisphere',
+          solidName: 'Solid Hemisphere — Curved Surface Area',
+          prompt: 'Select the formula for the Curved Surface Area (CSA) of a hemisphere of radius "r":',
+          options: ['2πr²', '3πr²', '4πr²', '⅔πr³'],
+          correctIndex: 0,
+          explanation: 'CSA of a Hemisphere is half the surface area of a sphere: ½(4πr²) = 2πr² sq. units.'
+        },
+        {
+          solidType: 'hemisphere',
+          solidName: 'Solid Hemisphere — Total Surface Area',
+          prompt: 'Which formula gives the Total Surface Area (TSA) of a SOLID hemisphere of radius "r"?',
+          options: ['3πr²', '2πr²', '4πr²', '⅔πr³'],
+          correctIndex: 0,
+          explanation: 'TSA of a Solid Hemisphere = CSA (2πr²) + Flat Circular Base (πr²) = 3πr² sq. units.'
+        },
+        {
+          solidType: 'hemisphere',
+          solidName: 'Solid Hemisphere — Volume Formula',
+          prompt: 'Choose the formula for the Volume of a hemisphere of radius "r":',
+          options: ['⅔πr³', '⁴⁄₃πr³', '3πr²', '2πr²'],
+          correctIndex: 0,
+          explanation: 'Volume of a Hemisphere is half the volume of a sphere: ½(⁴⁄₃πr³) = ⅔πr³ cubic units.'
+        }
+      ],
+      3: [
+        {
+          solidType: 'hollow_sphere',
+          solidName: 'Hollow Sphere — Total Surface Area',
+          prompt: 'For a hollow sphere with outer radius R and inner radius r, select the formula for its Total Surface Area (TSA):',
+          options: ['4π(R² + r²)', '4π(R² − r²)', '⁴⁄₃π(R³ − r³)', '2π(R² + r²)'],
+          correctIndex: 0,
+          explanation: 'TSA of a Hollow Sphere = Outer Surface Area + Inner Surface Area = 4πR² + 4πr² = 4π(R² + r²) sq. units.'
+        },
+        {
+          solidType: 'hollow_sphere',
+          solidName: 'Hollow Sphere — Volume Formula',
+          prompt: 'Identify the formula for the Volume of material in a hollow sphere (outer radius R, inner radius r):',
+          options: ['⁴⁄₃π(R³ − r³)', '⅔π(R³ − r³)', '4π(R² + r²)', '⁴⁄₃π(R − r)³'],
+          correctIndex: 0,
+          explanation: 'Volume of Hollow Sphere = Outer Volume − Inner Volume = ⁴⁄₃πR³ − ⁴⁄₃πr³ = ⁴⁄₃π(R³ − r³) cu. units.'
+        },
+        {
+          solidType: 'hollow_hemisphere',
+          solidName: 'Hollow Hemisphere — Curved Surface Area',
+          prompt: 'Which formula gives the Curved Surface Area (CSA) of a hollow hemisphere (outer radius R, inner radius r)?',
+          options: ['2π(R² + r²)', 'π(3R² + r²)', '⅔π(R³ − r³)', 'π(R² − r²)'],
+          correctIndex: 0,
+          explanation: 'CSA of Hollow Hemisphere = Outer CSA (2πR²) + Inner CSA (2πr²) = 2π(R² + r²) sq. units.'
+        },
+        {
+          solidType: 'hollow_hemisphere',
+          solidName: 'Hollow Hemisphere — Total Surface Area',
+          prompt: 'Select the formula for the Total Surface Area (TSA) of a hollow hemisphere with outer radius R and inner radius r:',
+          options: ['π(3R² + r²)', '2π(R² + r²)', 'π(R² + 3r²)', '3π(R² + r²)'],
+          correctIndex: 0,
+          explanation: 'TSA = Outer CSA (2πR²) + Inner CSA (2πr²) + Top Ring π(R² − r²) = π(3R² + r²) sq. units.'
+        },
+        {
+          solidType: 'hollow_hemisphere',
+          solidName: 'Hollow Hemisphere — Volume Formula',
+          prompt: 'Choose the formula for the Volume of a hollow hemispherical shell (outer radius R, inner radius r):',
+          options: ['⅔π(R³ − r³)', '⁴⁄₃π(R³ − r³)', 'π(3R² + r²)', '⅔π(R³ + r³)'],
+          correctIndex: 0,
+          explanation: 'Volume of Hollow Hemisphere = ⅔πR³ − ⅔πr³ = ⅔π(R³ − r³) cubic units.'
+        }
+      ],
+      4: [
+        {
+          solidType: 'frustum',
+          solidName: 'Frustum of Cone — Slant Height (l)',
+          prompt: 'For a frustum of a right circular cone (height h, base radii R and r), select the Slant Height (l) formula:',
+          options: ['√[h² + (R − r)²]', '√[h² + (R + r)²]', '√(h² + R²)', 'h + (R − r)'],
+          correctIndex: 0,
+          explanation: 'By Pythagoras theorem on the side triangle, slant height l = √[h² + (R − r)²] units.'
+        },
+        {
+          solidType: 'frustum',
+          solidName: 'Frustum of Cone — Curved Surface Area',
+          prompt: 'Identify the formula for the Curved Surface Area (CSA) of a frustum of a cone (radii R, r and slant height l):',
+          options: ['π(R + r)l', 'π(R − r)l', 'π(R + r)h', '⅓πh(R² + Rr + r²)'],
+          correctIndex: 0,
+          explanation: 'Curved Surface Area (CSA) of a Frustum of a right circular cone = π(R + r)l sq. units.'
+        },
+        {
+          solidType: 'frustum',
+          solidName: 'Frustum of Cone — Total Surface Area',
+          prompt: 'Which formula gives the Total Surface Area (TSA) of a solid frustum of a cone (radii R, r and slant height l)?',
+          options: ['π(R + r)l + πR² + πr²', 'π(R + r)l + π(R − r)²', '2π(R + r)l', 'πRl + πrl'],
+          correctIndex: 0,
+          explanation: 'TSA of Frustum = CSA π(R + r)l + Bottom Circle (πR²) + Top Circle (πr²) sq. units.'
+        },
+        {
+          solidType: 'frustum',
+          solidName: 'Frustum of Cone — Volume Formula',
+          prompt: 'Select the formula for the Volume of a frustum of a right circular cone (height h, radii R and r):',
+          options: ['⅓πh(R² + Rr + r²)', '⅓πh(R² − Rr + r²)', 'πh(R² + Rr + r²)', '⅓πh(R + r)²'],
+          correctIndex: 0,
+          explanation: 'Volume of a Frustum of a right circular cone = ⅓πh(R² + Rr + r²) cubic units.'
+        },
+        {
+          solidType: 'frustum',
+          solidName: 'Frustum of Cone — Open Bucket Surface Area',
+          prompt: 'An open-top bucket is in the shape of a frustum (bottom radius r, top radius R, slant height l). What is its outer surface area?',
+          options: ['π(R + r)l + πr²', 'π(R + r)l + πR² + πr²', 'π(R + r)l', '⅓πh(R² + Rr + r²)'],
+          correctIndex: 0,
+          explanation: 'An open bucket has only one closed circular bottom (πr²) plus its curved side π(R + r)l!'
+        }
+      ]
+    };
+
+    // --- Game State ---
+    const state = {
+      selectedChar: 'jake',
+      zone: 1,
+      portalIndex: 0,
+      zoneQuestions: [],
+      score: 0,
+      coins: 0,
+      combo: 1,
+      lives: 3,
+      boardsLeft: 3,
+      hoverboardTimer: 0,
+      totalPortals: 0,
+      correctPortals: 0,
+      started: false,
+      paused: false,
+      modalOpen: true, // Starts with Crew Locker open
+
+      // Runner Physics (3 Railway Tracks: 0 = Left, 1 = Center, 2 = Right)
+      currentTrack: 1,
+      visualTrack: 1.0,
+      jumpY: 0,
+      jumpVel: 0,
+      isJumping: false,
+      rollTimer: 0,
+
+      // Inspector & Dog Chase Animation State
+      chaseTimer: 0,
+      chaseBannerText: '',
+
+      // Railway World Objects
+      railScroll: 0,
+      wallScroll: 0,
+      speedPreset: 'relaxed',
+      baseSpeed: 0.078,       // Calm student-friendly pace (~13s per portal)
+      lastTrackSwitch: 0,
+      portalGate: null,       // 3-track Subway Signal Answer Portal
+      trains: [],             // Parked/oncoming subway train cars on 1 track
+      barriers: [],           // Red/white low (jump) and high (roll) railway barriers
+      coinItems: [],          // Spinning gold coins along safe lanes
+      particles: []
+    };
+
+    const SPEED_CONFIG = {
+      relaxed: { speed: 0.078, label: '~13s / portal' },
+      normal:  { speed: 0.108, label: '~9.5s / portal' },
+      fast:    { speed: 0.148, label: '~7s / portal' }
+    };
+
+    const PORTAL_COLORS = [
+      { bg: '#0284c7', border: '#7dd3fc', glow: 'rgba(56, 189, 248, 0.75)' },
+      { bg: '#9333ea', border: '#d8b4fe', glow: 'rgba(192, 132, 252, 0.75)' },
+      { bg: '#e11d48', border: '#fda4af', glow: 'rgba(251, 113, 133, 0.75)' }
+    ];
+
+    const TRAIN_COLORS = [
+      { body: '#2563eb', stripe: '#facc15', roof: '#93c5fd' },
+      { body: '#dc2626', stripe: '#ffffff', roof: '#fca5a5' },
+      { body: '#059669', stripe: '#fde047', roof: '#6ee7b7' }
+    ];
+
+    const canvas = document.getElementById('railwayCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function resizeCanvas() {
+      const stage = document.getElementById('subwayStage');
+      const rect = stage.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    // --- Character Selection & Start ---
+    function selectCharacter(charKey) {
+      state.selectedChar = charKey;
+      document.getElementById('headerCharName').textContent = `Crew: ${CHARACTERS[charKey].name}`;
+      SubwayAudio.swipe();
+
+      ['jake', 'tricky', 'fresh', 'spike'].forEach(k => {
+        const card = document.getElementById(`charCard_${k}`);
+        if (!card) return;
+        if (k === charKey) {
+          card.className = 'char-card p-3 rounded-2xl bg-slate-900/95 border-3 border-amber-400 ring-2 ring-amber-300/70 flex flex-col items-center text-center transition transform scale-105';
+        } else {
+          card.className = 'char-card p-3 rounded-2xl bg-slate-900/95 border-2 border-slate-700 hover:border-cyan-400 flex flex-col items-center text-center transition transform hover:scale-105';
+        }
+      });
+    }
+
+    function openCrewModal() {
+      state.paused = true;
+      state.modalOpen = true;
+      document.getElementById('crewModal').classList.remove('hidden');
+    }
+
+    function startSubwayRun() {
+      document.getElementById('crewModal').classList.add('hidden');
+      state.modalOpen = false;
+      state.paused = false;
+      state.chaseTimer = 2.8;
+      state.chaseBannerText = '👮‍♂️ "HEY! STOP!" — Inspector & Dog Chasing!';
+      SubwayAudio.whistle();
+      if (!state.started) {
+        state.started = true;
+        loadZone(1);
+      }
+    }
+
+    // --- Zone & Railway Segment Generation ---
+    function loadZone(zoneNum) {
+      state.zone = zoneNum;
+      state.portalIndex = 0;
+      state.zoneQuestions = shuffle(MENSURATION_BANK[zoneNum]).slice(0, 4);
+      spawnNextRailwaySegment();
+    }
+
+    function spawnNextRailwaySegment() {
+      const q = state.zoneQuestions[state.portalIndex];
+      const zoneNames = {
+        1: 'ZONE 1 • CUBOID & CUBE (LSA, TSA & VOLUME)',
+        2: 'ZONE 2 • SPHERE & SOLID HEMISPHERE',
+        3: 'ZONE 3 • HOLLOW SPHERE & HOLLOW HEMISPHERE',
+        4: 'ZONE 4 • FRUSTUM OF A RIGHT CIRCULAR CONE'
+      };
+
+      document.getElementById('zoneTitleBadge').textContent = zoneNames[state.zone];
+      document.getElementById('solidTag').textContent = q.solidName;
+      document.getElementById('questionPrompt').textContent = q.prompt;
+      document.getElementById('solidDiagramBox').innerHTML = SOLID_SVGS[q.solidType] || SOLID_SVGS.cuboid;
+
+      const totalPortals = 16;
+      const donePortals = (state.zone - 1) * 4 + state.portalIndex + 1;
+      document.getElementById('hudProgressBar').style.width = `${Math.round((donePortals / totalPortals) * 100)}%`;
+      document.getElementById('hudPortalCounter').textContent = `Portal ${state.portalIndex + 1}/4`;
+
+      // Prepare 3 shuffled answer portals across Left (0), Center (1), Right (2) tracks
+      const correctOpt = { text: q.options[q.correctIndex], isCorrect: true };
+      const distractors = shuffle(
+        q.options.filter((_, idx) => idx !== q.correctIndex).map(t => ({ text: t, isCorrect: false }))
+      ).slice(0, 2);
+
+      const trackOptions = shuffle([correctOpt, ...distractors]).map((opt, idx) => ({
+        ...opt,
+        style: PORTAL_COLORS[idx]
+      }));
+
+      state.portalGate = {
+        z: 0.02,
+        options: trackOptions,
+        resolved: false
+      };
+
+      // Place 1 Subway Train Car in 1 lane (leaving 2 lanes open so students aren't stressed)
+      const trainTrack = Math.floor(Math.random() * 3);
+      state.trains = [{
+        track: trainTrack,
+        z: 0.28,
+        length: 0.16,
+        palette: TRAIN_COLORS[Math.floor(Math.random() * TRAIN_COLORS.length)],
+        hit: false
+      }];
+
+      // Place 1 Red/White Railway Barrier in a different track (low = jump, high = roll)
+      const barrierTrack = (trainTrack + 1) % 3;
+      const barrierKind = Math.random() < 0.6 ? 'low' : 'high';
+      state.barriers = [{
+        track: barrierTrack,
+        z: 0.44,
+        kind: barrierKind,
+        cleared: false
+      }];
+
+      // Place a trail of 4 spinning gold coins in the third open track!
+      const coinTrack = (trainTrack + 2) % 3;
+      state.coinItems = [];
+      for (let i = 0; i < 4; i++) {
+        state.coinItems.push({
+          track: coinTrack,
+          z: 0.22 + i * 0.09,
+          collected: false
+        });
+      }
+
+      state.lastTrackSwitch = performance.now();
+      updateHUD();
+    }
+
+    // --- Player Controls ---
+    function steerLeft() {
+      if (state.paused || state.modalOpen) return;
+      if (state.currentTrack > 0) {
+        state.currentTrack--;
+        state.lastTrackSwitch = performance.now();
+        SubwayAudio.swipe();
+      }
+    }
+
+    function steerRight() {
+      if (state.paused || state.modalOpen) return;
+      if (state.currentTrack < 2) {
+        state.currentTrack++;
+        state.lastTrackSwitch = performance.now();
+        SubwayAudio.swipe();
+      }
+    }
+
+    function triggerJump() {
+      if (state.paused || state.modalOpen) return;
+      if (!state.isJumping) {
+        state.isJumping = true;
+        state.rollTimer = 0;
+        state.jumpVel = 13.2;
+        SubwayAudio.jump();
+      }
+    }
+
+    function triggerRoll() {
+      if (state.paused || state.modalOpen) return;
+      state.rollTimer = 0.72;
+      if (state.isJumping) {
+        state.jumpVel = -16; // Fast drop into roll
+      }
+      SubwayAudio.roll();
+    }
+
+    function activateHoverboard() {
+      if (state.paused || state.modalOpen) return;
+      if (state.boardsLeft > 0 && state.hoverboardTimer <= 0) {
+        state.boardsLeft--;
+        state.hoverboardTimer = 14; // 14 seconds of hoverboard protection
+        SubwayAudio.hoverboard();
+        updateHUD();
+      }
+    }
+
+    function selectTrackAndResume(trackIdx) {
+      state.currentTrack = trackIdx;
+      state.lastTrackSwitch = performance.now();
+      if (state.paused) togglePauseModal();
+    }
+
+    // --- Obstacle & Answer Portal Collision Handling ---
+    function handleObstacleHit(message) {
+      const stage = document.getElementById('subwayStage');
+      stage.classList.remove('shake-stage');
+      void stage.offsetWidth;
+      stage.classList.add('shake-stage');
+
+      if (state.hoverboardTimer > 0) {
+        // Hoverboard absorbs the crash!
+        state.hoverboardTimer = 0;
+        SubwayAudio.swipe();
+        spawnParticles(stage.clientWidth * [0.25, 0.5, 0.75][state.currentTrack], stage.clientHeight * 0.78, '#22d3ee', 28);
+        updateHUD();
+        return;
+      }
+
+      // Inspector & Guard Dog catch up behind the runner!
+      state.chaseTimer = 3.2;
+      state.chaseBannerText = message;
+      SubwayAudio.whistle();
+    }
+
+    function resolvePortalArrival() {
+      if (!state.portalGate || state.portalGate.resolved) return;
+      state.portalGate.resolved = true;
+      state.totalPortals++;
+
+      const chosen = state.portalGate.options[state.currentTrack];
+      const q = state.zoneQuestions[state.portalIndex];
+      const stage = document.getElementById('subwayStage');
+
+      if (chosen.isCorrect) {
+        state.correctPortals++;
+        state.score += 150 * state.combo;
+        state.combo++;
+        SubwayAudio.portalSuccess();
+        spawnParticles(stage.clientWidth * [0.25, 0.5, 0.75][state.currentTrack], stage.clientHeight * 0.72, '#10b981', 42);
+        updateHUD();
+
+        setTimeout(() => {
+          advancePortalOrZone();
+        }, 420);
+      } else {
+        // Wrong answer portal -> Inspector catches runner & displays step-by-step Mensuration solution
+        state.combo = 1;
+        state.lives = Math.max(0, state.lives - 1);
+        state.chaseTimer = 3.5;
+        SubwayAudio.crash();
+
+        stage.classList.remove('shake-stage');
+        void stage.offsetWidth;
+        stage.classList.add('shake-stage');
+        updateHUD();
+
+        const correctOpt = state.portalGate.options.find(o => o.isCorrect);
+        document.getElementById('bdChosenInfo').innerHTML =
+          `You dashed into track portal: <span class="text-rose-300 font-math font-extrabold">${chosen.text}</span>`;
+        document.getElementById('bdCorrectAns').textContent =
+          `Correct Answer Portal: ${correctOpt.text}`;
+        document.getElementById('bdExplanation').textContent = q.explanation;
+
+        state.modalOpen = true;
+        document.getElementById('breakdownOverlay').classList.remove('hidden');
+      }
+    }
+
+    function resumeAfterBreakdown() {
+      document.getElementById('breakdownOverlay').classList.add('hidden');
+      state.modalOpen = false;
+      if (state.lives <= 0) {
+        openCertificateModal(false);
+      } else {
+        advancePortalOrZone();
+      }
+    }
+
+    function advancePortalOrZone() {
+      if (state.portalIndex + 1 < state.zoneQuestions.length) {
+        state.portalIndex++;
+        spawnNextRailwaySegment();
+      } else if (state.zone < 4) {
+        state.zone++;
+        SubwayAudio.fanfare();
+        loadZone(state.zone);
+      } else {
+        SubwayAudio.fanfare();
+        openCertificateModal(true);
+      }
+    }
+
+    // --- Pseudo-3D Railway Perspective Projection ---
+    function projectRailway(trackOffset, z, w, h) {
+      const horizonY = h * 0.23;
+      const bottomY = h * 0.96;
+      const persp = Math.pow(z, 1.45);
+      const y = horizonY + (bottomY - horizonY) * persp;
+
+      const bedHalfTop = w * 0.095;
+      const bedHalfBottom = w * 0.45;
+      const bedHalf = bedHalfTop + (bedHalfBottom - bedHalfTop) * persp;
+
+      const trackWidth = (bedHalf * 2) / 3;
+      const x = w * 0.5 + trackOffset * trackWidth;
+      const scale = 0.22 + 0.88 * persp;
+
+      return { x, y, bedHalf, trackWidth, scale };
+    }
+
+    // --- Main Simulation & Rendering Loop ---
+    let lastTs = 0;
+    function loop(ts) {
+      const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
+      lastTs = ts;
+
+      const stage = document.getElementById('subwayStage');
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+
+      if (w && h) {
+        if (!state.paused && !state.modalOpen) {
+          updateSimulation(dt, w, h);
+        }
+        renderRailwayScene(w, h, ts / 1000);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    function updateSimulation(dt, w, h) {
+      // Smooth horizontal track switch
+      state.visualTrack += (state.currentTrack - state.visualTrack) * Math.min(1, dt * 15);
+
+      // Jump physics
+      if (state.isJumping) {
+        state.jumpY += state.jumpVel * dt * 29;
+        state.jumpVel -= 35 * dt;
+        if (state.jumpY <= 0) {
+          state.jumpY = 0;
+          state.jumpVel = 0;
+          state.isJumping = false;
+        }
+      }
+
+      if (state.rollTimer > 0) state.rollTimer = Math.max(0, state.rollTimer - dt);
+      if (state.hoverboardTimer > 0) state.hoverboardTimer = Math.max(0, state.hoverboardTimer - dt);
+      if (state.chaseTimer > 0) state.chaseTimer = Math.max(0, state.chaseTimer - dt);
+
+      // Gentle approach cushion near answer portal so students have extra calculation time
+      let approachCushion = 1.0;
+      if (state.portalGate && !state.portalGate.resolved && state.portalGate.z > 0.72) {
+        const sinceSwitch = performance.now() - state.lastTrackSwitch;
+        approachCushion = sinceSwitch > 1300 ? 0.62 : 0.84;
+      }
+
+      const dz = state.baseSpeed * (1 + (state.zone - 1) * 0.04) * approachCushion * dt;
+      state.railScroll = (state.railScroll + dz * 7.5) % 1;
+      state.wallScroll = (state.wallScroll + dz * 2.2) % 1;
+
+      // Update Gold Coins
+      state.coinItems.forEach(c => {
+        if (c.collected) return;
+        c.z += dz * 1.15;
+        if (c.z >= 0.86 && c.z <= 0.95 && c.track === state.currentTrack) {
+          c.collected = true;
+          state.coins++;
+          state.score += 25 * state.combo;
+          SubwayAudio.coin();
+          const proj = projectRailway(c.track - 1, 0.9, w, h);
+          spawnParticles(proj.x, proj.y - 28, '#facc15', 12);
+          updateHUD();
+        }
+      });
+
+      // Update Subway Train Cars
+      state.trains.forEach(tr => {
+        if (tr.hit) return;
+        tr.z += dz * 1.25;
+        const frontZ = tr.z;
+        const backZ = tr.z - tr.length;
+        if (frontZ >= 0.89 && backZ <= 0.93 && tr.track === state.currentTrack && state.jumpY < 34) {
+          tr.hit = true;
+          handleObstacleHit('👮‍♂️ "WATCH THE TRAINS!" — Inspector Closing In!');
+        }
+      });
+
+      // Update Red/White Railway Barriers
+      state.barriers.forEach(br => {
+        if (br.cleared) return;
+        br.z += dz * 1.18;
+        if (br.z >= 0.87 && br.z <= 0.94 && br.track === state.currentTrack) {
+          if (br.kind === 'low' && state.jumpY > 20) {
+            br.cleared = true;
+            state.score += 50;
+            SubwayAudio.coin();
+            updateHUD();
+          } else if (br.kind === 'high' && state.rollTimer > 0) {
+            br.cleared = true;
+            state.score += 50;
+            SubwayAudio.coin();
+            updateHUD();
+          } else {
+            br.cleared = true;
+            handleObstacleHit(
+              br.kind === 'low'
+                ? '🐕 "WOOF!" — Jump (▲) over low barriers!'
+                : '👮‍♂️ "DUCK!" — Roll (▼) under high barriers!'
+            );
+          }
+        }
+      });
+
+      // Update 3-Track Answer Portal Gate
+      if (state.portalGate && !state.portalGate.resolved) {
+        state.portalGate.z += dz;
+        if (state.portalGate.z >= 0.91) {
+          resolvePortalArrival();
+        }
+      }
+
+      // Update Particles
+      for (let i = state.particles.length - 1; i >= 0; i--) {
+        const p = state.particles[i];
+        p.x += p.vx * dt * 60;
+        p.y += p.vy * dt * 60;
+        p.vy += 0.25;
+        p.life -= dt * 1.8;
+        if (p.life <= 0) state.particles.splice(i, 1);
+      }
+    }
+
+    function renderRailwayScene(w, h, timeSec) {
+      ctx.clearRect(0, 0, w, h);
+      const horizonY = h * 0.23;
+
+      // 1. Bright Sunny Urban Sky
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+      skyGrad.addColorStop(0, '#0284c7');
+      skyGrad.addColorStop(0.65, '#38bdf8');
+      skyGrad.addColorStop(1, '#bae6fd');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, w, horizonY);
+
+      // City Skyline Silhouettes on Horizon
+      ctx.fillStyle = '#1e3a8a';
+      const buildings = [
+        [0.05, 36, 28], [0.14, 52, 34], [0.24, 30, 26], [0.35, 44, 30],
+        [0.62, 48, 32], [0.73, 34, 28], [0.84, 55, 36], [0.93, 38, 25]
+      ];
+      buildings.forEach(([bx, bh, bw]) => {
+        ctx.fillRect(w * bx - bw / 2, horizonY - bh, bw, bh);
+      });
+
+      // 2. Gravel Railway Yard & Brick Graffiti Side Walls
+      const yardGrad = ctx.createLinearGradient(0, horizonY, 0, h);
+      yardGrad.addColorStop(0, '#475569');
+      yardGrad.addColorStop(0.5, '#334155');
+      yardGrad.addColorStop(1, '#1e293b');
+      ctx.fillStyle = yardGrad;
+      ctx.fillRect(0, horizonY, w, h - horizonY);
+
+      // Left & Right Graffiti Brick Walls
+      drawGraffitiWalls(w, h, horizonY);
+
+      // 3. Gravel Track Bed Trapezoid
+      const topL = w * 0.5 - w * 0.095;
+      const topR = w * 0.5 + w * 0.095;
+      const botL = w * 0.5 - w * 0.45;
+      const botR = w * 0.5 + w * 0.45;
+
+      ctx.beginPath();
+      ctx.moveTo(topL, horizonY);
+      ctx.lineTo(topR, horizonY);
+      ctx.lineTo(botR, h);
+      ctx.lineTo(botL, h);
+      ctx.closePath();
+      ctx.fillStyle = '#27272a';
+      ctx.fill();
+
+      // Highlight Currently Active Track Strip
+      const activeOffset = state.currentTrack - 1;
+      const pTop = projectRailway(activeOffset, 0, w, h);
+      const pBot = projectRailway(activeOffset, 1, w, h);
+      ctx.beginPath();
+      ctx.moveTo(pTop.x - pTop.trackWidth * 0.46, horizonY);
+      ctx.lineTo(pTop.x + pTop.trackWidth * 0.46, horizonY);
+      ctx.lineTo(pBot.x + pBot.trackWidth * 0.46, h);
+      ctx.lineTo(pBot.x - pBot.trackWidth * 0.46, h);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(250, 204, 21, 0.13)';
+      ctx.fill();
+
+      // 4. Wooden Railway Sleepers & Gleaming Steel Rails for All 3 Tracks
+      for (let i = 0; i < 16; i++) {
+        const z = (i + state.railScroll) / 16;
+        const p = projectRailway(0, z, w, h);
+        const sleeperH = Math.max(2, 6 * p.scale);
+        [-1, 0, 1].forEach(tOff => {
+          const tp = projectRailway(tOff, z, w, h);
+          const sw = tp.trackWidth * 0.72;
+          ctx.fillStyle = '#78350f';
+          ctx.fillRect(tp.x - sw / 2, tp.y - sleeperH / 2, sw, sleeperH);
+        });
+      }
+
+      // Left & Right Steel Rails per Track
+      [-1, 0, 1].forEach(tOff => {
+        [-0.26, 0.26].forEach(railDelta => {
+          const rTop = projectRailway(tOff + railDelta, 0, w, h);
+          const rBot = projectRailway(tOff + railDelta, 1, w, h);
+          ctx.beginPath();
+          ctx.moveTo(rTop.x, horizonY);
+          ctx.lineTo(rBot.x, h);
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+        });
+      });
+
+      // 5. Spinning Gold Coins
+      state.coinItems.forEach(c => {
+        if (c.collected || c.z > 1) return;
+        const p = projectRailway(c.track - 1, c.z, w, h);
+        const radius = 13 * p.scale;
+        const spinScaleX = Math.max(0.25, Math.abs(Math.cos(timeSec * 6 + c.z * 8)));
+        ctx.save();
+        ctx.translate(p.x, p.y - radius - 8 * p.scale);
+        ctx.scale(spinScaleX, 1);
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, 0, Math.PI * 2);
+        ctx.fillStyle = '#facc15';
+        ctx.fill();
+        ctx.lineWidth = 2.5 * p.scale;
+        ctx.strokeStyle = '#fef08a';
+        ctx.stroke();
+        ctx.fillStyle = '#b45309';
+        ctx.font = `900 ${Math.round(12 * p.scale)}px Fredoka, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('★', 0, 1);
+        ctx.restore();
+      });
+
+      // 6. Subway Train Cars
+      state.trains.forEach(tr => {
+        if (tr.z > 1.15) return;
+        drawSubwayTrain(tr, w, h);
+      });
+
+      // 7. Red/White Railway Barriers (Low = Jump, High = Roll)
+      state.barriers.forEach(br => {
+        if (br.cleared || br.z > 1) return;
+        drawRailwayBarrier(br, w, h);
+      });
+
+      // 8. Three-Track Subway Answer Portal Gate
+      if (state.portalGate && !state.portalGate.resolved) {
+        drawSubwayAnswerPortal(state.portalGate, w, h);
+      }
+
+      // 9. Selected Subway Surfer Character (Jake, Tricky, Fresh, or Spike)
+      const charProj = projectRailway(state.visualTrack - 1, 0.91, w, h);
+      const lean = (state.currentTrack - state.visualTrack) * 0.35;
+      drawSubwayCharacter(charProj.x, charProj.y - state.jumpY, lean, timeSec);
+
+      // 10. Grumpy Inspector & Guard Dog Chase (when active!)
+      if (state.chaseTimer > 0) {
+        const chaseOffset = Math.sin(timeSec * 14) * 4;
+        drawInspectorAndDog(charProj.x + chaseOffset, charProj.y + 22, timeSec);
+      }
+
+      // 11. Particles
+      state.particles.forEach(p => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+
+    function drawGraffitiWalls(w, h, horizonY) {
+      // Left & right brick retaining walls with colorful graffiti stripes
+      const topL = w * 0.5 - w * 0.095;
+      const botL = w * 0.5 - w * 0.45;
+      const topR = w * 0.5 + w * 0.095;
+      const botR = w * 0.5 + w * 0.45;
+
+      // Left wall
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY * 0.55);
+      ctx.lineTo(topL, horizonY);
+      ctx.lineTo(botL, h);
+      ctx.lineTo(0, h);
+      ctx.closePath();
+      ctx.fillStyle = '#991b1b';
+      ctx.fill();
+
+      // Right wall
+      ctx.beginPath();
+      ctx.moveTo(w, horizonY * 0.55);
+      ctx.lineTo(topR, horizonY);
+      ctx.lineTo(botR, h);
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      ctx.fillStyle = '#991b1b';
+      ctx.fill();
+
+      // Scrolling graffiti art panels on walls
+      const graffitiPalette = ['#facc15', '#22d3ee', '#ec4899', '#10b981'];
+      for (let i = 0; i < 4; i++) {
+        const z = (i + state.wallScroll) / 4;
+        const p = projectRailway(0, z, w, h);
+        const col = graffitiPalette[i % graffitiPalette.length];
+        ctx.fillStyle = col;
+        ctx.globalAlpha = 0.45;
+        ctx.fillRect(w * 0.5 - p.bedHalf - 36 * p.scale, p.y - 36 * p.scale, 28 * p.scale, 24 * p.scale);
+        ctx.fillRect(w * 0.5 + p.bedHalf + 8 * p.scale, p.y - 36 * p.scale, 28 * p.scale, 24 * p.scale);
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    function drawSubwayTrain(tr, w, h) {
+      const pFront = projectRailway(tr.track - 1, Math.min(1, tr.z), w, h);
+      const pBack = projectRailway(tr.track - 1, Math.max(0.02, tr.z - tr.length), w, h);
+
+      const frontW = pFront.trackWidth * 0.78;
+      const frontH = 74 * pFront.scale;
+      const backW = pBack.trackWidth * 0.78;
+      const backH = 74 * pBack.scale;
+
+      ctx.save();
+      // Train Roof Top
+      ctx.beginPath();
+      ctx.moveTo(pBack.x - backW / 2, pBack.y - backH);
+      ctx.lineTo(pBack.x + backW / 2, pBack.y - backH);
+      ctx.lineTo(pFront.x + frontW / 2, pFront.y - frontH);
+      ctx.lineTo(pFront.x - frontW / 2, pFront.y - frontH);
+      ctx.closePath();
+      ctx.fillStyle = tr.palette.roof;
+      ctx.fill();
+
+      // Train Front Face
+      roundRect(ctx, pFront.x - frontW / 2, pFront.y - frontH, frontW, frontH, 8 * pFront.scale);
+      ctx.fillStyle = tr.palette.body;
+      ctx.fill();
+      ctx.lineWidth = 2.5 * pFront.scale;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+
+      // Racing Stripe
+      ctx.fillStyle = tr.palette.stripe;
+      ctx.fillRect(pFront.x - frontW / 2 + 2, pFront.y - frontH * 0.42, frontW - 4, 8 * pFront.scale);
+
+      // Windshield & Headlights
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(pFront.x - frontW * 0.36, pFront.y - frontH * 0.84, frontW * 0.72, frontH * 0.32);
+
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath();
+      ctx.arc(pFront.x - frontW * 0.28, pFront.y - frontH * 0.2, 4.5 * pFront.scale, 0, Math.PI * 2);
+      ctx.arc(pFront.x + frontW * 0.28, pFront.y - frontH * 0.2, 4.5 * pFront.scale, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawRailwayBarrier(br, w, h) {
+      const p = projectRailway(br.track - 1, br.z, w, h);
+      const bw = p.trackWidth * 0.78;
+      const barH = 18 * p.scale;
+
+      ctx.save();
+      if (br.kind === 'low') {
+        // Low Jumpable Red/White Barrier
+        const topY = p.y - barH - 6 * p.scale;
+        ctx.fillStyle = '#64748b';
+        ctx.fillRect(p.x - bw * 0.42, topY, 5 * p.scale, barH + 6 * p.scale);
+        ctx.fillRect(p.x + bw * 0.42 - 5 * p.scale, topY, 5 * p.scale, barH + 6 * p.scale);
+
+        ctx.fillStyle = '#ef4444';
+        ctx.fillRect(p.x - bw / 2, topY, bw, barH);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(p.x - bw * 0.25, topY, bw * 0.18, barH);
+        ctx.fillRect(p.x + bw * 0.12, topY, bw * 0.18, barH);
+      } else {
+        // High Roll-Under Overhead Barrier
+        const postH = 64 * p.scale;
+        const topY = p.y - postH;
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(p.x - bw * 0.45, topY, 6 * p.scale, postH);
+        ctx.fillRect(p.x + bw * 0.45 - 6 * p.scale, topY, 6 * p.scale, postH);
+
+        ctx.fillStyle = '#f97316';
+        ctx.fillRect(p.x - bw / 2, topY, bw, barH * 1.2);
+        ctx.fillStyle = '#fef08a';
+        ctx.font = `900 ${Math.max(8, Math.round(10 * p.scale))}px Nunito, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText('▼ ROLL ▼', p.x, topY + barH * 0.85);
+      }
+      ctx.restore();
+    }
+
+    function drawSubwayAnswerPortal(gate, w, h) {
+      const z = gate.z;
+      const centerProj = projectRailway(0, z, w, h);
+      const gateHeight = 76 * centerProj.scale;
+
+      gate.options.forEach((opt, idx) => {
+        const p = projectRailway(idx - 1, z, w, h);
+        const portalW = p.trackWidth * 0.88;
+        const portalH = gateHeight;
+        const left = p.x - portalW / 2;
+        const top = p.y - portalH;
+
+        ctx.save();
+        ctx.shadowColor = opt.style.glow;
+        ctx.shadowBlur = 15 * p.scale;
+
+        // Overhead Signal Gantry Frame
+        roundRect(ctx, left, top, portalW, portalH, 13 * p.scale);
+        ctx.fillStyle = opt.style.bg;
+        ctx.globalAlpha = 0.93;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.lineWidth = Math.max(2, 3.5 * p.scale);
+        ctx.strokeStyle = opt.style.border;
+        ctx.stroke();
+
+        // High-Contrast Answer Banner Pill
+        const pillW = portalW * 0.88;
+        const pillH = portalH * 0.56;
+        roundRect(ctx, p.x - pillW / 2, top + portalH * 0.22, pillW, pillH, 9 * p.scale);
+        ctx.fillStyle = '#090d16';
+        ctx.fill();
+
+        ctx.shadowBlur = 0;
+        let fontSize = Math.max(10, Math.round(18 * p.scale));
+        ctx.font = `800 ${fontSize}px "JetBrains Mono", monospace`;
+        while (ctx.measureText(opt.text).width > pillW - 10 && fontSize > 8) {
+          fontSize--;
+          ctx.font = `800 ${fontSize}px "JetBrains Mono", monospace`;
+        }
+        ctx.fillStyle = '#fef08a';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(opt.text, p.x, top + portalH * 0.5);
+        ctx.restore();
+      });
+    }
+
+    function drawSubwayCharacter(x, y, lean, timeSec) {
+      const char = CHARACTERS[state.selectedChar] || CHARACTERS.jake;
+      const stride = Math.sin(timeSec * 18) * 7;
+      const isRolling = state.rollTimer > 0;
+
+      ctx.save();
+      ctx.translate(x, y);
+
+      // Ground Shadow
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+      ctx.beginPath();
+      ctx.ellipse(0, 10 + state.jumpY * 0.35, 24, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.rotate(lean);
+
+      // Active Glowing Hoverboard beneath feet
+      if (state.hoverboardTimer > 0) {
+        const boardW = 48 + Math.sin(timeSec * 25) * 4;
+        const grad = ctx.createLinearGradient(-boardW / 2, 0, boardW / 2, 0);
+        grad.addColorStop(0, '#ec4899');
+        grad.addColorStop(0.5, '#facc15');
+        grad.addColorStop(1, '#22d3ee');
+        roundRect(ctx, -boardW / 2, -2, boardW, 10, 5);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+      }
+
+      if (isRolling) {
+        // Tuck & Roll Sphere Animation
+        ctx.translate(0, -18);
+        ctx.rotate(timeSec * 16);
+        ctx.beginPath();
+        ctx.arc(0, 0, 18, 0, Math.PI * 2);
+        ctx.fillStyle = char.jacket;
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = char.hatMain;
+        ctx.stroke();
+        ctx.restore();
+        return;
+      }
+
+      // Sneakers & Running Legs
+      ctx.strokeStyle = char.pants;
+      ctx.lineWidth = 6.5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-7, -22);
+      ctx.lineTo(-9, -4 + stride);
+      ctx.moveTo(7, -22);
+      ctx.lineTo(9, -4 - stride);
+      ctx.stroke();
+
+      // Signature Sneakers
+      ctx.fillStyle = char.shoes;
+      roundRect(ctx, -15, -6 + stride, 12, 7, 3);
+      ctx.fill();
+      roundRect(ctx, 3, -6 - stride, 12, 7, 3);
+      ctx.fill();
+
+      // Torso / Jacket
+      roundRect(ctx, -13, -48, 26, 28, 8);
+      ctx.fillStyle = char.jacket;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+
+      // Inner Shirt Stripe
+      ctx.fillStyle = char.shirt;
+      ctx.fillRect(-4, -46, 8, 24);
+
+      // Character Props (Fresh's Boombox, Jake's Spray Can, or Spike's Electric Guitar)
+      if (char.prop === 'boombox') {
+        roundRect(ctx, 11, -56, 22, 14, 4);
+        ctx.fillStyle = '#f97316';
+        ctx.fill();
+        ctx.strokeStyle = '#fef08a';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(17, -49, 3.5, 0, Math.PI * 2);
+        ctx.arc(27, -49, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (char.prop === 'spray') {
+        ctx.fillStyle = '#22d3ee';
+        ctx.fillRect(14, -36 + stride * 0.4, 6, 12);
+      } else if (char.prop === 'guitar') {
+        ctx.save();
+        ctx.rotate(-0.45);
+        ctx.fillStyle = '#ec4899';
+        roundRect(ctx, 8, -42, 16, 10, 4);
+        ctx.fill();
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(22, -39, 14, 4);
+        ctx.restore();
+      }
+
+      // Head
+      ctx.beginPath();
+      ctx.arc(0, -58, 11, 0, Math.PI * 2);
+      ctx.fillStyle = char.skin;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#0f172a';
+      ctx.stroke();
+
+      // Signature Hair / Headwear per Character
+      if (char.hatType === 'cap') {
+        // Jake's Red & White Baseball Cap
+        ctx.beginPath();
+        ctx.arc(0, -61, 11, Math.PI, 0);
+        ctx.fillStyle = char.hatMain;
+        ctx.fill();
+        ctx.fillStyle = char.hatBrim;
+        ctx.fillRect(-10, -63, 22, 4);
+      } else if (char.hatType === 'beanie') {
+        // Tricky's White Beanie + Blonde Pigtails
+        ctx.fillStyle = char.hair;
+        ctx.beginPath();
+        ctx.arc(-12, -55, 5, 0, Math.PI * 2);
+        ctx.arc(12, -55, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(0, -61, 11.5, Math.PI, 0);
+        ctx.fillStyle = char.hatMain;
+        ctx.fill();
+        ctx.fillStyle = char.hatBrim;
+        ctx.fillRect(-11, -63, 22, 4);
+      } else if (char.hatType === 'hightop') {
+        // Fresh's Classic High-Top Fade
+        roundRect(ctx, -10, -78, 20, 16, 4);
+        ctx.fillStyle = char.hatMain;
+        ctx.fill();
+        ctx.fillStyle = char.hatBrim;
+        ctx.fillRect(-10, -66, 20, 3);
+      } else if (char.hatType === 'mohawk') {
+        // Spike's Tall Neon Punk Mohawk
+        ctx.beginPath();
+        ctx.moveTo(-4, -66);
+        ctx.lineTo(0, -84);
+        ctx.lineTo(4, -66);
+        ctx.closePath();
+        ctx.fillStyle = char.hatMain;
+        ctx.fill();
+        ctx.strokeStyle = char.hatBrim;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    function drawInspectorAndDog(x, y, timeSec) {
+      const bob = Math.abs(Math.sin(timeSec * 16)) * 4;
+      ctx.save();
+      ctx.translate(x, y - bob);
+
+      // Grumpy Inspector (Blue Uniform + Peaked Cap)
+      roundRect(ctx, -28, -36, 24, 24, 6);
+      ctx.fillStyle = '#1e3a8a';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(-16, -44, 9, 0, Math.PI * 2);
+      ctx.fillStyle = '#fde68a';
+      ctx.fill();
+      ctx.fillStyle = '#1d4ed8';
+      ctx.fillRect(-26, -53, 20, 6);
+
+      // Guard Dog beside Inspector
+      roundRect(ctx, 8, -22, 22, 14, 5);
+      ctx.fillStyle = '#92400e';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(24, -25, 7, 0, Math.PI * 2);
+      ctx.fillStyle = '#b45309';
+      ctx.fill();
+
+      // Chase Speech Callout Bubble
+      if (state.chaseBannerText) {
+        ctx.font = '800 11px Nunito, sans-serif';
+        const tw = ctx.measureText(state.chaseBannerText).width + 16;
+        roundRect(ctx, -tw / 2, -78, tw, 20, 8);
+        ctx.fillStyle = 'rgba(225, 29, 72, 0.94)';
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(state.chaseBannerText, 0, -68);
+      }
+
+      ctx.restore();
+    }
+
+    function spawnParticles(x, y, baseColor, count = 24) {
+      const palette = [baseColor, '#facc15', '#38bdf8', '#f472b6', '#ffffff'];
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const spd = Math.random() * 5 + 1.5;
+        state.particles.push({
+          x,
+          y,
+          vx: Math.cos(a) * spd,
+          vy: Math.sin(a) * spd - 2,
+          size: Math.random() * 4.5 + 2,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          life: 1.0
+        });
+      }
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    // --- Canvas Tap, Swipe & Keyboard Listeners ---
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let lastTapTime = 0;
+
+    canvas.addEventListener('click', (e) => {
+      if (state.paused || state.modalOpen) return;
+      const now = performance.now();
+      if (now - lastTapTime < 280) {
+        activateHoverboard();
+      }
+      lastTapTime = now;
+
+      const rect = canvas.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / rect.width;
+      if (relX < 0.36) {
+        state.currentTrack = 0;
+        state.lastTrackSwitch = now;
+        SubwayAudio.swipe();
+      } else if (relX > 0.64) {
+        state.currentTrack = 2;
+        state.lastTrackSwitch = now;
+        SubwayAudio.swipe();
+      } else {
+        if (state.currentTrack === 1) triggerJump();
+        else {
+          state.currentTrack = 1;
+          state.lastTrackSwitch = now;
+          SubwayAudio.swipe();
+        }
+      }
+    });
+
+    canvas.addEventListener('touchstart', (e) => {
+      const t = e.touches[0];
+      touchStartX = t.clientX;
+      touchStartY = t.clientY;
+    }, { passive: true });
+
+    canvas.addEventListener('touchend', (e) => {
+      if (state.paused || state.modalOpen) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - touchStartX;
+      const dy = t.clientY - touchStartY;
+      if (Math.abs(dx) > 26 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) steerLeft();
+        else steerRight();
+      } else if (Math.abs(dy) > 26 && Math.abs(dy) >= Math.abs(dx)) {
+        if (dy < 0) triggerJump();
+        else triggerRoll();
+      }
+    }, { passive: true });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') steerLeft();
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') steerRight();
+      if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
+        e.preventDefault();
+        triggerRoll();
+      }
+      if (e.key === 'h' || e.key === 'H') activateHoverboard();
+      if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.code === 'Space') {
+        if (document.activeElement.tagName !== 'BUTTON') {
+          e.preventDefault();
+          triggerJump();
+        }
+      }
+    });
+
+    // --- HUD & Modals Management ---
+    function setRunnerSpeed(presetKey) {
+      const cfg = SPEED_CONFIG[presetKey];
+      if (!cfg) return;
+      state.speedPreset = presetKey;
+      state.baseSpeed = cfg.speed;
+      document.getElementById('speedTimeLabel').textContent = cfg.label;
+
+      ['relaxed', 'normal', 'fast'].forEach(k => {
+        const btn = document.getElementById(`spdBtn_${k}`);
+        if (!btn) return;
+        if (k === presetKey) {
+          btn.className = 'px-1.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-400 text-slate-950 shadow transition';
+        } else {
+          btn.className = 'px-1.5 py-1 rounded-lg text-[11px] font-extrabold bg-slate-800 text-cyan-200 hover:bg-slate-700 transition';
+        }
+      });
+      SubwayAudio.swipe();
+    }
+
+    function updateHUD() {
+      document.getElementById('hudScore').textContent = state.score;
+      document.getElementById('hudCoins').textContent = state.coins;
+      document.getElementById('hudCombo').textContent = `x${state.combo}`;
+      document.getElementById('hudLives').textContent =
+        '❤️'.repeat(state.lives) + '🖤'.repeat(3 - state.lives);
+
+      const boardBtn = document.getElementById('hoverboardBtn');
+      const boardTxt = document.getElementById('boardCountText');
+      if (state.hoverboardTimer > 0) {
+        boardTxt.textContent = `ACTIVE ${Math.ceil(state.hoverboardTimer)}s`;
+        boardBtn.classList.add('ring-2', 'ring-amber-300');
+      } else {
+        boardTxt.textContent = `${state.boardsLeft} LEFT (H)`;
+        boardBtn.classList.remove('ring-2', 'ring-amber-300');
+      }
+    }
+
+    function switchZone(zoneNum) {
+      if (!state.started) {
+        document.getElementById('crewModal').classList.add('hidden');
+        state.started = true;
+        state.modalOpen = false;
+        state.paused = false;
+      }
+      loadZone(zoneNum);
+    }
+
+    function togglePauseModal() {
+      if (state.modalOpen && !state.paused) return;
+      state.paused = !state.paused;
+      const overlay = document.getElementById('pauseOverlay');
+      if (state.paused) {
+        overlay.classList.remove('hidden');
+        document.getElementById('pauseBtnIcon').textContent = '▶️';
+        document.getElementById('pauseBtnText').textContent = 'Resume';
+      } else {
+        overlay.classList.add('hidden');
+        document.getElementById('pauseBtnIcon').textContent = '⏸️';
+        document.getElementById('pauseBtnText').textContent = 'Pause & Solve';
+      }
+    }
+
+    function toggleMute() {
+      const m = SubwayAudio.toggleMute();
+      document.getElementById('muteBtn').textContent = m ? '🔇' : '🔊';
+    }
+
+    function openFormulaModal() {
+      state.paused = true;
+      document.getElementById('formulaModal').classList.remove('hidden');
+    }
+
+    function closeFormulaModal() {
+      document.getElementById('formulaModal').classList.add('hidden');
+      if (document.getElementById('pauseOverlay').classList.contains('hidden') &&
+          document.getElementById('crewModal').classList.contains('hidden')) {
+        state.paused = false;
+      }
+    }
+
+    function openCertificateModal(won) {
+      state.modalOpen = true;
+      const acc = state.totalPortals > 0
+        ? Math.round((state.correctPortals / state.totalPortals) * 100)
+        : 100;
+
+      document.getElementById('certEmoji').textContent = won ? '🏆' : '🚆';
+      document.getElementById('certTitle').textContent = won
+        ? 'Master Subway Surfer Certificate!'
+        : 'End of the Line — Great Effort!';
+      document.getElementById('certSubtitle').textContent = won
+        ? `Incredible run with ${CHARACTERS[state.selectedChar].name}! You mastered TN Class 10 Mensuration!`
+        : 'Review the Formula Sheet and dash back onto the railway tracks!';
+      document.getElementById('certScore').textContent = state.score;
+      document.getElementById('certCoins').textContent = state.coins;
+      document.getElementById('certAccuracy').textContent = `${acc}%`;
+      document.getElementById('certificateModal').classList.remove('hidden');
+    }
+
+    function closeCertAndRestart() {
+      document.getElementById('certificateModal').classList.add('hidden');
+      restartWholeRun();
+    }
+
+    function restartWholeRun() {
+      state.score = 0;
+      state.coins = 0;
+      state.combo = 1;
+      state.lives = 3;
+      state.boardsLeft = 3;
+      state.hoverboardTimer = 0;
+      state.totalPortals = 0;
+      state.correctPortals = 0;
+      state.currentTrack = 1;
+      state.visualTrack = 1;
+      state.paused = false;
+      state.modalOpen = false;
+      state.chaseTimer = 2.6;
+      state.chaseBannerText = '👮‍♂️ "HEY! STOP!" — Inspector & Dog Chasing!';
+      document.getElementById('pauseOverlay').classList.add('hidden');
+      document.getElementById('breakdownOverlay').classList.add('hidden');
+      document.getElementById('crewModal').classList.add('hidden');
+      state.started = true;
+      loadZone(1);
+    }
+
+    // --- Boot Game on Window Load ---
+    window.addEventListener('resize', resizeCanvas);
+    window.onload = function () {
+      resizeCanvas();
+      loadZone(1);
+      state.paused = true; // Wait until student picks Jake, Tricky, Fresh, or Spike
+      requestAnimationFrame(loop);
+    };
+  </script>
+</body>
+</html>

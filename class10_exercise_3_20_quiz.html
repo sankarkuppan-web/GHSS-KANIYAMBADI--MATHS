@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GHSS KANIYAMBADI - Class 10 Maths Quiz (Ex 3.20)</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    },
+                    animation: {
+                        'bounce-short': 'bounce 0.5s ease-in-out 1',
+                        'pulse-slow': 'pulse 3s infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- KaTeX CSS & JS for Math rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+            min-height: 100vh;
+        }
+
+        .heading-font {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .glass-card-dark {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #6366f1;
+            border-radius: 4px;
+        }
+
+        /* Certificate Styling for Print */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #certificateCard, #certificateCard * {
+                visibility: visible;
+            }
+            #certificateCard {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                box-shadow: none;
+                border: 4px solid #4f46e5 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col min-h-screen justify-between selection:bg-indigo-500 selection:text-white">
+
+    <!-- TOP MARQUEE BANNER -->
+    <div class="bg-gradient-to-r from-amber-500 via-rose-500 to-indigo-600 text-white font-bold py-2.5 px-4 shadow-lg overflow-hidden border-b-2 border-amber-300">
+        <marquee behavior="scroll" direction="left" class="tracking-wide text-sm md:text-base flex items-center gap-4">
+            ✨ WELCOME TO GHSS KANIYAMBADI ✨ &nbsp;&nbsp;|&nbsp;&nbsp; 🎓 CLASS 10 MATHEMATICS - EXERCISE 3.20 (ALGEBRA & MATRICES) MULTIPLE CHOICE QUIZ &nbsp;&nbsp;|&nbsp;&nbsp; 👨‍🏫 PREPARED BY: K.SANKAR, BT MATHS, GHSS KANIYAMBADI &nbsp;&nbsp;|&nbsp;&nbsp; 🚀 PRACTICE & EXCEL IN YOUR BOARD EXAMS!
+        </marquee>
+    </div>
+
+    <!-- MAIN APP CONTAINER -->
+    <main class="container mx-auto px-3 sm:px-4 py-6 max-w-5xl flex-grow flex flex-col justify-center">
+
+        <!-- HEADER BRANDING CARD -->
+        <header class="glass-card rounded-2xl p-4 sm:p-6 mb-6 shadow-2xl border-l-8 border-indigo-600 transition-all hover:shadow-indigo-500/20">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-2xl sm:text-3xl shadow-lg transform rotate-3 hover:rotate-0 transition-transform">
+                        <i class="fa-solid font-bold fa-calculator"></i>
+                    </div>
+                    <div>
+                        <h1 class="heading-font text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-700 via-purple-700 to-pink-600">
+                            GHSS KANIYAMBADI
+                        </h1>
+                        <p class="text-sm sm:text-base font-semibold text-slate-700 flex items-center gap-2 mt-0.5">
+                            <span class="bg-indigo-100 text-indigo-800 px-2.5 py-0.5 rounded-full text-xs font-bold">Class 10 Maths</span>
+                            <span>Exercise 3.20 (Algebra & Matrices)</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Teacher Badge -->
+                <div class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-xl p-3 sm:px-4 flex items-center gap-3 shadow-sm">
+                    <div class="w-10 h-10 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-lg shadow">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs uppercase font-bold text-amber-800 tracking-wider">Quiz Director</div>
+                        <div class="text-sm font-extrabold text-slate-900">K.Sankar</div>
+                        <div class="text-xs text-slate-600 font-medium">BT Maths, GHSS KANIYAMBADI</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- SCREEN 1: WELCOME & STUDENT NAME INPUT -->
+        <section id="startScreen" class="glass-card rounded-3xl p-6 sm:p-10 shadow-2xl text-center max-w-2xl mx-auto transition-all">
+            <div class="inline-block p-4 rounded-full bg-indigo-50 text-indigo-600 mb-4 animate-bounce-short">
+                <i class="fa-solid fa-graduation-cap text-4xl"></i>
+            </div>
+            <h2 class="heading-font text-3xl sm:text-4xl font-extrabold text-slate-900 mb-3">
+                10th Std Mathematics Quiz
+            </h2>
+            <p class="text-slate-600 mb-6 text-sm sm:text-base max-w-lg mx-auto">
+                Test your knowledge on <strong>Exercise 3.20 Multiple Choice Questions</strong> (20 Questions). Detailed step-by-step solutions included for every question!
+            </p>
+
+            <form id="startForm" onsubmit="startQuiz(event)" class="space-y-5 max-w-md mx-auto text-left">
+                <div>
+                    <label for="studentNameInput" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1">
+                        <i class="fa-solid fa-user text-indigo-500 mr-1"></i> Enter Student Name
+                    </label>
+                    <input type="text" id="studentNameInput" required placeholder="e.g. A. Kumar" 
+                           class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-100 outline-none transition text-base font-semibold">
+                </div>
+
+                <!-- Quiz Mode Selection -->
+                <div>
+                    <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-2">
+                        <i class="fa-solid fa-sliders text-indigo-500 mr-1"></i> Select Mode
+                    </label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="border-2 border-indigo-500 bg-indigo-50/50 rounded-xl p-3 cursor-pointer text-center hover:bg-indigo-100/50 transition flex flex-col items-center">
+                            <input type="radio" name="quizMode" value="practice" checked class="accent-indigo-600 mb-1">
+                            <span class="font-bold text-slate-800 text-sm">Practice Mode</span>
+                            <span class="text-xs text-slate-500">No time limit</span>
+                        </label>
+                        <label class="border-2 border-slate-200 rounded-xl p-3 cursor-pointer text-center hover:bg-slate-50 transition flex flex-col items-center">
+                            <input type="radio" name="quizMode" value="timed" class="accent-indigo-600 mb-1">
+                            <span class="font-bold text-slate-800 text-sm">Timed Challenge</span>
+                            <span class="text-xs text-slate-500">25 Mins Timer</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white font-extrabold text-lg shadow-xl hover:opacity-95 transform hover:-translate-y-0.5 active:translate-y-0 transition flex items-center justify-center gap-2">
+                    <span>Start Quiz Now</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+        </section>
+
+        <!-- SCREEN 2: ACTIVE QUIZ WORKSPACE -->
+        <section id="quizScreen" class="hidden space-y-6">
+            
+            <!-- TOP STATS & NAVIGATION TOOLBAR -->
+            <div class="glass-card rounded-2xl p-4 shadow-xl flex flex-wrap items-center justify-between gap-4">
+                <!-- Question Counter & Name -->
+                <div>
+                    <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Student</span>
+                    <h3 id="displayStudentName" class="font-extrabold text-slate-900 text-base sm:text-lg">Student</h3>
+                </div>
+
+                <!-- Timer & Score Display -->
+                <div class="flex items-center gap-4 sm:gap-6">
+                    <div id="timerContainer" class="hidden bg-amber-100 border border-amber-300 text-amber-900 px-3 py-1.5 rounded-xl font-mono font-bold text-sm sm:text-base flex items-center gap-2">
+                        <i class="fa-solid fa-clock text-amber-600 animate-pulse"></i>
+                        <span id="timerDisplay">25:00</span>
+                    </div>
+
+                    <div class="bg-indigo-50 border border-indigo-200 text-indigo-900 px-3 py-1.5 rounded-xl font-extrabold text-sm sm:text-base flex items-center gap-2">
+                        <i class="fa-solid fa-trophy text-amber-500"></i>
+                        <span>Score: <span id="liveScore">0</span>/20</span>
+                    </div>
+
+                    <!-- Sound Toggle Button -->
+                    <button id="soundToggleBtn" onclick="toggleSound()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition" title="Toggle Sound Effects">
+                        <i id="soundIcon" class="fa-solid fa-volume-high text-indigo-600"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PROGRESS BAR -->
+            <div class="w-full bg-slate-200/80 rounded-full h-3 overflow-hidden shadow-inner">
+                <div id="progressBar" class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 h-full w-0 transition-all duration-300"></div>
+            </div>
+
+            <!-- QUESTION QUICK-NAV PILLS GRID -->
+            <div id="questionNavGrid" class="glass-card rounded-2xl p-3 sm:p-4 shadow-md flex flex-wrap gap-2 justify-center">
+                <!-- Generated by JS (buttons 1 to 20) -->
+            </div>
+
+            <!-- QUESTION CARD -->
+            <div class="glass-card rounded-3xl p-5 sm:p-8 shadow-2xl space-y-6 relative border-t-4 border-indigo-600">
+                <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                    <span class="bg-indigo-600 text-white font-extrabold px-3 py-1 rounded-full text-xs sm:text-sm tracking-wide">
+                        Question <span id="currentQNum">1</span> of 20
+                    </span>
+                    <span id="statusBadge" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+                        Unanswered
+                    </span>
+                </div>
+
+                <!-- Question Text -->
+                <div id="questionText" class="text-slate-900 text-lg sm:text-xl font-bold leading-relaxed overflow-x-auto py-2">
+                    <!-- Math rendering area -->
+                </div>
+
+                <!-- Options List -->
+                <div id="optionsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-2">
+                    <!-- Option buttons populated by JS -->
+                </div>
+
+                <!-- Explanation Box (revealed after answering) -->
+                <div id="explanationBox" class="hidden bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 sm:p-5 mt-4 transition-all">
+                    <div class="flex items-center gap-2 text-indigo-900 font-extrabold text-sm sm:text-base mb-2">
+                        <i class="fa-solid fa-lightbulb text-amber-500 text-lg"></i>
+                        <span>Step-by-Step Solution & Explanation:</span>
+                    </div>
+                    <div id="explanationText" class="text-slate-800 text-sm sm:text-base leading-relaxed overflow-x-auto">
+                        <!-- Solution text rendered with KaTeX -->
+                    </div>
+                </div>
+
+                <!-- BOTTOM CONTROLS -->
+                <div class="flex items-center justify-between pt-4 border-t border-slate-100 gap-3">
+                    <button id="prevBtn" onclick="navigateQuestion(-1)" class="px-4 py-2.5 rounded-xl border-2 border-slate-300 font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-2 text-sm sm:text-base">
+                        <i class="fa-solid fa-chevron-left"></i>
+                        <span>Previous</span>
+                    </button>
+
+                    <button id="nextBtn" onclick="navigateQuestion(1)" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold shadow-lg hover:shadow-indigo-500/30 transition flex items-center gap-2 text-sm sm:text-base">
+                        <span>Next Question</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                    <button id="finishBtn" onclick="confirmFinishQuiz()" class="hidden px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold shadow-lg transition flex items-center gap-2 text-sm sm:text-base">
+                        <i class="fa-solid fa-flag-checkered"></i>
+                        <span>Finish Quiz</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 3: RESULT SCORECARD & CERTIFICATE -->
+        <section id="resultScreen" class="hidden space-y-6 max-w-3xl mx-auto">
+            
+            <!-- PRINTABLE CERTIFICATE CARD -->
+            <div id="certificateCard" class="glass-card rounded-3xl p-6 sm:p-10 shadow-2xl text-center relative border-8 border-indigo-600 bg-white">
+                
+                <!-- Decorative Corner Badges -->
+                <div class="absolute top-3 left-3 text-indigo-400 text-xl"><i class="fa-solid fa-award"></i></div>
+                <div class="absolute top-3 right-3 text-indigo-400 text-xl"><i class="fa-solid fa-award"></i></div>
+
+                <!-- Header -->
+                <div class="border-b-2 border-indigo-100 pb-4 mb-6">
+                    <span class="text-xs font-black uppercase tracking-widest text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">Certificate of Completion</span>
+                    <h2 class="heading-font text-3xl sm:text-4xl font-black text-slate-900 mt-2">
+                        GHSS KANIYAMBADI
+                    </h2>
+                    <p class="text-slate-600 text-sm font-semibold">Standard 10 Mathematics - Exercise 3.20 Test</p>
+                </div>
+
+                <!-- Student Identity -->
+                <div class="my-4">
+                    <p class="text-xs uppercase font-extrabold text-slate-500 tracking-wider">This is proudly awarded to</p>
+                    <h3 id="certStudentName" class="heading-font text-2xl sm:text-3xl font-extrabold text-indigo-900 my-1 underline decoration-amber-400 decoration-4 underline-offset-4">
+                        Student Name
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-2">for successfully completing the Mathematics Multiple Choice Quiz on <strong>Algebra & Matrices</strong>.</p>
+                </div>
+
+                <!-- Score Highlights Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6">
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-3">
+                        <div class="text-xs text-indigo-700 font-bold uppercase">Total Score</div>
+                        <div id="certScore" class="text-xl sm:text-2xl font-black text-indigo-900">18/20</div>
+                    </div>
+                    <div class="bg-purple-50 border border-purple-200 rounded-2xl p-3">
+                        <div class="text-xs text-purple-700 font-bold uppercase">Percentage</div>
+                        <div id="certPercentage" class="text-xl sm:text-2xl font-black text-purple-900">90%</div>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
+                        <div class="text-xs text-emerald-700 font-bold uppercase">Grade</div>
+                        <div id="certGrade" class="text-xl sm:text-2xl font-black text-emerald-900">O Grade</div>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3">
+                        <div class="text-xs text-amber-700 font-bold uppercase">Accuracy</div>
+                        <div id="certAccuracy" class="text-xl sm:text-2xl font-black text-amber-900">90%</div>
+                    </div>
+                </div>
+
+                <!-- Detailed Breakup -->
+                <div class="flex justify-center gap-6 text-sm font-bold text-slate-700 mb-6 bg-slate-50 py-2.5 px-4 rounded-xl border border-slate-200">
+                    <span class="text-emerald-600"><i class="fa-solid fa-circle-check mr-1"></i> Correct: <span id="certCorrectCount">0</span></span>
+                    <span class="text-rose-600"><i class="fa-solid fa-circle-xmark mr-1"></i> Wrong: <span id="certWrongCount">0</span></span>
+                    <span class="text-slate-500"><i class="fa-solid fa-circle-minus mr-1"></i> Unanswered: <span id="certUnansweredCount">0</span></span>
+                </div>
+
+                <!-- Signature Block -->
+                <div class="border-t-2 border-indigo-100 pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-left">
+                    <div>
+                        <div class="text-xs font-bold text-slate-500">Date Issued:</div>
+                        <div id="certDate" class="text-sm font-bold text-slate-800">November 21, 2026</div>
+                    </div>
+                    <div class="text-center sm:text-right">
+                        <div class="text-sm font-black text-slate-900">K.Sankar</div>
+                        <div class="text-xs font-bold text-indigo-700">BT Maths, GHSS KANIYAMBADI</div>
+                        <div class="text-xs text-slate-500">Quiz Master & Educator</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="flex flex-wrap justify-center gap-3 no-print">
+                <button onclick="window.print()" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold shadow-lg transition flex items-center gap-2 text-sm sm:text-base">
+                    <i class="fa-solid fa-print"></i>
+                    <span>Print Certificate</span>
+                </button>
+                <button onclick="toggleReviewModal(true)" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold shadow-lg transition flex items-center gap-2 text-sm sm:text-base">
+                    <i class="fa-solid fa-list-check"></i>
+                    <span>Review All Answers</span>
+                </button>
+                <button onclick="restartQuiz()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-extrabold shadow-lg transition flex items-center gap-2 text-sm sm:text-base">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>Retake Quiz</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- REVIEW ANSWERS MODAL -->
+        <div id="reviewModal" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+            <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+                <!-- Modal Header -->
+                <div class="bg-indigo-700 text-white p-4 sm:p-5 flex items-center justify-between">
+                    <div>
+                        <h3 class="heading-font text-xl sm:text-2xl font-bold">Answer Review & Explanations</h3>
+                        <p class="text-xs text-indigo-200">Exercise 3.20 • GHSS KANIYAMBADI</p>
+                    </div>
+                    <button onclick="toggleReviewModal(false)" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+
+                <!-- Modal Body Scrollable -->
+                <div id="reviewContainer" class="p-4 sm:p-6 overflow-y-auto space-y-4 flex-grow">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="bg-slate-100 p-4 border-t border-slate-200 flex justify-end">
+                    <button onclick="toggleReviewModal(false)" class="px-6 py-2.5 bg-slate-800 text-white rounded-xl font-extrabold hover:bg-slate-900 transition">
+                        Close Review
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER BRANDING -->
+    <footer class="bg-slate-950 text-slate-400 text-center py-4 text-xs border-t border-slate-800">
+        <p class="font-semibold">GHSS KANIYAMBADI • Class 10 Mathematics Interactive Quiz</p>
+        <p class="text-slate-500 mt-1">Designed with ❤️ for Students by <strong>K.Sankar, BT Maths, GHSS KANIYAMBADI</strong></p>
+    </footer>
+
+    <!-- QUIZ LOGIC SCRIPT -->
+    <script>
+        // QUESTION DATASET (Exact Ex 3.20 Questions 1-20 with detailed explanations)
+        const quizQuestions = [
+            {
+                id: 1,
+                question: "A system of three linear equations in three variables is inconsistent if their planes:",
+                options: [
+                    "(A) intersect only at a point",
+                    "(B) intersect in a line",
+                    "(C) coincides with each other",
+                    "(D) do not intersect"
+                ],
+                correct: 3, // D
+                explanation: "A system of linear equations is <strong>inconsistent</strong> when there is no common solution. Geometrically, three planes have no solution if they <strong>do not intersect</strong> at any common point."
+            },
+            {
+                id: 2,
+                question: "The solution of the system $x + y - 3z = -6$, $-7y + 7z = 7$, $3z = 9$ is:",
+                options: [
+                    "(A) $x = 1, y = 2, z = 3$",
+                    "(B) $x = -1, y = 2, z = 3$",
+                    "(C) $x = -1, y = -2, z = 3$",
+                    "(D) $x = 1, y = -2, z = 3$"
+                ],
+                correct: 0, // A
+                explanation: "1) From $3z = 9 \\Rightarrow z = 3$.<br>2) Substitute $z=3$ into $-7y + 7(3) = 7 \\Rightarrow -7y + 21 = 7 \\Rightarrow -7y = -14 \\Rightarrow y = 2$.<br>3) Substitute $y=2, z=3$ into $x + y - 3z = -6$:<br>$x + 2 - 3(3) = -6 \\Rightarrow x + 2 - 9 = -6 \\Rightarrow x - 7 = -6 \\Rightarrow x = 1$.<br>Thus, solution is $x=1, y=2, z=3$."
+            },
+            {
+                id: 3,
+                question: "If $(x - 6)$ is the HCF of $x^2 - 2x - 24$ and $x^2 - kx - 6$, then the value of $k$ is:",
+                options: [
+                    "(A) $3$",
+                    "(B) $5$",
+                    "(C) $6$",
+                    "(D) $8$"
+                ],
+                correct: 1, // B
+                explanation: "Since $(x - 6)$ is the HCF, $x = 6$ must be a root of $x^2 - kx - 6 = 0$.<br>Substitute $x = 6$:<br>$6^2 - k(6) - 6 = 0 \\Rightarrow 36 - 6k - 6 = 0 \\Rightarrow 30 - 6k = 0 \\Rightarrow 6k = 30 \\Rightarrow k = 5$."
+            },
+            {
+                id: 4,
+                question: "$\\frac{3y - 3}{y} \\div \\frac{7y - 7}{3y^2}$ is:",
+                options: [
+                    "(A) $\\frac{9y}{7}$",
+                    "(B) $\\frac{9y^3}{(21y - 21)}$",
+                    "(C) $\\frac{21y^2 - 42y + 21}{3y^3}$",
+                    "(D) $\\frac{7(y^2 - 2y + 1)}{y^2}$"
+                ],
+                correct: 0, // A
+                explanation: "$\\frac{3y - 3}{y} \\div \\frac{7y - 7}{3y^2} = \\frac{3(y - 1)}{y} \\times \\frac{3y^2}{7(y - 1)}$.<br>Cancelling $(y - 1)$ and $y$:<br>$= \\frac{3 \\times 3y}{7} = \\frac{9y}{7}$."
+            },
+            {
+                id: 5,
+                question: "$y^2 + \\frac{1}{y^2}$ is not equal to:",
+                options: [
+                    "(A) $\\frac{y^4 + 1}{y^2}$",
+                    "(B) $\\left(y + \\frac{1}{y}\\right)^2$",
+                    "(C) $\\left(y - \\frac{1}{y}\\right)^2 + 2$",
+                    "(D) $\\left(y + \\frac{1}{y}\\right)^2 - 2$"
+                ],
+                correct: 1, // B
+                explanation: "Expanding option (B): $\\left(y + \\frac{1}{y}\\right)^2 = y^2 + \\frac{1}{y^2} + 2 \\neq y^2 + \\frac{1}{y^2}$.<br>Options A, C, and D are all identity representations of $y^2 + \\frac{1}{y^2}$."
+            },
+            {
+                id: 6,
+                question: "$\\frac{x}{x^2 - 25} - \\frac{8}{x^2 + 6x + 5}$ gives:",
+                options: [
+                    "(A) $\\frac{x^2 - 7x + 40}{(x - 5)(x + 5)}$",
+                    "(B) $\\frac{x^2 + 7x + 40}{(x - 5)(x + 5)(x + 1)}$",
+                    "(C) $\\frac{x^2 - 7x + 40}{(x^2 - 25)(x + 1)}$",
+                    "(D) $\\frac{x^2 + 10}{(x^2 - 25)(x + 1)}$"
+                ],
+                correct: 2, // C
+                explanation: "Factorize denominators: $x^2 - 25 = (x-5)(x+5)$ and $x^2 + 6x + 5 = (x+5)(x+1)$.<br>LCM $= (x-5)(x+5)(x+1) = (x^2-25)(x+1)$.<br>Numerator $= x(x+1) - 8(x-5) = x^2 + x - 8x + 40 = x^2 - 7x + 40$.<br>So result $= \\frac{x^2 - 7x + 40}{(x^2 - 25)(x + 1)}$."
+            },
+            {
+                id: 7,
+                question: "The square root of $\\frac{256 x^8 y^4 z^{10}}{25 x^6 y^6 z^6}$ is equal to:",
+                options: [
+                    "(A) $\\frac{16}{5} \\left| \\frac{x^2 z^4}{y^2} \\right|$",
+                    "(B) $16 \\left| \\frac{y^2}{x^2 z^4} \\right|$",
+                    "(C) $\\frac{16}{5} \\left| \\frac{y}{x z^2} \\right|$",
+                    "(D) $\\frac{16}{5} \\left| \\frac{x z^2}{y} \\right|$"
+                ],
+                correct: 3, // D
+                explanation: "Simplify exponent terms inside root first:<br>$\\frac{256}{25} \\cdot x^{8-6} \\cdot y^{4-6} \\cdot z^{10-6} = \\frac{256}{25} \\frac{x^2 z^4}{y^2}$.<br>Taking square root:<br>$\\sqrt{\\frac{256}{25} \\frac{x^2 z^4}{y^2}} = \\frac{16}{5} \\left| \\frac{x z^2}{y} \\right|$."
+            },
+            {
+                id: 8,
+                question: "Which of the following should be added to make $x^4 + 64$ a perfect square?",
+                options: [
+                    "(A) $4x^2$",
+                    "(B) $16x^2$",
+                    "(C) $8x^2$",
+                    "(D) $-8x^2$"
+                ],
+                correct: 1, // B
+                explanation: "$x^4 + 64 = (x^2)^2 + 8^2$.<br>To complete the square $(a+b)^2 = a^2 + 2ab + b^2$, we need $2ab = 2(x^2)(8) = 16x^2$.<br>So $16x^2$ must be added to get $(x^2 + 8)^2$."
+            },
+            {
+                id: 9,
+                question: "The solution of $(2x - 1)^2 = 9$ is equal to:",
+                options: [
+                    "(A) $-1$",
+                    "(B) $2$",
+                    "(C) $-1, 2$",
+                    "(D) None of these"
+                ],
+                correct: 2, // C
+                explanation: "Taking square root on both sides:<br>$2x - 1 = \\pm 3$.<br>Case 1: $2x - 1 = 3 \\Rightarrow 2x = 4 \\Rightarrow x = 2$.<br>Case 2: $2x - 1 = -3 \\Rightarrow 2x = -2 \\Rightarrow x = -1$.<br>Hence solutions are $-1, 2$."
+            },
+            {
+                id: 10,
+                question: "The values of $a$ and $b$ if $4x^4 - 24x^3 + 76x^2 + ax + b$ is a perfect square are:",
+                options: [
+                    "(A) $100, 120$",
+                    "(B) $10, 12$",
+                    "(C) $-120, 100$",
+                    "(D) $12, 10$"
+                ],
+                correct: 2, // C
+                explanation: "Using long division method for polynomial square root:<br>Square root form: $(2x^2 - 6x + 10)^2 = 4x^4 - 24x^3 + 76x^2 - 120x + 100$.<br>Comparing coefficients of $x$ and constant term:<br>$a = -120$ and $b = 100$."
+            },
+            {
+                id: 11,
+                question: "If the roots of the equation $q^2 x^2 + p^2 x + r^2 = 0$ are the squares of the roots of the equation $qx^2 + px + r = 0$, then $q, p, r$ are in ______:",
+                options: [
+                    "(A) A.P",
+                    "(B) G.P",
+                    "(C) Both A.P and G.P",
+                    "(D) None of these"
+                ],
+                correct: 1, // B
+                explanation: "Let roots of $qx^2+px+r=0$ be $\\alpha, \\beta$.<br>$\\alpha+\\beta = -p/q$, $\\alpha\\beta = r/q$.<br>For $q^2x^2+p^2x+r^2=0$, roots are $\\alpha^2, \\beta^2$.<br>Sum $= \\alpha^2+\\beta^2 = (\\alpha+\\beta)^2 - 2\\alpha\\beta = \\frac{p^2}{q^2} - \\frac{2r}{q}$.<br>Also sum from equation $= -p^2/q^2$.<br>$\\Rightarrow -\\frac{p^2}{q^2} = \\frac{p^2}{q^2} - \\frac{2r}{q} \\Rightarrow \\frac{2p^2}{q^2} = \\frac{2r}{q} \\Rightarrow p^2 = qr$.<br>Since $p^2 = qr$, $q, p, r$ are in <strong>Geometric Progression (G.P)</strong>."
+            },
+            {
+                id: 12,
+                question: "Graph of a linear equation is a ______:",
+                options: [
+                    "(A) straight line",
+                    "(B) circle",
+                    "(C) parabola",
+                    "(D) hyperbola"
+                ],
+                correct: 0, // A
+                explanation: "A first-degree polynomial equation in two variables $ax + by + c = 0$ represents a <strong>straight line</strong> on a Cartesian plane."
+            },
+            {
+                id: 13,
+                question: "The number of points of intersection of the quadratic polynomial $x^2 + 4x + 4$ with the $X$ axis is:",
+                options: [
+                    "(A) $0$",
+                    "(B) $1$",
+                    "(C) $0$ or $1$",
+                    "(D) $2$"
+                ],
+                correct: 1, // B
+                explanation: "Set $x^2 + 4x + 4 = 0 \\Rightarrow (x+2)^2 = 0 \\Rightarrow x = -2$ (a single repeated root).<br>Therefore, the parabola touches the X-axis at exactly <strong>1 point</strong> $(-2,0)$."
+            },
+            {
+                id: 14,
+                question: "For the given matrix $A = \\begin{pmatrix} 1 & 3 & 5 & 7 \\\\ 2 & 4 & 6 & 8 \\\\ 9 & 11 & 13 & 15 \\end{pmatrix}$ the order of the matrix $A^T$ is:",
+                options: [
+                    "(A) $2 \\times 3$",
+                    "(B) $3 \\times 2$",
+                    "(C) $3 \\times 4$",
+                    "(D) $4 \\times 3$"
+                ],
+                correct: 3, // D
+                explanation: "Matrix $A$ has 3 rows and 4 columns, so order of $A$ is $3 \\times 4$.<br>The transpose $A^T$ interchanges rows and columns, making its order <strong>$4 \\times 3$</strong>."
+            },
+            {
+                id: 15,
+                question: "If $A$ is a $2 \\times 3$ matrix and $B$ is a $3 \\times 4$ matrix, how many columns does $AB$ have:",
+                options: [
+                    "(A) $3$",
+                    "(B) $4$",
+                    "(C) $2$",
+                    "(D) $5$"
+                ],
+                correct: 1, // B
+                explanation: "If $A$ has order $m \\times n$ ($2 \\times 3$) and $B$ has order $n \\times p$ ($3 \\times 4$), then the product matrix $AB$ has order $m \\times p$ ($2 \\times 4$).<br>Thus, matrix $AB$ has <strong>4 columns</strong>."
+            },
+            {
+                id: 16,
+                question: "If number of columns and rows are not equal in a matrix then it is said to be a:",
+                options: [
+                    "(A) diagonal matrix",
+                    "(B) rectangular matrix",
+                    "(C) square matrix",
+                    "(D) identity matrix"
+                ],
+                correct: 1, // B
+                explanation: "A matrix in which the number of rows is not equal to the number of columns ($m \\neq n$) is defined as a <strong>rectangular matrix</strong>."
+            },
+            {
+                id: 17,
+                question: "Transpose of a column matrix is:",
+                options: [
+                    "(A) unit matrix",
+                    "(B) diagonal matrix",
+                    "(C) column matrix",
+                    "(D) row matrix"
+                ],
+                correct: 3, // D
+                explanation: "A column matrix has order $m \\times 1$. Its transpose will have order $1 \\times m$, which is a <strong>row matrix</strong>."
+            },
+            {
+                id: 18,
+                question: "Find the matrix $X$ if $2X + \\begin{pmatrix} 1 & 3 \\\\ 5 & 7 \\end{pmatrix} = \\begin{pmatrix} 5 & 7 \\\\ 9 & 5 \\end{pmatrix}$:",
+                options: [
+                    "(A) $\\begin{pmatrix} -2 & -2 \\\\ 2 & -1 \\end{pmatrix}$",
+                    "(B) $\\begin{pmatrix} 2 & 2 \\\\ 2 & -1 \\end{pmatrix}$",
+                    "(C) $\\begin{pmatrix} 1 & 2 \\\\ 2 & 2 \\end{pmatrix}$",
+                    "(D) $\\begin{pmatrix} 2 & 1 \\\\ 2 & 2 \\end{pmatrix}$"
+                ],
+                correct: 1, // B
+                explanation: "$2X = \\begin{pmatrix} 5 & 7 \\\\ 9 & 5 \\end{pmatrix} - \\begin{pmatrix} 1 & 3 \\\\ 5 & 7 \\end{pmatrix} = \\begin{pmatrix} 4 & 4 \\\\ 4 & -2 \\end{pmatrix}$.<br>Dividing by 2:<br>$X = \\begin{pmatrix} 2 & 2 \\\\ 2 & -1 \\end{pmatrix}$."
+            },
+            {
+                id: 19,
+                question: "Which of the following can be calculated from the given matrices $A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\\\ 5 & 6 \\end{pmatrix}$, $B = \\begin{pmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \\\\ 7 & 8 & 9 \\end{pmatrix}$?<br>(i) $A^2$ (ii) $B^2$ (iii) $AB$ (iv) $BA$",
+                options: [
+                    "(A) (i) and (ii) only",
+                    "(B) (ii) and (iii) only",
+                    "(C) (ii) and (iv) only",
+                    "(D) all of these"
+                ],
+                correct: 2, // C
+                explanation: "Orders: $A$ is $3 \\times 2$, $B$ is $3 \\times 3$.<br>• $A^2$: $(3\\times 2)(3\\times 2)$ -> Not possible.<br>• $B^2$: $(3\\times 3)(3\\times 3) = 3\\times 3$ -> <strong>Possible</strong>.<br>• $AB$: $(3\\times 2)(3\\times 3)$ -> Not possible.<br>• $BA$: $(3\\times 3)(3\\times 2) = 3\\times 2$ -> <strong>Possible</strong>.<br>Hence, only <strong>(ii) and (iv)</strong> can be calculated."
+            },
+            {
+                id: 20,
+                question: "If $A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 3 & 2 & 1 \\end{pmatrix}$, $B = \\begin{pmatrix} 1 & 0 \\\\ 2 & -1 \\\\ 0 & 2 \\end{pmatrix}$ and $C = \\begin{pmatrix} 0 & 1 \\\\ -2 & 5 \\end{pmatrix}$. Which of the following statements are correct?<br>(i) $AB + C = \\begin{pmatrix} 5 & 5 \\\\ 5 & 5 \\end{pmatrix}$<br>(ii) $BC = \\begin{pmatrix} 0 & 1 \\\\ 2 & -3 \\\\ -4 & 10 \\end{pmatrix}$<br>(iii) $BA + C = \\begin{pmatrix} 2 & 5 \\\\ 3 & 0 \\end{pmatrix}$<br>(iv) $(AB)C = \\begin{pmatrix} -8 & 20 \\\\ -8 & 13 \\end{pmatrix}$",
+                options: [
+                    "(A) (i) and (ii) only",
+                    "(B) (ii) and (iii) only",
+                    "(C) (iii) and (iv) only",
+                    "(D) all of these"
+                ],
+                correct: 0, // A
+                explanation: "1) $AB = \\begin{pmatrix} 1+4+0 & 0-2+6 \\\\ 3+4+0 & 0-2+2 \\end{pmatrix} = \\begin{pmatrix} 5 & 4 \\\\ 7 & 0 \\end{pmatrix}$.<br>$AB + C = \\begin{pmatrix} 5+0 & 4+1 \\\\ 7-2 & 0+5 \\end{pmatrix} = \\begin{pmatrix} 5 & 5 \\\\ 5 & 5 \\end{pmatrix}$ (Statement i is Correct).<br>2) $BC = \\begin{pmatrix} 0 & 1 \\\\ 2 & -3 \\\\ -4 & 10 \\end{pmatrix}$ (Statement ii is Correct).<br>3) $BA$ is order $3 \\times 3$, while $C$ is $2 \\times 2$, so $BA + C$ is undefined.<br>Hence, only <strong>(i) and (ii)</strong> are correct statements."
+            }
+        ];
+
+        // QUIZ STATE VARIABLE
+        let studentName = "";
+        let quizMode = "practice";
+        let currentQuestionIdx = 0;
+        let userAnswers = new Array(quizQuestions.length).fill(null);
+        let timerInterval = null;
+        let secondsRemaining = 25 * 60; // 25 minutes for timed mode
+        let soundEnabled = true;
+
+        // SOUND SYNTHESIZER (Web Audio API)
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new AudioCtx();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.1); // E5
+                    osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.2); // G5
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now); // A3
+                    osc.frequency.setValueAtTime(174.61, now + 0.12); // F3
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                } else if (type === 'complete') {
+                    // Fanfare chime
+                    [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
+                        const subOsc = audioCtx.createOscillator();
+                        const subGain = audioCtx.createGain();
+                        subOsc.connect(subGain);
+                        subGain.connect(audioCtx.destination);
+                        subOsc.frequency.value = freq;
+                        subGain.gain.setValueAtTime(0.15, now + i * 0.1);
+                        subGain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.1 + 0.4);
+                        subOsc.start(now + i * 0.1);
+                        subOsc.stop(now + i * 0.1 + 0.4);
+                    });
+                }
+            } catch(e) {
+                console.log("Audio play error", e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('soundIcon');
+            if (soundEnabled) {
+                icon.className = 'fa-solid fa-volume-high text-indigo-600';
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-slate-400';
+            }
+        }
+
+        // INITIALIZE KATEX MATH RENDERING
+        function renderMathInElementSafely(element) {
+            if (window.renderMathInElement) {
+                renderMathInElement(element, {
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '$', right: '$', display: false},
+                        {left: '\\(', right: '\\)', display: false},
+                        {left: '\\[', right: '\\]', display: true}
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        // START QUIZ HANDLER
+        function startQuiz(e) {
+            e.preventDefault();
+            const input = document.getElementById('studentNameInput').value.trim();
+            if (!input) return;
+
+            studentName = input;
+            const modeRadios = document.getElementsByName('quizMode');
+            for (let radio of modeRadios) {
+                if (radio.checked) quizMode = radio.value;
+            }
+
+            document.getElementById('displayStudentName').innerText = studentName;
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+
+            if (quizMode === 'timed') {
+                document.getElementById('timerContainer').classList.remove('hidden');
+                startTimer();
+            } else {
+                document.getElementById('timerContainer').classList.add('hidden');
+            }
+
+            buildQuestionPills();
+            loadQuestion(0);
+        }
+
+        // TIMER LOGIC
+        function startTimer() {
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                secondsRemaining--;
+                updateTimerDisplay();
+                if (secondsRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(secondsRemaining / 60);
+            const secs = secondsRemaining % 60;
+            document.getElementById('timerDisplay').innerText = 
+                `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // BUILD QUESTION NAV PILLS
+        function buildQuestionPills() {
+            const container = document.getElementById('questionNavGrid');
+            container.innerHTML = '';
+            quizQuestions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `nav-pill-${idx}`;
+                btn.className = `w-9 h-9 rounded-xl font-bold text-xs flex items-center justify-center transition border-2 border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200`;
+                btn.innerText = idx + 1;
+                btn.onclick = () => loadQuestion(idx);
+                container.appendChild(btn);
+            });
+        }
+
+        function updateNavPills() {
+            quizQuestions.forEach((q, idx) => {
+                const pill = document.getElementById(`nav-pill-${idx}`);
+                if (!pill) return;
+
+                const ans = userAnswers[idx];
+                pill.className = "w-9 h-9 rounded-xl font-bold text-xs flex items-center justify-center transition border-2 ";
+
+                if (idx === currentQuestionIdx) {
+                    pill.className += "ring-4 ring-indigo-400 border-indigo-600 scale-105 ";
+                }
+
+                if (ans === null) {
+                    pill.className += "bg-slate-100 text-slate-700 border-slate-300";
+                } else if (ans === q.correct) {
+                    pill.className += "bg-emerald-500 text-white border-emerald-600 shadow-md";
+                } else {
+                    pill.className += "bg-rose-500 text-white border-rose-600 shadow-md";
+                }
+            });
+        }
+
+        // LOAD QUESTION AT INDEX
+        function loadQuestion(idx) {
+            currentQuestionIdx = idx;
+            const q = quizQuestions[idx];
+
+            document.getElementById('currentQNum').innerText = idx + 1;
+            
+            // Question text
+            const qBox = document.getElementById('questionText');
+            qBox.innerHTML = `<div>${q.id}. ${q.question}</div>`;
+            renderMathInElementSafely(qBox);
+
+            // Status badge
+            const statusBadge = document.getElementById('statusBadge');
+            if (userAnswers[idx] === null) {
+                statusBadge.innerText = "Unanswered";
+                statusBadge.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-300";
+            } else if (userAnswers[idx] === q.correct) {
+                statusBadge.innerText = "✓ Correct";
+                statusBadge.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300";
+            } else {
+                statusBadge.innerText = "✕ Incorrect";
+                statusBadge.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-rose-100 text-rose-800 border border-rose-300";
+            }
+
+            // Options container
+            const optContainer = document.getElementById('optionsContainer');
+            optContainer.innerHTML = '';
+
+            const isAnswered = userAnswers[idx] !== null;
+
+            q.options.forEach((optText, optIdx) => {
+                const optBtn = document.createElement('button');
+                optBtn.className = `w-full text-left p-4 rounded-2xl border-2 font-semibold transition-all flex items-start gap-3 text-sm sm:text-base cursor-pointer `;
+
+                if (!isAnswered) {
+                    optBtn.className += `border-slate-200 bg-white hover:border-indigo-500 hover:bg-indigo-50/50 text-slate-800 shadow-sm hover:shadow-md`;
+                    optBtn.onclick = () => selectOption(optIdx);
+                } else {
+                    optBtn.disabled = true;
+                    if (optIdx === q.correct) {
+                        optBtn.className += `border-emerald-500 bg-emerald-50 text-emerald-900 font-bold shadow-md ring-2 ring-emerald-400`;
+                    } else if (optIdx === userAnswers[idx]) {
+                        optBtn.className += `border-rose-500 bg-rose-50 text-rose-900 font-bold shadow-sm`;
+                    } else {
+                        optBtn.className += `border-slate-200 bg-slate-50 text-slate-400 opacity-70`;
+                    }
+                }
+
+                // Option content
+                optBtn.innerHTML = `
+                    <div class="mt-0.5 min-w-[24px] h-6 rounded-full border-2 flex items-center justify-center text-xs font-bold ${
+                        isAnswered && optIdx === q.correct ? 'border-emerald-600 bg-emerald-600 text-white' :
+                        isAnswered && optIdx === userAnswers[idx] ? 'border-rose-600 bg-rose-600 text-white' : 'border-slate-300 text-slate-600 bg-white'
+                    }">
+                        ${String.fromCharCode(65 + optIdx)}
+                    </div>
+                    <div class="flex-grow leading-relaxed overflow-x-auto">${optText}</div>
+                `;
+
+                optContainer.appendChild(optBtn);
+                renderMathInElementSafely(optBtn);
+            });
+
+            // Explanation box
+            const expBox = document.getElementById('explanationBox');
+            const expText = document.getElementById('explanationText');
+            if (isAnswered) {
+                expText.innerHTML = q.explanation;
+                renderMathInElementSafely(expText);
+                expBox.classList.remove('hidden');
+            } else {
+                expBox.classList.add('hidden');
+            }
+
+            // Update Progress bar & Live score & Nav buttons
+            updateProgressAndScore();
+            updateNavPills();
+
+            // Next / Finish button states
+            document.getElementById('prevBtn').disabled = (idx === 0);
+            if (idx === quizQuestions.length - 1) {
+                document.getElementById('nextBtn').classList.add('hidden');
+                document.getElementById('finishBtn').classList.remove('hidden');
+            } else {
+                document.getElementById('nextBtn').classList.remove('hidden');
+                document.getElementById('finishBtn').classList.add('hidden');
+            }
+        }
+
+        // OPTION SELECTION
+        function selectOption(optIdx) {
+            if (userAnswers[currentQuestionIdx] !== null) return; // already answered
+
+            userAnswers[currentQuestionIdx] = optIdx;
+            const q = quizQuestions[currentQuestionIdx];
+
+            if (optIdx === q.correct) {
+                playSound('correct');
+            } else {
+                playSound('wrong');
+            }
+
+            loadQuestion(currentQuestionIdx);
+        }
+
+        // QUESTION NAVIGATION
+        function navigateQuestion(direction) {
+            const target = currentQuestionIdx + direction;
+            if (target >= 0 && target < quizQuestions.length) {
+                loadQuestion(target);
+            }
+        }
+
+        // UPDATE PROGRESS BAR AND SCORE
+        function updateProgressAndScore() {
+            const answeredCount = userAnswers.filter(a => a !== null).length;
+            const scoreCount = userAnswers.filter((a, idx) => a === quizQuestions[idx].correct).length;
+            
+            const pct = (answeredCount / quizQuestions.length) * 100;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+            document.getElementById('liveScore').innerText = scoreCount;
+        }
+
+        // FINISH QUIZ DIALOG & CERTIFICATE GENERATION
+        function confirmFinishQuiz() {
+            const unanswered = userAnswers.filter(a => a === null).length;
+            if (unanswered > 0) {
+                if (!confirm(`You still have ${unanswered} unanswered question(s). Are you sure you want to finish the quiz?`)) {
+                    return;
+                }
+            }
+            finishQuiz();
+        }
+
+        function finishQuiz() {
+            if (timerInterval) clearInterval(timerInterval);
+
+            const score = userAnswers.filter((a, idx) => a === quizQuestions[idx].correct).length;
+            const wrong = userAnswers.filter((a, idx) => a !== null && a !== quizQuestions[idx].correct).length;
+            const unanswered = userAnswers.filter(a => a === null).length;
+            const pct = Math.round((score / quizQuestions.length) * 100);
+
+            // Grade Calculation
+            let grade = "C";
+            if (pct >= 90) grade = "O (Outstanding)";
+            else if (pct >= 80) grade = "A+ (Excellent)";
+            else if (pct >= 70) grade = "A (Very Good)";
+            else if (pct >= 60) grade = "B (Good)";
+            else if (pct >= 50) grade = "C (Pass)";
+            else grade = "Needs Improvement";
+
+            // Populate Certificate
+            document.getElementById('certStudentName').innerText = studentName;
+            document.getElementById('certScore').innerText = `${score}/20`;
+            document.getElementById('certPercentage').innerText = `${pct}%`;
+            document.getElementById('certGrade').innerText = grade;
+            document.getElementById('certAccuracy').innerText = `${pct}%`;
+            document.getElementById('certCorrectCount').innerText = score;
+            document.getElementById('certWrongCount').innerText = wrong;
+            document.getElementById('certUnansweredCount').innerText = unanswered;
+            document.getElementById('certDate').innerText = new Date().toLocaleDateString('en-US', {
+                year: 'numeric', month: 'long', day: 'numeric'
+            });
+
+            // Switch Screen
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.remove('hidden');
+
+            playSound('complete');
+
+            // Trigger Confetti for top scores
+            if (pct >= 70 && window.confetti) {
+                confetti({
+                    particleCount: 120,
+                    spread: 80,
+                    origin: { y: 0.6 }
+                });
+            }
+        }
+
+        // REVIEW ANSWERS MODAL TOGGLE & POPULATE
+        function toggleReviewModal(show) {
+            const modal = document.getElementById('reviewModal');
+            if (show) {
+                populateReviewContent();
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        function populateReviewContent() {
+            const container = document.getElementById('reviewContainer');
+            container.innerHTML = '';
+
+            quizQuestions.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === q.correct;
+                const isUnanswered = userAns === null;
+
+                const item = document.createElement('div');
+                item.className = `p-4 sm:p-5 rounded-2xl border-2 ${
+                    isCorrect ? 'border-emerald-300 bg-emerald-50/50' : 
+                    isUnanswered ? 'border-amber-300 bg-amber-50/50' : 'border-rose-300 bg-rose-50/50'
+                } space-y-3`;
+
+                item.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 border-b border-slate-200/60 pb-2">
+                        <span class="font-extrabold text-slate-800 text-sm">Q${idx + 1}. Exercise 3.20</span>
+                        <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
+                            isCorrect ? 'bg-emerald-600 text-white' :
+                            isUnanswered ? 'bg-amber-500 text-white' : 'bg-rose-600 text-white'
+                        }">
+                            ${isCorrect ? '✓ Correct' : isUnanswered ? '— Unanswered' : '✕ Incorrect'}
+                        </span>
+                    </div>
+
+                    <div class="text-slate-900 font-bold text-base leading-relaxed overflow-x-auto">
+                        ${q.question}
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm font-semibold pt-1">
+                        <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+                            <span class="text-xs text-slate-500 uppercase block font-bold">Your Answer:</span>
+                            <span class="${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                                ${isUnanswered ? 'None selected' : q.options[userAns]}
+                            </span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+                            <span class="text-xs text-slate-500 uppercase block font-bold">Correct Answer:</span>
+                            <span class="text-emerald-700">
+                                ${q.options[q.correct]}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3 text-xs sm:text-sm text-slate-800">
+                        <div class="font-bold text-indigo-900 mb-1"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> Solution:</div>
+                        <div class="overflow-x-auto leading-relaxed">${q.explanation}</div>
+                    </div>
+                `;
+
+                container.appendChild(item);
+                renderMathInElementSafely(item);
+            });
+        }
+
+        // RETAKE QUIZ
+        function restartQuiz() {
+            userAnswers = new Array(quizQuestions.length).fill(null);
+            currentQuestionIdx = 0;
+            secondsRemaining = 25 * 60;
+            if (timerInterval) clearInterval(timerInterval);
+
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('startScreen').classList.remove('hidden');
+        }
+
+        // INITIALIZE ON LOAD
+        window.addEventListener('load', () => {
+            renderMathInElementSafely(document.body);
+        });
+    </script>
+</body>
+</html>
